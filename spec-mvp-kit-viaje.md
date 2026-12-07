@@ -3017,9 +3017,9 @@ Debajo del hero ya no está "Elegí tu destino": esa lista vive en `/destinos`
 1. **Noticias para viajeros.** Lo primero al scrollear. Va a ser una
    herramienta propia —requisitos de entrada, paros, alertas de clima y avisos
    oficiales, cada uno con su fuente y su fecha—, con una lógica que se piensa
-   aparte. Por ahora es el lugar reservado y dice "Próximamente". No muestra
-   ninguna noticia de ejemplo: una noticia inventada en un sitio de viajes es
-   información falsa, aunque diga "ejemplo".
+   aparte (sección 28). Por ahora es el lugar reservado y dice "Próximamente".
+   No muestra ninguna noticia de ejemplo: una noticia inventada en un sitio de
+   viajes es información falsa, aunque diga "ejemplo".
 2. **En tendencia** y **Ofertas de último momento**, lado a lado. Las dos
    necesitan datos que todavía no hay: qué se mira más en el sitio y precios
    de vuelos y hoteles (los afiliados de `docs/monetizacion.md`). Van juntas en
@@ -3902,3 +3902,143 @@ con su nombre en castellano: Bretaña, Toscana, Andalucía, Escocia.
   - Francia, 5 regiones, con el globo acercado.
 
   En el teléfono, Argentina muestra 9. No hubo errores en la página.
+
+## 28. Noticias para viajeros
+
+El panel reservado en la portada (19.6) tiene dos partes:
+
+- **Avisos**: los cargan procesos automáticos desde fuentes oficiales.
+- **Artículos del blog**: los escribe un bot a partir de experiencias reales de
+  viajeros, y no se publican hasta que el dueño del sitio los revisa.
+
+Las decisiones de esta sección salieron de un cuestionario con el dueño del
+sitio, en diciembre de 2026.
+
+### 28.1 Qué entra y qué no
+
+Entra:
+
+- **Avisos de cancillerías**: Reino Unido (FCDO) y Estados Unidos.
+- **Clima y desastres**: GDACS, solo de los países con guía y solo con
+  gravedad naranja o roja. Deja afuera los sismos chicos y lo que pasa en alta
+  mar.
+- **Artículos**: experiencias reales de viajeros, resumidas y citadas (28.3).
+
+Queda afuera por ahora:
+
+- **Requisitos de entrada.** Dependen del pasaporte de cada viajero, y las
+  fuentes que los dan por pasaporte son pagas.
+- **Paros y huelgas.** No hay una fuente oficial con datos estructurados.
+
+### 28.2 Los avisos
+
+**Un aviso es un cambio que la fuente publica, con su fecha, no el estado de
+un país.** Una cancillería puede mantener la misma recomendación durante años;
+si el aviso fuera el estado, el proceso lo volvería a crear cada vez que lo
+lee. Entonces:
+
+- Se muestra mientras la fuente lo considere vigente.
+- Se borra de la base a los 90 días de publicado, siga vigente o no.
+- Si la fuente publica otro cambio, ese es un aviso nuevo.
+
+**De dónde y cada cuánto.** Un proceso de GitHub Actions cada 6 horas, como el
+de los lugares (18.10), que guarda en Supabase.
+
+**El título se arma con los datos, en el idioma de la página.** Las fuentes
+publican en inglés y el sitio está en inglés y español (21). El título no se
+traduce: se arma con los datos del aviso y un diccionario por idioma, por
+ejemplo:
+
+- "Reino Unido actualizó su recomendación de viaje para Perú";
+- "Alerta roja: ciclón tropical en Filipinas".
+
+Así sale exacto en los dos idiomas, sin traductor y sin costo. Cada aviso lleva
+el nombre de la fuente, su fecha y el enlace al texto original, que es donde
+está el detalle.
+
+**Por qué esto no contradice 8.4.** La guía no lleva alertas porque su prosa no
+tiene una frescura verificable. El panel sí la tiene: cada aviso tiene fecha,
+fuente y vencimiento, y lo actualiza un proceso, no una persona que se tiene
+que acordar.
+
+### 28.3 Los artículos: experiencias reales, citadas
+
+**El bot no inventa experiencias.** Resume lo que cuentan viajeros reales, y
+cada experiencia va citada: el nombre del autor tal como lo publica, la fecha
+y el enlace. La voz es la de un compañero de viaje cálido, con tuteo neutro en
+español (19.9). Una afirmación concreta sin fuente no se publica.
+
+**Las fuentes, cada una con su regla:**
+
+| Fuente              | Qué se hace                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Videos de YouTube   | Se insertan con el reproductor oficial, y el bot resume lo que cuentan.                                                                 |
+| Blogs de viajeros   | Resumen con palabras propias, una cita corta con el nombre del autor y el enlace.                                                       |
+| Reddit y foros      | Pendiente: antes de conectarlo hay que confirmar los términos y el costo de la API de Reddit, que cobra el acceso comercial desde 2023. |
+| TripAdvisor, Google | Solo un enlace a las reseñas. Sus términos prohíben el scraping.                                                                        |
+
+**No se guardan copias** de lo que el bot lee: solo el enlace, el autor, la
+fecha y la cita corta que se publica.
+
+**Que no se sienta escrito por una máquina.** Cada dato concreto lleva su
+fuente, no hay frases de relleno, y la guía de estilo del bot crece con lo que
+se corrige en cada revisión.
+
+**Dónde viven.** En `/blog`, que activa la entrada en gris de la barra (19.1),
+en inglés y español. El panel de la portada muestra los avisos y las tarjetas
+de los últimos artículos.
+
+**Viven en el repo, como las guías (8.2).** Cada artículo llega como un PR y no
+se publica hasta que se fusiona.
+
+**La IA se explica en una página, "Cómo escribimos":** fuentes reales citadas,
+redacción asistida por IA y revisión humana. Los artículos no llevan una
+etiqueta cada uno.
+
+**Afiliados.** Si un artículo lleva enlaces de afiliado
+(`docs/monetizacion.md`), lo dice en el artículo.
+
+### 28.4 El bot
+
+**En dos fases:**
+
+1. **Manual.** Una skill del repo con la guía de voz y las reglas de fuentes de
+   28.3. Se le pide un tema en una sesión de Claude Code y abre el PR. No usa
+   una clave de API.
+2. **Programado**, cuando la voz esté afinada con las correcciones de la fase
+   1: un proceso semanal con un tope de artículos, que usa la API de Claude y
+   cuesta por artículo.
+
+**Para no gastar tokens de más:**
+
+- El bot lee un índice de los temas ya escritos, no los artículos completos.
+- No reescribe un artículo si sus fuentes no cambiaron.
+- Cuando hay que actualizar, edita solo la parte que cambió.
+
+**Los artículos no se borran: se revisan.** A los 6 meses un artículo entra en
+una lista de revisión. Si sus fuentes cambiaron, el bot propone un PR con solo
+lo que cambió. Borrarlos rompería enlaces y perdería lo que ya posicionaron en
+los buscadores, y el espacio que ocupan es mínimo: unos 20 KB por artículo en
+los dos idiomas.
+
+### 28.5 Los pasos
+
+Un PR por paso, cada uno usable por sí solo:
+
+1. **Los avisos.** La tabla, el proceso cada 6 horas con FCDO, Estados Unidos
+   y GDACS, los títulos por diccionario y el panel de la portada con los
+   avisos.
+2. **El blog.** El formato de los artículos en el repo, `/blog`, la página de
+   cada artículo en los dos idiomas, "Cómo escribimos" y las tarjetas en el
+   panel.
+3. **El bot, fase 1.** La skill con la guía de voz y las reglas de fuentes, y
+   un primer artículo para afinarla.
+4. **La revisión a los 6 meses.**
+5. **El bot, fase 2**, cuando la voz esté afinada.
+
+### 28.6 Lo que se verifica al implementar
+
+- Las licencias y el formato de los datos de FCDO, Estados Unidos y GDACS, y
+  cómo marca cada una que un aviso dejó de estar vigente.
+- Los términos y el costo de la API de Reddit, antes de usarla.
+- El cupo diario de la API de YouTube.
