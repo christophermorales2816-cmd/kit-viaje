@@ -28,13 +28,14 @@ vuelve a ellos por un link con un token.
 | Mapas de MapLibre         | Lo común al radar, al mapa de lugares y al de cada guía: el estilo, los textos y la carga de la librería                                       | `src/lib/mapa`, `src/components/mapa`                                                    |
 | CI                        | GitHub Actions: lint, tests, build, typecheck; migraciones + RLS + integridad sobre Postgres 16                                                | `.github/workflows/ci.yml`                                                               |
 | Lugares de comida         | GitHub Actions, una vez por día: extractos de Geofabrik, osmium y la carga en Supabase                                                         | `.github/workflows/lugares.yml`, `herramientas/lugares`                                  |
+| Avisos de la portada      | GitHub Actions, cada 6 horas: las APIs del FCDO, de Estados Unidos y de GDACS, y la carga en Supabase                                          | `.github/workflows/avisos.yml`, `herramientas/avisos`, `src/lib/avisos`                  |
 | Migraciones en producción | GitHub Actions con el CLI de Supabase, al mergear                                                                                              | `.github/workflows/migraciones.yml`                                                      |
 
 ## Rutas y cómo se renderiza cada una
 
 | Ruta                          | Qué es                                                                     | Render                                                                                | Lee de Supabase      |
 | ----------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------- |
-| `/`                           | Portada: el globo, las noticias y las secciones para explorar              | Estática                                                                              | No                   |
+| `/`                           | Portada: el globo, las noticias y las secciones para explorar              | Estática, se rearma cada hora (`revalidate = 3600`) por los avisos                    | Sí: `avisos`         |
 | `/destinos`                   | Todos los destinos, por continente y zona                                  | Estática                                                                              | No                   |
 | `/destinos/[continente]`      | Los destinos de un continente                                              | Estática (5, por `generateStaticParams`)                                              | No                   |
 | `/nosotros`                   | Qué es el sitio, cómo se hace y de dónde salen los datos                   | Estática                                                                              | No                   |

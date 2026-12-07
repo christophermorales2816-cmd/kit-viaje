@@ -33,6 +33,14 @@ import { textos } from "@/i18n/servidor";
  * preguntas frecuentes. La lista de destinos por zona se mudó a /destinos.
  */
 
+/**
+ * La portada se vuelve a armar cada hora, por los avisos del panel de
+ * noticias (spec, 28.2): los carga un workflow cada 6 horas, y así uno nuevo
+ * aparece como mucho una hora después. Es una lectura a la base por hora, no
+ * una por visita.
+ */
+export const revalidate = 3600;
+
 const GUIAS = allGuides();
 
 /**

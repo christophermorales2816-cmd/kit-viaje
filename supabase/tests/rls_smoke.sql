@@ -712,4 +712,73 @@ begin
 end $$;
 reset role;
 
+-- ---------------------------------------------------------------------------
+-- Los avisos del panel de noticias (20261207120000): públicos para leer, solo
+-- los escribe el workflow, y cada fuente con sus datos
+-- ---------------------------------------------------------------------------
+
+insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, nivel)
+values ('eeuu:GTM:2026-12-01T00:00:00.000Z', 'eeuu', 'guatemala',
+        '2026-12-01T00:00:00Z',
+        'https://travel.state.gov/destination.gtm.html', true, now(), 3);
+
+do $$
+declare
+  n int;
+begin
+  set local role anon;
+  select count(*) into n from avisos where pais = 'guatemala';
+  if n <> 1 then
+    raise exception 'FALLO: anon no pudo leer avisos';
+  end if;
+  raise notice 'OK  anon lee los avisos';
+end $$;
+reset role;
+
+do $$
+begin
+  set local role anon;
+  update avisos set vigente = false;
+  raise exception 'FALLO: anon pudo tocar un aviso';
+exception
+  when insufficient_privilege then
+    raise notice 'OK  anon no puede tocar los avisos';
+end $$;
+reset role;
+
+do $$
+begin
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido)
+    values ('eeuu:PER:x', 'eeuu', 'peru', now(), 'https://example.org', true, now());
+    raise exception 'FALLA  se aceptó un aviso de Estados Unidos sin nivel';
+  exception when check_violation then
+    raise notice 'OK  un aviso de Estados Unidos lleva su nivel';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, nivel)
+    values ('fcdo:peru:x', 'fcdo', 'peru', now(), 'https://example.org', true, now(), 2);
+    raise exception 'FALLA  se aceptó un aviso del FCDO con nivel';
+  exception when check_violation then
+    raise notice 'OK  un aviso del FCDO no lleva datos de otra fuente';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, evento, alerta)
+    values ('gdacs:TC1:peru', 'gdacs', 'peru', now(), 'https://example.org', true, now(), 'TC', 'verde');
+    raise exception 'FALLA  se aceptó una alerta verde';
+  exception when check_violation then
+    raise notice 'OK  solo alertas naranjas y rojas';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido)
+    values ('fcdo:peru:y', 'fcdo', 'peru', now(), 'javascript:alert(1)', true, now());
+    raise exception 'FALLA  se aceptó un enlace que no es https';
+  exception when check_violation then
+    raise notice 'OK  el enlace de un aviso es https';
+  end;
+end $$;
+
 rollback;
