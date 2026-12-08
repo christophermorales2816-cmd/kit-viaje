@@ -1,35 +1,38 @@
-import {
-  CloudLightning,
-  Megaphone,
-  Newspaper,
-  Stamp,
-  TrainFront,
-} from "lucide-react";
+import { CloudLightning, ExternalLink, Megaphone } from "lucide-react";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
-import { TEXTOS_DE_LA_PORTADA } from "@/i18n/portada";
+import { getGuide } from "@/content/guias";
+import { TEXTOS_DE_LOS_AVISOS, type TextosDeLosAvisos } from "@/i18n/avisos";
+import { TEXTOS_DE_LA_PORTADA, type TextosDeLaPortada } from "@/i18n/portada";
 import { textos } from "@/i18n/servidor";
+import { avisosVigentes } from "@/lib/avisos/base";
+import type { Aviso } from "@/lib/avisos/tipos";
+import { tituloDelAviso } from "@/lib/avisos/titulo";
+import { formatDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 import { EncabezadoDeSeccion } from "./encabezado-de-seccion";
 
 /**
- * Noticias para viajeros (spec, 19.6): lo primero debajo del hero.
+ * Noticias para viajeros (spec, 19.6 y 28): lo primero debajo del hero.
  *
- * Por ahora es el lugar reservado y nada más. Va a ser una herramienta con su
- * propia lógica —de qué fuentes, cada cuánto, cómo se verifica—, que se piensa
- * aparte. Mientras tanto no se muestra ninguna noticia de ejemplo: una
- * noticia inventada en un sitio de viajes es información falsa, aunque diga
- * "ejemplo" en chiquito.
+ * Por ahora tiene los avisos (28.2), en dos columnas: las alertas de clima y
+ * desastres de GDACS, que son lo urgente, y los cambios en las
+ * recomendaciones de las cancillerías, que llegan de a varios por día. En una
+ * sola lista, un ciclón de hace tres días quedaría debajo de diez
+ * actualizaciones del Reino Unido. Los artículos del blog son el paso
+ * siguiente (28.5).
+ *
+ * Los avisos los carga cada 6 horas un workflow (.github/workflows/avisos.yml)
+ * y la portada se vuelve a armar cada hora (src/app/page.tsx).
  */
 
-const TEMAS = [
-  { id: "requisitos", icono: Stamp },
-  { id: "transporte", icono: TrainFront },
-  { id: "clima", icono: CloudLightning },
-  { id: "avisos", icono: Megaphone },
-] as const;
+/** Cuántos avisos muestra cada columna: los más nuevos. */
+export const AVISOS_POR_COLUMNA = 5;
 
 export async function Noticias() {
   const t = (await textos(TEXTOS_DE_LA_PORTADA)).noticias;
+  const textosDeLosAvisos = await textos(TEXTOS_DE_LOS_AVISOS);
 
   return (
     <section aria-labelledby="noticias-titulo" className="bg-white">
@@ -38,54 +41,180 @@ export async function Noticias() {
           id="noticias-titulo"
           antetitulo={t.antetitulo}
           titulo={t.titulo}
-          pronto
         >
           {t.bajada}
         </EncabezadoDeSeccion>
 
-        <div className="relative isolate overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-10">
-          {/* La trama del globo, apenas. */}
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 opacity-60"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgb(148 163 184 / 0.35) 1px, transparent 1.6px)",
-              backgroundSize: "16px 16px",
-              maskImage: "linear-gradient(to left, black, transparent 70%)",
-            }}
-          />
-
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-slate-950 text-white shadow-lg">
-              <Newspaper aria-hidden className="size-7" strokeWidth={1.75} />
-            </span>
-
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1">
-                <p className="text-lg font-semibold text-slate-950">
-                  {t.enConstruccion}
-                </p>
-                <p className="max-w-2xl text-sm text-pretty text-slate-600">
-                  {t.queVaASer}
-                </p>
-              </div>
-
-              <ul aria-label={t.temasDelPanel} className="flex flex-wrap gap-2">
-                {TEMAS.map(({ id, icono: Icono }) => (
-                  <li
-                    key={id}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700"
-                  >
-                    <Icono aria-hidden className="size-4 text-slate-500" />
-                    {t.temas[id]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+        <PanelDeAvisos
+          columnas={await leerLosAvisos()}
+          t={t}
+          textosDeLosAvisos={textosDeLosAvisos}
+        />
       </div>
+    </section>
+  );
+}
+
+/**
+ * Los avisos de cada columna, o null si la base no respondió.
+ *
+ * Al volver a armar la página en producción, un error se deja pasar: Next
+ * sigue sirviendo la última portada buena y reintenta en la próxima visita,
+ * que es mejor que una hora con "no pudimos leer". Durante el build no hay
+ * portada anterior, y un hipo de Supabase no tiene por qué frenar un deploy:
+ * ahí la portada sale con el cartel.
+ */
+async function leerLosAvisos(): Promise<Columnas | null> {
+  try {
+    const [clima, cancillerias] = await Promise.all([
+      avisosVigentes(["gdacs"], AVISOS_POR_COLUMNA),
+      avisosVigentes(["fcdo", "eeuu"], AVISOS_POR_COLUMNA),
+    ]);
+    return { clima, cancillerias };
+  } catch (error) {
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
+
+    console.warn(
+      `Portada: sin avisos en el build. ${error instanceof Error ? error.message : String(error)}`,
+    );
+    return null;
+  }
+}
+
+interface Columnas {
+  clima: Aviso[];
+  cancillerias: Aviso[];
+}
+
+/** El panel en sí, sin leer nada: así se prueba sin base. */
+export function PanelDeAvisos({
+  columnas,
+  t,
+  textosDeLosAvisos,
+}: {
+  columnas: Columnas | null;
+  t: TextosDeLaPortada["noticias"];
+  textosDeLosAvisos: TextosDeLosAvisos;
+}) {
+  return (
+    <div className="flex flex-col gap-4">
+      {columnas === null ? (
+        <p className="rounded-3xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-600">
+          {t.sinDatos}
+        </p>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          <Columna
+            id="avisos-clima"
+            icono={CloudLightning}
+            titulo={t.clima.titulo}
+            vacio={t.clima.vacio}
+            avisos={columnas.clima}
+            t={t}
+            textosDeLosAvisos={textosDeLosAvisos}
+          />
+          <Columna
+            id="avisos-cancillerias"
+            icono={Megaphone}
+            titulo={t.cancillerias.titulo}
+            vacio={t.cancillerias.vacio}
+            avisos={columnas.cancillerias}
+            t={t}
+            textosDeLosAvisos={textosDeLosAvisos}
+          />
+        </div>
+      )}
+
+      <p className="max-w-3xl text-xs text-pretty text-slate-500">{t.nota}</p>
+    </div>
+  );
+}
+
+function Columna({
+  id,
+  icono: Icono,
+  titulo,
+  vacio,
+  avisos,
+  t,
+  textosDeLosAvisos,
+}: {
+  id: string;
+  icono: typeof Megaphone;
+  titulo: string;
+  vacio: string;
+  avisos: Aviso[];
+  t: TextosDeLaPortada["noticias"];
+  textosDeLosAvisos: TextosDeLosAvisos;
+}) {
+  // Un aviso de una guía que ya no está no tiene nombre de país con qué
+  // armar el título: se deja afuera.
+  const conPais = avisos.flatMap((aviso) => {
+    const guia = getGuide(aviso.pais);
+    return guia ? [{ aviso, pais: guia.country }] : [];
+  });
+
+  return (
+    <section
+      aria-labelledby={id}
+      className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-slate-50 p-6"
+    >
+      <h3
+        id={id}
+        className="flex items-center gap-2 text-base font-semibold text-slate-950"
+      >
+        <span className="flex size-8 items-center justify-center rounded-xl bg-slate-950 text-white">
+          <Icono aria-hidden className="size-4" strokeWidth={1.75} />
+        </span>
+        {titulo}
+      </h3>
+
+      {conPais.length === 0 ? (
+        <p className="text-sm text-slate-600">{vacio}</p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-slate-200">
+          {conPais.map(({ aviso, pais }) => (
+            <li
+              key={aviso.id}
+              className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0"
+            >
+              <a
+                href={aviso.enlace}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-start gap-1.5 text-sm font-medium text-pretty text-slate-900 hover:text-orange-700"
+              >
+                {aviso.fuente === "gdacs" ? (
+                  <span
+                    role="img"
+                    aria-label={
+                      aviso.alerta === "roja" ? t.alertaRoja : t.alertaNaranja
+                    }
+                    className={cn(
+                      "mt-1.5 size-2 shrink-0 rounded-full",
+                      aviso.alerta === "roja" ? "bg-red-600" : "bg-orange-500",
+                    )}
+                  />
+                ) : null}
+                <span>
+                  {tituloDelAviso(aviso, textosDeLosAvisos, pais)}
+                  <span className="sr-only"> {t.abreLaFuente}</span>
+                </span>
+                <ExternalLink
+                  aria-hidden
+                  className="mt-0.5 size-3.5 shrink-0 text-slate-400 group-hover:text-orange-700"
+                />
+              </a>
+              <p className="text-xs text-slate-500">
+                {textosDeLosAvisos.fuentes[aviso.fuente]} ·{" "}
+                <time dateTime={aviso.publicado}>
+                  {formatDate(aviso.publicado.slice(0, 10))}
+                </time>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

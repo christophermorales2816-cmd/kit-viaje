@@ -114,6 +114,24 @@ y si tiene que cargar aunque traiga mucho menos que la vez anterior.
 Mientras un país no tiene datos propios —el workflow todavía no corrió, o le
 falta el secret—, o si la base falla, el mapa le pregunta a Overpass.
 
+### Los avisos de la portada
+
+El panel de noticias de la portada muestra los avisos de las cancillerías del
+Reino Unido (FCDO) y de Estados Unidos, y las alertas naranjas y rojas de
+GDACS en los países con guía (spec, 28.2). Los carga cada 6 horas el workflow
+**Avisos** (`.github/workflows/avisos.yml`), con los mismos secrets que los
+lugares: si esos ya están, no hay nada que configurar. Las tres APIs son
+abiertas y no piden cuenta.
+
+Para correrlo a mano: GitHub → Actions → **Avisos** → _Run workflow_. Para
+ver qué traería sin tocar la base:
+
+    npx tsx herramientas/avisos/cargar.ts --salida avisos.json
+
+Si una fuente le cambia el nombre a un país, la corrida lo dice ("no trajo
+nada para …") y el arreglo va en `src/lib/avisos/paises.ts`. Al sumar una
+guía, el test de esa tabla pide sus códigos.
+
 #### Overpass, el respaldo
 
 No hace falta cuenta ni aviso. El sitio usa el servidor público de Overpass de
@@ -260,6 +278,18 @@ vuelve solo. Si carga, puede que haya pedido una pausa (429): el radar se frena
 un minuto y sigue, sin hacer nada. Si pasa todo el tiempo, adsb.lol empezó a
 limitar más o a pedir clave, que se consigue aportando datos con una antena
 (spec, 17.5): es un cambio en `src/lib/vuelos/adsb.ts`, por PR.
+
+**El panel de noticias no muestra avisos nuevos, o dice que no pudo leerlos.**
+"No pudimos leer los avisos" sale solo si la base no respondió durante el
+deploy: se corrige en la próxima hora, cuando la portada se rearma. Si los
+avisos más nuevos tienen más de un día, el workflow **Avisos** está fallando:
+GitHub manda un mail cada vez, y el log dice qué fuente falló. Las otras se
+cargan igual, y la que falló queda con lo de la vez anterior.
+
+- "Faltan estos secrets": los mismos que los lugares (sección 2).
+- "Parece roto": una cancillería devolvió menos de 100 países. Casi siempre es
+  pasajero; si sigue al día siguiente, la fuente cambió su API y hay que
+  mirar `src/lib/avisos/fuentes.ts`.
 
 **El mapa de un plato no muestra lugares, o dice que no puede traerlos.**
 La ficha del plato sigue andando: solo el mapa depende de los lugares. Debajo

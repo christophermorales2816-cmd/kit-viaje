@@ -51,21 +51,27 @@ const portada = {
     enElTitulo: " (próximamente)",
   },
 
+  /** El panel de noticias (spec, 28): por ahora, los avisos. */
   noticias: {
     antetitulo: "Noticias para viajeros",
     titulo: "Lo que cambia antes de que viajes",
     bajada:
-      "Requisitos de entrada, paros de transporte, alertas de clima y avisos oficiales de cada destino, con la fuente y la fecha de cada dato.",
-    enConstruccion: "Estamos armando este panel.",
-    queVaASer:
-      "Va a ser una herramienta más del sitio: lo que cambió en cada destino y desde cuándo, para enterarte antes de salir y no en el aeropuerto.",
-    temasDelPanel: "Temas del panel",
-    temas: {
-      requisitos: "Requisitos de entrada",
-      transporte: "Transporte y paros",
-      clima: "Clima extremo",
-      avisos: "Avisos oficiales",
+      "Los avisos de las cancillerías y las alertas de clima y desastres en los países con guía, cada uno con su fuente y su fecha.",
+    clima: {
+      titulo: "Clima y desastres",
+      vacio: "Ninguna alerta naranja o roja en curso en los países con guía.",
     },
+    cancillerias: {
+      titulo: "Avisos de cancillerías",
+      vacio: "Ningún cambio en los últimos 90 días.",
+    },
+    /** Solo si la base no respondió al armar la página. */
+    sinDatos: "No pudimos leer los avisos. Vuelve a mirar en un rato.",
+    /** Para el lector de pantalla: el enlace sale del sitio. */
+    abreLaFuente: "(abre la fuente original)",
+    alertaRoja: "Alerta roja",
+    alertaNaranja: "Alerta naranja",
+    nota: "Se actualizan cada 6 horas desde las fuentes oficiales, que tienen el detalle. Las alertas de GDACS son estimaciones automáticas: confírmalas con las autoridades del lugar.",
   },
 
   tarjetas: {

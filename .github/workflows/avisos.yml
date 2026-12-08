@@ -1,0 +1,87 @@
+# Carga cada 6 horas los avisos del panel de noticias de la portada (spec, 28.2).
+#
+# QUÉ HACE
+#
+# Lee las recomendaciones de viaje del Reino Unido (FCDO) y de Estados Unidos,
+# y las alertas naranjas y rojas de GDACS, y las guarda en la tabla `avisos`
+# de Supabase (herramientas/avisos/cargar.ts). La portada las lee de ahí. Es
+# gratis: GitHub Actions no cobra en un repo público, y las tres APIs son
+# abiertas.
+#
+# CONFIGURACIÓN
+#
+# La misma que la de los lugares de comida (.github/workflows/lugares.yml):
+# los secrets SUPABASE_PROJECT_REF y SUPABASE_SERVICE_ROLE_KEY. Si ya están,
+# no hay nada más que cargar. Hasta que estén, este workflow avisa qué falta y
+# el panel dice que no hay avisos.
+#
+# SEGURIDAD
+#
+# Corre con una clave que puede escribir toda la base, así que solo corre
+# desde main: por horario o a mano. Nunca en un PR, donde el código todavía no
+# se revisó; un PR desde un fork, además, no recibe secrets.
+
+name: Avisos
+
+on:
+  schedule:
+    # Cada 6 horas. Minuto 41: a la hora en punto GitHub demora los horarios.
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Dos corridas a la vez se pisarían al marcar qué dejó de estar vigente.
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  cargar:
+    name: Cargar los avisos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verificar que estén los secrets
+        env:
+          REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          CLAVE: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          faltan=""
+          [ -n "$REF" ]   || faltan="$faltan SUPABASE_PROJECT_REF"
+          [ -n "$CLAVE" ] || faltan="$faltan SUPABASE_SERVICE_ROLE_KEY"
+
+          if [ -n "$faltan" ]; then
+            echo "Faltan estos secrets:$faltan"
+            echo
+            echo "Van en Settings -> Secrets and variables -> Actions, pestaña"
+            echo "Secrets, botón 'New repository secret', cada uno con ese"
+            echo "nombre exacto. Mientras falten, el panel no tiene avisos."
+            exit 1
+          fi
+
+          # Chequeo de FORMA, no de validez, y sin imprimir ningún valor.
+          case "$REF" in
+            *[!a-z0-9]*) echo "SUPABASE_PROJECT_REF no tiene la forma de un ref."; exit 1 ;;
+          esac
+          case "$CLAVE" in
+            eyJ*|sb_secret_*) ;;
+            *) echo "SUPABASE_SERVICE_ROLE_KEY no tiene la forma de una service role key."; exit 1 ;;
+          esac
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cargar los avisos
+        env:
+          SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npx tsx herramientas/avisos/cargar.ts

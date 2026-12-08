@@ -162,6 +162,16 @@ El JSON no se edita a mano: se regenera (ver
 elige como origen tampoco está en la base: vive en una cookie de su navegador
 (spec, 17.3).
 
+## Avisos de la portada
+
+La tabla `avisos` (spec, 28.2) la llena cada 6 horas el workflow de avisos y
+la lee la portada con la anon key. Una fila es un cambio que publicó una
+fuente, con su fecha: no el estado de un país. No guarda texto de la fuente,
+solo los datos con que se arma el título en cada idioma (`nivel` para Estados
+Unidos, `evento` y `alerta` para GDACS) y el enlace. `vigente` lo decide cada
+corrida, y lo de más de 90 días se borra. Qué código usa cada fuente para cada
+guía está en `src/lib/avisos/paises.ts`.
+
 ## Qué comer (fuera de la base)
 
 La sección "Qué comer y beber" (spec, 18) tampoco usa Supabase. Cada catálogo

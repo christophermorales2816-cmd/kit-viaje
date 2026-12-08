@@ -3017,9 +3017,10 @@ Debajo del hero ya no está "Elegí tu destino": esa lista vive en `/destinos`
 1. **Noticias para viajeros.** Lo primero al scrollear. Va a ser una
    herramienta propia —requisitos de entrada, paros, alertas de clima y avisos
    oficiales, cada uno con su fuente y su fecha—, con una lógica que se piensa
-   aparte (sección 28). Por ahora es el lugar reservado y dice "Próximamente".
-   No muestra ninguna noticia de ejemplo: una noticia inventada en un sitio de
-   viajes es información falsa, aunque diga "ejemplo".
+   aparte (sección 28). Ya muestra los avisos (28.7); los artículos del blog
+   son el paso siguiente. Nunca muestra una noticia de ejemplo: una noticia
+   inventada en un sitio de viajes es información falsa, aunque diga
+   "ejemplo".
 2. **En tendencia** y **Ofertas de último momento**, lado a lado. Las dos
    necesitan datos que todavía no hay: qué se mira más en el sitio y precios
    de vuelos y hoteles (los afiliados de `docs/monetizacion.md`). Van juntas en
@@ -4042,3 +4043,39 @@ Un PR por paso, cada uno usable por sí solo:
   cómo marca cada una que un aviso dejó de estar vigente.
 - Los términos y el costo de la API de Reddit, antes de usarla.
 - El cupo diario de la API de YouTube.
+
+### 28.7 Paso 1: los avisos, como quedaron
+
+**Lo verificado (diciembre de 2026).**
+
+| Fuente         | De dónde                                                                                                | Licencia                                                                                                                                               | Cuándo deja de estar vigente                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| FCDO           | El índice del Content API de GOV.UK: una entrada por país con la fecha de su último cambio importante | Open Government Licence v3.0: se cita la fuente                                                                                                        | Cuando publica otro cambio para ese país                           |
+| Estados Unidos | La API del Departamento de Estado: una recomendación por país, con su nivel                             | Dominio público (obra del gobierno federal)                                                                                                            | Cuando publica otra para ese país                                  |
+| GDACS          | Su API de eventos, filtrada a naranja y rojo; trae los países afectados                                 | No publica una licencia. Sus términos dicen que las alertas son estimaciones automáticas que hay que confirmar con las autoridades locales: el panel lo dice | Cuando deja de darlo como en curso (`iscurrent`), o baja de naranja |
+
+De ninguna se guarda texto: solo los datos con que se arma el título, la fecha
+y el enlace.
+
+**Cómo quedó.**
+
+- **La tabla `avisos`** y el workflow `.github/workflows/avisos.yml`, cada 6
+  horas, con los mismos secrets que los lugares (18.10). Cada fuente va por
+  separado: si una falla, las otras se cargan y esa queda como estaba.
+- **Qué país es cada aviso** sale de una tabla con los códigos de cada guía en
+  cada fuente (`src/lib/avisos/paises.ts`): el ISO alfa-3 para GDACS y
+  Estados Unidos, y el slug del FCDO, que no sigue ningún estándar.
+- **Un evento de GDACS es un aviso aunque cambie de nivel.** GDACS lo
+  actualiza varias veces por día mientras dura; el cambio que se publica es el
+  evento. Si pasa de naranja a roja, el título lo dice.
+- **El panel tiene dos columnas**: clima y desastres, y cancillerías, cada una
+  con sus cinco avisos vigentes más nuevos. En una sola lista, un ciclón de
+  hace tres días quedaría debajo de las actualizaciones del Reino Unido, que
+  son varias por día (127 en los países con guía en los 90 días anteriores al
+  7 de diciembre de 2026).
+- **La portada se rearma cada hora.** Si la base falla al rearmarla, sigue la
+  versión anterior; si falla durante el deploy, el panel dice que no pudo
+  leer los avisos.
+
+**Quedó para después.** Una página con todos los avisos, o los de cada país en
+su guía: hoy el panel muestra los más nuevos y nada más.
