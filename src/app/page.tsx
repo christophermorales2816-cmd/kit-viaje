@@ -35,8 +35,8 @@ import { textos } from "@/i18n/servidor";
 
 /**
  * La portada se vuelve a armar cada hora, por los avisos del panel de
- * noticias (spec, 28.2): los carga un workflow cada 6 horas, y así uno nuevo
- * aparece como mucho una hora después. Es una lectura a la base por hora, no
+ * noticias (spec, 28.2): los carga un workflow cada hora, y así uno nuevo
+ * aparece en la portada en un par de horas. Es una lectura a la base por hora, no
  * una por visita.
  */
 export const revalidate = 3600;

@@ -118,7 +118,7 @@ falta el secret—, o si la base falla, el mapa le pregunta a Overpass.
 
 El panel de noticias de la portada muestra los avisos de las cancillerías del
 Reino Unido (FCDO) y de Estados Unidos, y las alertas naranjas y rojas de
-GDACS en los países con guía (spec, 28.2). Los carga cada 6 horas el workflow
+GDACS en los países con guía (spec, 28.2). Los carga cada hora el workflow
 **Avisos** (`.github/workflows/avisos.yml`), con los mismos secrets que los
 lugares: si esos ya están, no hay nada que configurar. Las tres APIs son
 abiertas y no piden cuenta.
@@ -282,9 +282,12 @@ limitar más o a pedir clave, que se consigue aportando datos con una antena
 **El panel de noticias no muestra avisos nuevos, o dice que no pudo leerlos.**
 "No pudimos leer los avisos" sale solo si la base no respondió durante el
 deploy: se corrige en la próxima hora, cuando la portada se rearma. Si los
-avisos más nuevos tienen más de un día, el workflow **Avisos** está fallando:
-GitHub manda un mail cada vez, y el log dice qué fuente falló. Las otras se
-cargan igual, y la que falló queda con lo de la vez anterior.
+avisos más nuevos tienen más de un día, el workflow **Avisos** está fallando.
+Una fuente caída un rato no hace fallar la corrida: queda como advertencia en
+el resumen de la corrida, en Actions, y la siguiente la pone al día. La
+corrida falla, y GitHub manda un mail, recién cuando una fuente lleva más de
+12 horas sin cargar; el log dice cuál y desde cuándo. Las otras se cargan
+igual, y la que falló queda con lo último que cargó.
 
 - "Faltan estos secrets": los mismos que los lugares (sección 2).
 - "Parece roto": una cancillería devolvió menos de 100 países. Casi siempre es

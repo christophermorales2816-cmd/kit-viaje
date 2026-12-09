@@ -23,7 +23,7 @@ import { EncabezadoDeSeccion } from "./encabezado-de-seccion";
  * actualizaciones del Reino Unido. Los artículos del blog son el paso
  * siguiente (28.5).
  *
- * Los avisos los carga cada 6 horas un workflow (.github/workflows/avisos.yml)
+ * Los avisos los carga cada hora un workflow (.github/workflows/avisos.yml)
  * y la portada se vuelve a armar cada hora (src/app/page.tsx).
  */
 

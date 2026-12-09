@@ -1,4 +1,4 @@
-# Carga cada 6 horas los avisos del panel de noticias de la portada (spec, 28.2).
+# Carga cada hora los avisos del panel de noticias de la portada (spec, 28.2).
 #
 # QUÉ HACE
 #
@@ -25,14 +25,26 @@ name: Avisos
 
 on:
   schedule:
-    # Cada 6 horas. Minuto 41: a la hora en punto GitHub demora los horarios.
-    - cron: "41 */6 * * *"
+    # Cada hora. GitHub no garantiza los horarios programados: con carga los
+    # atrasa o se los saltea, y con cada 6 horas los avisos se actualizaban
+    # dos veces por día (diciembre de 2026). Cada hora, aunque se saltee
+    # algunas, quedan muchas. Cuesta poco: un minuto por corrida, gratis en un
+    # repo público, y tres pedidos a las fuentes.
+    #
+    # Una fuente caída un rato no hace fallar la corrida: queda como
+    # advertencia, y recién falla —y GitHub manda un mail— si pasa 12 horas
+    # sin cargar (src/lib/avisos/carga.ts).
+    #
+    # Minuto 41: a la hora en punto GitHub demora más los horarios.
+    - cron: "41 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Dos corridas a la vez se pisarían al marcar qué dejó de estar vigente.
+# Dos corridas a la vez se pisarían al marcar qué dejó de estar vigente. Si una
+# se demora, la siguiente espera; GitHub deja una sola en espera y descarta las
+# demás, que leerían lo mismo.
 concurrency:
   group: avisos
   cancel-in-progress: false
