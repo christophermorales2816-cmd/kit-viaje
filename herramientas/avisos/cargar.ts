@@ -1,7 +1,7 @@
 /**
  * Carga los avisos del panel de noticias desde las tres fuentes oficiales
  * (spec, 28.2): las cancillerías del Reino Unido y de Estados Unidos, y GDACS.
- * Lo corre cada 6 horas .github/workflows/avisos.yml.
+ * Lo corre cada hora .github/workflows/avisos.yml.
  *
  *   npx tsx herramientas/avisos/cargar.ts
  *
@@ -9,20 +9,19 @@
  * --salida archivo.json, en cambio, deja los avisos en ese archivo y no toca
  * ninguna base: para probar.
  *
- * Cada fuente va por separado: si una falla, las otras se cargan igual, la que
- * falló queda con lo de la vez anterior, y al final sale con error para que
- * GitHub le avise a quien mantiene el sitio.
+ * Cada fuente va por separado: si una falla, las otras se cargan igual y la
+ * que falló queda con lo de la vez anterior. Sale con error, y GitHub le avisa
+ * a quien mantiene el sitio, solo si esa fuente lleva más de HORAS_SIN_CARGAR
+ * sin cargar (src/lib/avisos/carga.ts): una caída de un rato queda como
+ * advertencia en el log, y la corrida siguiente la pone al día.
  */
 import { writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
 import { createClient } from "@supabase/supabase-js";
 
-import {
-  type BaseDeAvisos,
-  borrarLosViejos,
-  cargarAvisos,
-} from "@/lib/avisos/carga";
+import { type BaseDeAvisos, HORAS_SIN_CARGAR } from "@/lib/avisos/carga";
+import { correr, type Lector } from "@/lib/avisos/corrida";
 import { filaDelAviso } from "@/lib/avisos/filas";
 import {
   avisosDeEeuu,
@@ -33,7 +32,7 @@ import {
   URL_DEL_FCDO,
   urlDeGdacs,
 } from "@/lib/avisos/fuentes";
-import type { Fuente, Lectura } from "@/lib/avisos/tipos";
+import type { Fuente } from "@/lib/avisos/tipos";
 
 /** Cómo se presenta el proceso ante cada fuente. */
 const AGENTE = "kit-viaje/1.0 (+https://kit-viaje.vercel.app)";
@@ -80,7 +79,7 @@ async function bajarDeGdacs(ahora: Date): Promise<unknown> {
   );
 }
 
-const FUENTES: Record<Fuente, (ahora: Date) => Promise<Lectura>> = {
+const FUENTES: Record<Fuente, Lector> = {
   fcdo: async () => avisosDelFcdo(await bajar(URL_DEL_FCDO)),
   eeuu: async () => avisosDeEeuu(await bajar(URL_DE_EEUU)),
   gdacs: async (ahora) => avisosDeGdacs(await bajarDeGdacs(ahora), ahora),
@@ -125,6 +124,25 @@ function baseDeSupabase(url: string, clave: string): BaseDeAvisos {
 
       if (error) throw fallo("borrar los avisos viejos", error);
     },
+
+    async anotarLectura(fuente, leida) {
+      const { error } = await cliente
+        .from("lecturas_de_avisos")
+        .upsert({ fuente, leida }, { onConflict: "fuente" });
+
+      if (error) throw fallo("anotar la lectura", error);
+    },
+
+    async ultimaLectura(fuente) {
+      const { data, error } = await cliente
+        .from("lecturas_de_avisos")
+        .select("leida")
+        .eq("fuente", fuente)
+        .maybeSingle<{ leida: string }>();
+
+      if (error) throw fallo("leer la última lectura", error);
+      return data?.leida ?? null;
+    },
   };
 }
 
@@ -143,60 +161,53 @@ async function main(): Promise<void> {
     );
   }
 
-  const base = values.salida ? null : baseDeSupabase(url!, clave!);
-  const fallaron: Fuente[] = [];
-  const leidos: Record<string, unknown> = {};
+  if (values.salida) {
+    // Sin base: solo leer, para ver qué traería cada fuente.
+    const leidos: Partial<Record<Fuente, unknown>> = {};
+    const fallaron: Fuente[] = [];
 
-  for (const [fuente, leer] of Object.entries(FUENTES) as [
-    Fuente,
-    (typeof FUENTES)[Fuente],
-  ][]) {
-    try {
-      const { avisos, sinDatos } = await leer(ahora);
-
-      if (sinDatos.length > 0) {
-        // No es un error: puede ser un país que la fuente dejó de cubrir.
-        // Casi siempre es un nombre que cambió, y se corrige en
-        // src/lib/avisos/paises.ts.
-        console.warn(
-          `${fuente}: no trajo nada para ${sinDatos.join(", ")}. Si la fuente les cambió el nombre, va en src/lib/avisos/paises.ts.`,
-        );
-      }
-
-      if (!base) {
+    for (const [fuente, leer] of Object.entries(FUENTES) as [
+      Fuente,
+      Lector,
+    ][]) {
+      try {
+        const { avisos, sinDatos } = await leer(ahora);
         leidos[fuente] = avisos;
         console.log(
           `${fuente}: ${avisos.length} avisos leídos, sin tocar la base.`,
         );
-        continue;
+        if (sinDatos.length > 0) {
+          console.log(`${fuente}: no trajo nada para ${sinDatos.join(", ")}.`);
+        }
+      } catch (error) {
+        fallaron.push(fuente);
+        console.error(
+          `${fuente}: ${error instanceof Error ? error.message : String(error)}`,
+        );
       }
-
-      const { subidos, vigentes } = await cargarAvisos(
-        base,
-        fuente,
-        avisos,
-        ahora,
-      );
-      console.log(
-        `${fuente}: ${subidos} avisos de los últimos 90 días, ${vigentes} vigentes.`,
-      );
-    } catch (error) {
-      fallaron.push(fuente);
-      console.error(
-        `${fuente}: ${error instanceof Error ? error.message : String(error)}`,
-      );
     }
-  }
 
-  if (base) {
-    await borrarLosViejos(base, ahora);
-  } else if (values.salida) {
     await writeFile(values.salida, JSON.stringify(leidos, null, 2));
+    if (fallaron.length > 0)
+      throw new Error(`Fallaron: ${fallaron.join(", ")}.`);
+    return;
   }
 
-  if (fallaron.length > 0) {
+  const { caidas } = await correr(
+    baseDeSupabase(url!, clave!),
+    FUENTES,
+    ahora,
+    {
+      info: (mensaje) => console.log(mensaje),
+      // Una anotación de GitHub: se ve en el resumen de la corrida.
+      advertencia: (mensaje) => console.log(`::warning::${mensaje}`),
+      error: (mensaje) => console.error(mensaje),
+    },
+  );
+
+  if (caidas.length > 0) {
     throw new Error(
-      `Fallaron: ${fallaron.join(", ")}. Esas fuentes siguen con lo de la vez anterior.`,
+      `Sin cargar hace más de ${HORAS_SIN_CARGAR} horas: ${caidas.join(", ")}. Esas fuentes siguen con lo último que cargaron.`,
     );
   }
 }

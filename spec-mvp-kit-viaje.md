@@ -3942,7 +3942,7 @@ lee. Entonces:
 - Se borra de la base a los 90 días de publicado, siga vigente o no.
 - Si la fuente publica otro cambio, ese es un aviso nuevo.
 
-**De dónde y cada cuánto.** Un proceso de GitHub Actions cada 6 horas, como el
+**De dónde y cada cuánto.** Un proceso de GitHub Actions cada hora (28.7), como el
 de los lugares (18.10), que guarda en Supabase.
 
 **El título se arma con los datos, en el idioma de la página.** Las fuentes
@@ -4059,8 +4059,8 @@ y el enlace.
 
 **Cómo quedó.**
 
-- **La tabla `avisos`** y el workflow `.github/workflows/avisos.yml`, cada 6
-  horas, con los mismos secrets que los lugares (18.10). Cada fuente va por
+- **La tabla `avisos`** y el workflow `.github/workflows/avisos.yml`, cada
+  hora, con los mismos secrets que los lugares (18.10). Cada fuente va por
   separado: si una falla, las otras se cargan y esa queda como estaba.
 - **Qué país es cada aviso** sale de una tabla con los códigos de cada guía en
   cada fuente (`src/lib/avisos/paises.ts`): el ISO alfa-3 para GDACS y
@@ -4076,6 +4076,20 @@ y el enlace.
 - **La portada se rearma cada hora.** Si la base falla al rearmarla, sigue la
   versión anterior; si falla durante el deploy, el panel dice que no pudo
   leer los avisos.
+
+**Cada hora y no cada 6.** GitHub no garantiza los horarios programados: con
+carga los atrasa o se los saltea. En las primeras 34 horas el workflow, que
+estaba programado cada 6 horas, corrió dos veces, y los lugares de comida
+venían corriendo entre 9 y 13 horas tarde. Cada hora, aunque se saltee algunas,
+quedan muchas, y cuesta poco: un minuto por corrida, gratis en un repo
+público, y tres pedidos a las fuentes.
+
+**Una fuente caída un rato no es un error.** Cada hora, que una fuente falle
+haría fallar la corrida y GitHub mandaría un mail por hora. La carga anota
+cuándo cargó bien cada fuente (tabla `lecturas_de_avisos`), y la corrida
+falla solo si una fuente lleva más de 12 horas sin cargar, que ya no es un
+hipo sino casi siempre un cambio en su API. Antes, una caída corta queda como
+advertencia en el log y el panel sigue con lo que había.
 
 **Quedó para después.** Una página con todos los avisos, o los de cada país en
 su guía: hoy el panel muestra los más nuevos y nada más.

@@ -781,4 +781,49 @@ begin
   end;
 end $$;
 
+-- ---------------------------------------------------------------------------
+-- Las lecturas de avisos (20261209120000): solo las usa el workflow
+-- ---------------------------------------------------------------------------
+
+insert into lecturas_de_avisos (fuente, leida) values ('fcdo', now());
+
+do $$
+begin
+  set local role anon;
+  perform * from lecturas_de_avisos;
+  raise exception 'FALLO: anon pudo leer las lecturas de avisos';
+exception
+  when insufficient_privilege then
+    raise notice 'OK  anon no ve las lecturas de avisos';
+end $$;
+reset role;
+
+do $$
+begin
+  set local role anon;
+  insert into lecturas_de_avisos (fuente, leida) values ('eeuu', now());
+  raise exception 'FALLO: anon pudo anotar una lectura';
+exception
+  when insufficient_privilege then
+    raise notice 'OK  anon no puede anotar lecturas';
+end $$;
+reset role;
+
+do $$
+begin
+  set local role service_role;
+  insert into lecturas_de_avisos (fuente, leida) values ('fcdo', now())
+  on conflict (fuente) do update set leida = excluded.leida;
+  raise notice 'OK  service_role anota la lectura de una fuente';
+end $$;
+reset role;
+
+do $$
+begin
+  insert into lecturas_de_avisos (fuente, leida) values ('otra', now());
+  raise exception 'FALLA  se aceptó una fuente que no existe';
+exception when check_violation then
+  raise notice 'OK  solo las tres fuentes de avisos';
+end $$;
+
 rollback;

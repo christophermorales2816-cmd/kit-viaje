@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { type BaseDeAvisos, borrarLosViejos, cargarAvisos } from "./carga";
+import {
+  type BaseDeAvisos,
+  borrarLosViejos,
+  cargarAvisos,
+  hayQueAvisar,
+} from "./carga";
 import type { Aviso } from "./tipos";
 
 const AHORA = new Date("2026-12-07T12:00:00Z");
@@ -31,6 +36,12 @@ function baseDePrueba() {
     async borrar(antesDe) {
       llamadas.push(`borrar ${antesDe}`);
     },
+    async anotarLectura(fuente, leida) {
+      llamadas.push(`anotar ${fuente} ${leida}`);
+    },
+    async ultimaLectura() {
+      return null;
+    },
   };
 
   return { base, llamadas, subidos };
@@ -55,6 +66,7 @@ describe("cargarAvisos", () => {
     expect(llamadas).toEqual([
       "subir 2 2026-12-07T12:00:00.000Z",
       "retirar fcdo 2026-12-07T12:00:00.000Z",
+      "anotar fcdo 2026-12-07T12:00:00.000Z",
     ]);
     expect(resultado).toEqual({ subidos: 2, vigentes: 2 });
   });
@@ -64,7 +76,11 @@ describe("cargarAvisos", () => {
 
     await cargarAvisos(base, "gdacs", [], AHORA);
 
-    expect(llamadas).toEqual(["retirar gdacs 2026-12-07T12:00:00.000Z"]);
+    // Sin alertas también es una lectura buena: se anota igual.
+    expect(llamadas).toEqual([
+      "retirar gdacs 2026-12-07T12:00:00.000Z",
+      "anotar gdacs 2026-12-07T12:00:00.000Z",
+    ]);
   });
 
   it("no carga avisos de otra fuente", async () => {
@@ -89,5 +105,25 @@ describe("borrarLosViejos", () => {
     await borrarLosViejos(base, AHORA);
 
     expect(llamadas).toEqual(["borrar 2026-09-08T12:00:00.000Z"]);
+  });
+});
+
+describe("hayQueAvisar", () => {
+  it("una caída de un rato no merece un mail", () => {
+    expect(hayQueAvisar("2026-12-07T11:00:00.000Z", AHORA)).toBe(false);
+    expect(hayQueAvisar("2026-12-07T00:00:00.000Z", AHORA)).toBe(false); // 12 h justas.
+  });
+
+  it("más de 12 horas sin cargar, sí", () => {
+    expect(hayQueAvisar("2026-12-06T23:59:59.000Z", AHORA)).toBe(true);
+  });
+
+  it("si nunca cargó o no se sabe cuándo, también", () => {
+    expect(hayQueAvisar(null, AHORA)).toBe(true);
+    expect(hayQueAvisar("no es una fecha", AHORA)).toBe(true);
+  });
+
+  it("lee la fecha como la devuelve Postgres", () => {
+    expect(hayQueAvisar("2026-12-07 11:00:00+00", AHORA)).toBe(false);
   });
 });

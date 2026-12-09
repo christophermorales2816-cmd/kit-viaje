@@ -71,7 +71,7 @@ const portada = {
     abreLaFuente: "(abre la fuente original)",
     alertaRoja: "Alerta roja",
     alertaNaranja: "Alerta naranja",
-    nota: "Se actualizan cada 6 horas desde las fuentes oficiales, que tienen el detalle. Las alertas de GDACS son estimaciones automáticas: confírmalas con las autoridades del lugar.",
+    nota: "Se actualizan varias veces por día desde las fuentes oficiales, que tienen el detalle. Las alertas de GDACS son estimaciones automáticas: confírmalas con las autoridades del lugar.",
   },
 
   tarjetas: {
