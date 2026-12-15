@@ -1,4 +1,4 @@
-# Carga cada hora los avisos del panel de noticias de la portada (spec, 28.2).
+# Respaldo de la carga de los avisos del panel de noticias (spec, 28.2 y 28.7).
 #
 # QUÉ HACE
 #
@@ -7,6 +7,12 @@
 # de Supabase (herramientas/avisos/cargar.ts). La portada las lee de ahí. Es
 # gratis: GitHub Actions no cobra en un repo público, y las tres APIs son
 # abiertas.
+#
+# La carga de cada hora no es esta: la dispara Supabase contra el sitio
+# (supabase/cron/avisos.sql → src/app/api/avisos/cargar/route.ts), porque el
+# horario de GitHub se salteaba casi todas las corridas. Por horario, este
+# workflow carga solo las fuentes que esa carga dejó atrasadas más de dos
+# horas, y si están todas al día termina sin tocar nada. A mano carga todo.
 #
 # CONFIGURACIÓN
 #
@@ -26,10 +32,10 @@ name: Avisos
 on:
   schedule:
     # Cada hora. GitHub no garantiza los horarios programados: con carga los
-    # atrasa o se los saltea, y con cada 6 horas los avisos se actualizaban
-    # dos veces por día (diciembre de 2026). Cada hora, aunque se saltee
-    # algunas, quedan muchas. Cuesta poco: un minuto por corrida, gratis en un
-    # repo público, y tres pedidos a las fuentes.
+    # atrasa o se los saltea. En diciembre de 2026 corrió dos de cinco veces
+    # con cada 6 horas, y ninguna de doce con cada hora. Por eso es el
+    # respaldo y no la carga principal. Cuesta poco: casi siempre solo mira
+    # en la base cuándo cargó cada fuente y termina.
     #
     # Una fuente caída un rato no hace fallar la corrida: queda como
     # advertencia, y recién falla —y GitHub manda un mail— si pasa 12 horas
@@ -96,4 +102,11 @@ jobs:
         env:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: npx tsx herramientas/avisos/cargar.ts
+          EVENTO: ${{ github.event_name }}
+        # Por horario, de respaldo: solo lo atrasado. A mano, todo.
+        run: |
+          if [ "$EVENTO" = "schedule" ]; then
+            npx tsx herramientas/avisos/cargar.ts --si-hace-falta
+          else
+            npx tsx herramientas/avisos/cargar.ts
+          fi

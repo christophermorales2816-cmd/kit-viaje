@@ -67,16 +67,19 @@ export async function borrarLosViejos(
 }
 
 /**
- * Cuánto puede pasar una fuente sin cargar antes de que el workflow falle y
- * GitHub mande un mail.
+ * Cuánto puede pasar una fuente sin cargar antes de que la carga falle y,
+ * en el workflow de respaldo, GitHub mande un mail.
  *
- * El workflow corre cada hora, y una fuente caída un rato no es un problema:
+ * La carga corre cada hora, y una fuente caída un rato no es un problema:
  * el panel sigue con lo de antes y la próxima corrida lo pone al día. Fallar
  * por eso mandaría un mail por hora. Doce horas sin cargar, en cambio, ya no
  * es un hipo: casi siempre es que la fuente cambió su API.
  *
  * Se mide desde la última carga buena, no por corridas fallidas: GitHub a
- * veces se saltea corridas programadas, y así eso no cambia la cuenta.
+ * veces se saltea corridas programadas, y así eso no cambia la cuenta. La
+ * carga desde el sitio no manda mails (responde 500 y queda en los logs de
+ * Vercel); el mail llega por el workflow, que corre de respaldo cuando una
+ * fuente se atrasa (HORAS_PARA_EL_RESPALDO).
  */
 export const HORAS_SIN_CARGAR = 12;
 
@@ -94,4 +97,30 @@ export function hayQueAvisar(
   if (Number.isNaN(ultima)) return true;
 
   return ahora.getTime() - ultima > HORAS_SIN_CARGAR * 60 * 60 * 1000;
+}
+
+/**
+ * Cuánto puede pasar sin cargar antes de que el workflow de GitHub haga de
+ * respaldo (spec, 28.7). La carga de cada hora la dispara Supabase contra el
+ * sitio (src/app/api/avisos/cargar/route.ts); el workflow programado solo
+ * carga las fuentes que esa carga no puso al día. Dos horas: una corrida de
+ * Supabase perdida no lo despierta, dos seguidas sí.
+ *
+ * Así las dos cargas casi nunca corren juntas sobre la misma fuente. Si lo
+ * hicieran, una podría retirar un aviso que la otra acaba de subir, y el panel
+ * lo perdería hasta la hora siguiente.
+ */
+export const HORAS_PARA_EL_RESPALDO = 2;
+
+/**
+ * Si la fuente cargó bien hace menos de HORAS_PARA_EL_RESPALDO. Sin fecha, o
+ * con una que no se entiende, no está al día.
+ */
+export function estaAlDia(ultimaLectura: string | null, ahora: Date): boolean {
+  if (ultimaLectura === null) return false;
+
+  const ultima = new Date(ultimaLectura).getTime();
+  if (Number.isNaN(ultima)) return false;
+
+  return ahora.getTime() - ultima < HORAS_PARA_EL_RESPALDO * 60 * 60 * 1000;
 }

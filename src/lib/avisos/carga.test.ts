@@ -4,6 +4,7 @@ import {
   type BaseDeAvisos,
   borrarLosViejos,
   cargarAvisos,
+  estaAlDia,
   hayQueAvisar,
 } from "./carga";
 import type { Aviso } from "./tipos";
@@ -125,5 +126,18 @@ describe("hayQueAvisar", () => {
 
   it("lee la fecha como la devuelve Postgres", () => {
     expect(hayQueAvisar("2026-12-07 11:00:00+00", AHORA)).toBe(false);
+  });
+});
+
+describe("estaAlDia", () => {
+  it("cargó hace menos de 2 horas: el respaldo no hace falta", () => {
+    expect(estaAlDia("2026-12-07T11:00:00.000Z", AHORA)).toBe(true);
+    expect(estaAlDia("2026-12-07T10:00:01.000Z", AHORA)).toBe(true);
+  });
+
+  it("2 horas o más, o sin fecha que se entienda, sí", () => {
+    expect(estaAlDia("2026-12-07T10:00:00.000Z", AHORA)).toBe(false);
+    expect(estaAlDia(null, AHORA)).toBe(false);
+    expect(estaAlDia("no es una fecha", AHORA)).toBe(false);
   });
 });
