@@ -3942,8 +3942,8 @@ lee. Entonces:
 - Se borra de la base a los 90 días de publicado, siga vigente o no.
 - Si la fuente publica otro cambio, ese es un aviso nuevo.
 
-**De dónde y cada cuánto.** Un proceso de GitHub Actions cada hora (28.7), como el
-de los lugares (18.10), que guarda en Supabase.
+**De dónde y cada cuánto.** Una carga cada hora que dispara Supabase contra el
+sitio, con GitHub Actions de respaldo (28.7), y que guarda en Supabase.
 
 **El título se arma con los datos, en el idioma de la página.** Las fuentes
 publican en inglés y el sitio está en inglés y español (21). El título no se
@@ -4059,9 +4059,10 @@ y el enlace.
 
 **Cómo quedó.**
 
-- **La tabla `avisos`** y el workflow `.github/workflows/avisos.yml`, cada
-  hora, con los mismos secrets que los lugares (18.10). Cada fuente va por
-  separado: si una falla, las otras se cargan y esa queda como estaba.
+- **La tabla `avisos`**, cargada cada hora por el sitio cuando lo llama
+  Supabase, y el workflow `.github/workflows/avisos.yml` de respaldo, con los
+  mismos secrets que los lugares (18.10). Cada fuente va por separado: si una
+  falla, las otras se cargan y esa queda como estaba.
 - **Qué país es cada aviso** sale de una tabla con los códigos de cada guía en
   cada fuente (`src/lib/avisos/paises.ts`): el ISO alfa-3 para GDACS y
   Estados Unidos, y el slug del FCDO, que no sigue ningún estándar.
@@ -4090,6 +4091,25 @@ cuándo cargó bien cada fuente (tabla `lecturas_de_avisos`), y la corrida
 falla solo si una fuente lleva más de 12 horas sin cargar, que ya no es un
 hipo sino casi siempre un cambio en su API. Antes, una caída corta queda como
 advertencia en el log y el panel sigue con lo que había.
+
+**La carga de cada hora la dispara Supabase, no GitHub.** Con el horario cada
+hora, GitHub no arrancó ninguna corrida programada en el primer día: cero de
+doce. Ahora pg_cron, en Supabase, hace cada hora un POST a
+`/api/avisos/cargar` (`supabase/cron/avisos.sql`), y el sitio carga con la
+service role key que ya tenía en Vercel: no hay una clave más poderosa en un
+lugar nuevo. La ruta solo atiende a quien trae `CRON_SECRET`, que vive en
+Vercel y en Supabase Vault, y si falta no atiende a nadie. Las tres fuentes se
+leen a la vez, con 40 segundos cada una, para que la función termine dentro
+de los 60 que da cualquier plan de Vercel aunque GDACS no conteste (a veces
+tarda más de un minuto).
+
+El workflow de GitHub queda de respaldo. Por horario carga solo las fuentes
+que no cargaron en las últimas dos horas, así casi nunca corre junto con la
+carga del sitio sobre la misma fuente (si corrieran juntas, una podría retirar
+un aviso que la otra acaba de subir). Sigue siendo el que manda el mail cuando
+una fuente pasa 12 horas sin cargar: la ruta no manda mails. Se descartó
+Vercel Cron, que en el plan gratis corre una vez por día, y un servicio de
+cron externo con un token de GitHub, que es una clave más guardada afuera.
 
 **Quedó para después.** Una página con todos los avisos, o los de cada país en
 su guía: hoy el panel muestra los más nuevos y nada más.

@@ -2,24 +2,31 @@ import {
   type BaseDeAvisos,
   borrarLosViejos,
   cargarAvisos,
+  estaAlDia,
   HORAS_SIN_CARGAR,
   hayQueAvisar,
 } from "./carga";
 import type { Fuente, Lectura } from "./tipos";
 
 /**
- * Una corrida del workflow de avisos, con la base (spec, 28.2 y 28.7).
+ * Una carga de los avisos en la base (spec, 28.2 y 28.7): la que dispara
+ * Supabase cada hora contra el sitio, o la del workflow de GitHub.
  *
  * Cada fuente va por separado: si una falla, las otras se cargan igual y la
  * que falló queda con lo que cargó la última vez. Devuelve las fuentes que
  * merecen un mail —las que llevan más de HORAS_SIN_CARGAR sin cargar—, y la
  * corrida termina con error solo si hay alguna. Lo demás queda como
  * advertencia en el log: la corrida siguiente lo pone al día.
+ *
+ * Las fuentes se leen a la vez y se cargan de a una, en orden. Leer es lo que
+ * tarda (GDACS a veces más de un minuto); a la vez, la corrida dura lo que la
+ * fuente más lenta y no la suma de las tres. Cargar es rápido, y de a una el
+ * log sale siempre en el mismo orden.
  */
 
 export type Lector = (ahora: Date) => Promise<Lectura>;
 
-/** Lo que la corrida escribe en el log. `advertencia` es una anotación de GitHub. */
+/** Lo que la corrida escribe en el log. En GitHub, `advertencia` es una anotación. */
 export interface Registro {
   info(mensaje: string): void;
   advertencia(mensaje: string): void;
@@ -30,17 +37,48 @@ function mensajeDe(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+/**
+ * Las fuentes que el respaldo de GitHub tiene que cargar: las que no cargaron
+ * en las últimas HORAS_PARA_EL_RESPALDO (./carga.ts). Si la base no contesta
+ * cuándo cargó una, se la carga: mejor cargar de más que dejarla atrasada.
+ */
+export async function fuentesAtrasadas(
+  base: BaseDeAvisos,
+  fuentes: readonly Fuente[],
+  ahora: Date,
+): Promise<Fuente[]> {
+  const atrasadas: Fuente[] = [];
+
+  for (const fuente of fuentes) {
+    const ultima = await base.ultimaLectura(fuente).catch(() => null);
+    if (!estaAlDia(ultima, ahora)) atrasadas.push(fuente);
+  }
+
+  return atrasadas;
+}
+
 export async function correr(
   base: BaseDeAvisos,
-  lectores: Readonly<Record<Fuente, Lector>>,
+  lectores: Readonly<Partial<Record<Fuente, Lector>>>,
   ahora: Date,
   registro: Registro,
 ): Promise<{ caidas: string[] }> {
   const caidas: string[] = [];
+  const fuentes = Object.entries(lectores) as [Fuente, Lector][];
 
-  for (const [fuente, leer] of Object.entries(lectores) as [Fuente, Lector][]) {
+  // Una promesa que no rechaza: el error se mira abajo, fuente por fuente.
+  const lecturas = fuentes.map(([, leer]) =>
+    leer(ahora).then(
+      (lectura) => ({ ok: true as const, lectura }),
+      (error: unknown) => ({ ok: false as const, error }),
+    ),
+  );
+
+  for (const [indice, [fuente]] of fuentes.entries()) {
     try {
-      const { avisos, sinDatos } = await leer(ahora);
+      const leida = await lecturas[indice];
+      if (!leida.ok) throw leida.error;
+      const { avisos, sinDatos } = leida.lectura;
 
       if (sinDatos.length > 0) {
         // No es un error: puede ser un país que la fuente dejó de cubrir.
@@ -73,7 +111,7 @@ export async function correr(
         caidas.push(`${fuente} (última carga buena: ${ultima ?? "ninguna"})`);
       } else {
         registro.advertencia(
-          `${fuente} falló esta vez y sigue con lo que cargó el ${ultima}. El workflow falla recién si pasa ${HORAS_SIN_CARGAR} horas sin cargar.`,
+          `${fuente} falló esta vez y sigue con lo que cargó el ${ultima}. La carga falla recién si pasa ${HORAS_SIN_CARGAR} horas sin cargar.`,
         );
       }
     }

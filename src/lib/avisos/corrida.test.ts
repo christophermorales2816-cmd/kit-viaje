@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type { BaseDeAvisos } from "./carga";
-import { correr, type Lector, type Registro } from "./corrida";
+import {
+  correr,
+  fuentesAtrasadas,
+  type Lector,
+  type Registro,
+} from "./corrida";
 import type { Aviso, Fuente } from "./tipos";
 
 const AHORA = new Date("2026-12-07T12:00:00Z");
@@ -195,5 +200,76 @@ describe("una corrida", () => {
         l.startsWith("advertencia fcdo: no trajo nada para peru"),
       ),
     ).toBe(true);
+  });
+
+  it("lee las fuentes a la vez: una lenta no demora a las otras", async () => {
+    const { base } = baseDePrueba({});
+    const { registro, lineas } = registroDePrueba();
+    const empezadas: string[] = [];
+
+    let soltarFcdo!: () => void;
+    const fcdo: Lector = () => {
+      empezadas.push("fcdo");
+      return new Promise((resolver) => {
+        soltarFcdo = () => resolver({ avisos: [aviso("fcdo")], sinDatos: [] });
+      });
+    };
+    const eeuu: Lector = async () => {
+      empezadas.push("eeuu");
+      return { avisos: [aviso("eeuu")], sinDatos: [] };
+    };
+
+    const corrida = correr(
+      base,
+      { fcdo, eeuu, gdacs: sinAlertas },
+      AHORA,
+      registro,
+    );
+    await Promise.resolve();
+    expect(empezadas).toEqual(["fcdo", "eeuu"]);
+
+    soltarFcdo();
+    await corrida;
+
+    // El log, igual, en el orden de las fuentes.
+    expect(lineas.map((l) => l.split(":")[0])).toEqual([
+      "info fcdo",
+      "info eeuu",
+      "info gdacs",
+    ]);
+  });
+
+  it("puede cargar solo algunas fuentes", async () => {
+    const { base, anotadas } = baseDePrueba({});
+    const { registro } = registroDePrueba();
+
+    await correr(base, { gdacs: sinAlertas }, AHORA, registro);
+
+    expect(Object.keys(anotadas)).toEqual(["gdacs"]);
+  });
+});
+
+describe("fuentesAtrasadas", () => {
+  it("son las que no cargaron en las últimas 2 horas", async () => {
+    const { base } = baseDePrueba({
+      fcdo: "2026-12-07T11:41:00.000Z",
+      eeuu: "2026-12-07T09:41:00.000Z",
+    });
+
+    expect(
+      await fuentesAtrasadas(base, ["fcdo", "eeuu", "gdacs"], AHORA),
+    ).toEqual(["eeuu", "gdacs"]);
+  });
+
+  it("si la base no contesta, todas", async () => {
+    const { base } = baseDePrueba(
+      { fcdo: "2026-12-07T11:41:00.000Z" },
+      { fallaLectura: true },
+    );
+
+    expect(await fuentesAtrasadas(base, ["fcdo", "eeuu"], AHORA)).toEqual([
+      "fcdo",
+      "eeuu",
+    ]);
   });
 });
