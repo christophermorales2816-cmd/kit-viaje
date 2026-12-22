@@ -19,6 +19,8 @@ function aviso(pais: string, publicado: string, vigente = true): Aviso {
     publicado,
     enlace: `https://www.gov.uk/foreign-travel-advice/${pais}`,
     vigente,
+    cambio: "actualiza",
+    temas: [],
   };
 }
 

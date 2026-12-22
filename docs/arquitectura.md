@@ -35,7 +35,7 @@ vuelve a ellos por un link con un token.
 
 | Ruta                          | Qué es                                                                     | Render                                                                                | Lee de Supabase      |
 | ----------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------- |
-| `/`                           | Portada: el globo, las noticias y las secciones para explorar              | Estática, se rearma cada hora (`revalidate = 3600`) por los avisos                    | Sí: `avisos`         |
+| `/`                           | Portada: el globo, las noticias y las secciones para explorar              | Estática, se rearma con cada carga de avisos (etiqueta `avisos`), o cada hora         | Sí: `avisos`         |
 | `/destinos`                   | Todos los destinos, por continente y zona                                  | Estática                                                                              | No                   |
 | `/destinos/[continente]`      | Los destinos de un continente                                              | Estática (5, por `generateStaticParams`)                                              | No                   |
 | `/nosotros`                   | Qué es el sitio, cómo se hace y de dónde salen los datos                   | Estática                                                                              | No                   |

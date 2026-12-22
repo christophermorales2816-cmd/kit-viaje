@@ -18,10 +18,14 @@ function relleno<T>(cuantos: number, uno: (i: number) => T): T[] {
   return Array.from({ length: cuantos }, (_, i) => uno(i));
 }
 
-function paisDelFcdo(slug: string, publicado: string) {
+function paisDelFcdo(
+  slug: string,
+  publicado: string,
+  cambio = "Updated information about protests (‘Safety and security’ page).",
+) {
   return {
     base_path: `/foreign-travel-advice/${slug}`,
-    details: { country: { name: slug, slug } },
+    details: { change_description: cambio, country: { name: slug, slug } },
     public_updated_at: publicado,
     web_url: `https://www.gov.uk/foreign-travel-advice/${slug}`,
   };
@@ -54,8 +58,22 @@ describe("avisosDelFcdo", () => {
         publicado: "2026-11-26T10:26:20.000Z",
         enlace: "https://www.gov.uk/foreign-travel-advice/peru",
         vigente: true,
+        cambio: "actualiza",
+        temas: ["protestas"],
       },
     ]);
+  });
+
+  it("sin la descripción del cambio, el aviso entra igual", () => {
+    const peru = paisDelFcdo("peru", "2026-11-26T10:26:20Z");
+    const { avisos } = avisosDelFcdo(
+      indiceDelFcdo({
+        ...peru,
+        details: { country: peru.details.country } as typeof peru.details,
+      }),
+    );
+
+    expect(avisos[0]).toMatchObject({ cambio: "actualiza", temas: [] });
   });
 
   it("junta en una guía los países que la fuente separa", () => {
@@ -281,6 +299,31 @@ describe("avisosDeGdacs", () => {
       "japon",
       "israel-y-palestina",
     ]);
+  });
+
+  it("sin países afectados, usa el que GDACS le pone al evento", () => {
+    // El terremoto de Turquía del 19 de diciembre de 2026, tal como llegó.
+    const { avisos } = avisosDeGdacs(
+      gdacs(
+        evento({
+          eventtype: "EQ",
+          eventid: 1583419,
+          alertlevel: "Orange",
+          fromdate: "2026-12-19T21:36:22",
+          iso3: "TUR",
+          affectedcountries: [],
+        }),
+      ),
+      new Date("2026-12-22T20:00:00Z"),
+    );
+
+    expect(avisos).toHaveLength(1);
+    expect(avisos[0]).toMatchObject({
+      id: "gdacs:EQ1583419:turquia",
+      pais: "turquia",
+      vigente: true,
+      alerta: "naranja",
+    });
   });
 
   it("deja afuera lo de alta mar, lo verde y lo de hace más de 90 días", () => {

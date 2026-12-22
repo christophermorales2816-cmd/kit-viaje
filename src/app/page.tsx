@@ -34,10 +34,10 @@ import { textos } from "@/i18n/servidor";
  */
 
 /**
- * La portada se vuelve a armar cada hora, por los avisos del panel de
- * noticias (spec, 28.2): se cargan cada hora (28.7), y así uno nuevo
- * aparece en la portada en un par de horas. Es una lectura a la base por hora, no
- * una por visita.
+ * La portada se vuelve a armar cuando la carga trae los avisos del panel de
+ * noticias, cada hora (spec, 28.8; src/app/api/avisos/cargar/route.ts). Esta
+ * hora de vigencia es el respaldo, para cuando los carga el workflow de GitHub,
+ * que no puede avisarle al sitio.
  */
 export const revalidate = 3600;
 

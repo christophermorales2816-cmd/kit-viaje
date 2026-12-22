@@ -1,3 +1,4 @@
+import { queCambio } from "./cambios";
 import { CODIGOS_DE_LOS_PAISES } from "./paises";
 import {
   type Alerta,
@@ -18,8 +19,10 @@ import {
  * - FCDO: el índice del Content API de GOV.UK trae una entrada por país con
  *   la fecha de su último cambio (`public_updated_at`, que solo se mueve con
  *   los cambios importantes, no con una coma corregida). El cambio vigente es
- *   el último: cuando publica otro, el anterior deja de estarlo. Licencia:
- *   Open Government Licence v3.0, que pide citar la fuente.
+ *   el último: cuando publica otro, el anterior deja de estarlo. Trae también
+ *   una línea que lo describe, de la que salen qué hizo y sobre qué temas
+ *   (./cambios.ts). Licencia: Open Government Licence v3.0, que pide citar la
+ *   fuente.
  * - Estados Unidos: la API del Departamento de Estado trae una recomendación
  *   por país, con su nivel y su fecha. Igual que el FCDO, la vigente es la
  *   última. Es dominio público: es una obra del gobierno federal.
@@ -134,7 +137,8 @@ export function avisosDelFcdo(json: unknown): Lectura {
 
   for (const hijo of hijos) {
     const entrada = registro(hijo);
-    const slug = texto(registro(registro(entrada?.details)?.country)?.slug);
+    const detalles = registro(entrada?.details);
+    const slug = texto(registro(detalles?.country)?.slug);
     const publicado = fecha(entrada?.public_updated_at);
     const enlace = texto(entrada?.web_url);
 
@@ -151,6 +155,7 @@ export function avisosDelFcdo(json: unknown): Lectura {
       publicado,
       enlace,
       vigente: true,
+      ...queCambio(texto(detalles?.change_description) ?? ""),
     });
   }
 
@@ -228,6 +233,27 @@ const SIN_RECOMENDACION_DE_EEUU = new Set([
 const ALERTAS: Record<string, Alerta> = { Orange: "naranja", Red: "roja" };
 
 /**
+ * Los países de un evento de GDACS, en ISO alfa-3: los afectados o, si esa
+ * lista viene vacía, el país que GDACS le pone al evento (`iso3`).
+ *
+ * La lista vacía no quiere decir alta mar: ahí `iso3` también viene vacío. El
+ * terremoto del 19 de diciembre de 2026 en Turquía llegó en naranja y en
+ * curso, con `iso3: "TUR"` y sin afectados. Era la única alerta vigente del
+ * mundo, y el panel decía que no había ninguna.
+ */
+function codigosDelEvento(p: Record<string, unknown>): string[] {
+  const afectados = Array.isArray(p.affectedcountries)
+    ? p.affectedcountries.map((afectado) => texto(registro(afectado)?.iso3))
+    : [];
+
+  const codigos = afectados.filter((codigo) => codigo !== null);
+  if (codigos.length > 0) return codigos;
+
+  const propio = texto(p.iso3);
+  return propio ? [propio] : [];
+}
+
+/**
  * Los eventos de GDACS, uno por país con guía afectado. Lo que pasa en alta
  * mar no tiene países y queda afuera, y un sismo chico no llega a naranja
  * (spec, 28.1).
@@ -267,6 +293,7 @@ export function avisosDeGdacs(json: unknown, ahora: Date): Lectura {
     );
 
     if (
+      !p ||
       !evento ||
       !EVENTOS.includes(evento as Evento) ||
       (typeof id !== "number" && typeof id !== "string") ||
@@ -278,15 +305,8 @@ export function avisosDeGdacs(json: unknown, ahora: Date): Lectura {
       continue;
     }
 
-    const afectados = Array.isArray(p?.affectedcountries)
-      ? p.affectedcountries.map((afectado) => texto(registro(afectado)?.iso3))
-      : [texto(p?.iso3)];
-
     const paises = new Set(
-      afectados.flatMap((codigo) => {
-        const pais = codigo ? POR_ISO3.get(codigo) : undefined;
-        return pais ? [pais] : [];
-      }),
+      codigosDelEvento(p).flatMap((codigo) => POR_ISO3.get(codigo) ?? []),
     );
 
     for (const pais of paises) {
@@ -296,7 +316,7 @@ export function avisosDeGdacs(json: unknown, ahora: Date): Lectura {
         pais,
         publicado,
         enlace,
-        vigente: p?.iscurrent === true || p?.iscurrent === "true",
+        vigente: p.iscurrent === true || p.iscurrent === "true",
         evento: evento as Evento,
         alerta,
       });

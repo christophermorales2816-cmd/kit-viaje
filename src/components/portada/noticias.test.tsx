@@ -28,6 +28,8 @@ const PERU: Aviso = {
   publicado: "2026-11-26T10:26:20.000Z",
   enlace: "https://www.gov.uk/foreign-travel-advice/peru",
   vigente: true,
+  cambio: "actualiza",
+  temas: ["protestas"],
 };
 
 function panel(columnas: Parameters<typeof PanelDeAvisos>[0]["columnas"]) {
@@ -46,7 +48,7 @@ describe("el panel de avisos", () => {
 
     expect(html).toContain("Alerta roja: ciclón tropical en Filipinas");
     expect(html).toContain(
-      "Reino Unido actualizó su recomendación de viaje para Perú",
+      "Reino Unido actualizó su recomendación de viaje para Perú: protestas",
     );
     expect(html).toContain("Cancillería del Reino Unido (FCDO)");
     expect(html).toContain("26 de noviembre de 2026");
