@@ -33,6 +33,57 @@ export type Alerta = "naranja" | "roja";
 /** Los cuatro niveles de las recomendaciones de Estados Unidos. */
 export type Nivel = 1 | 2 | 3 | 4;
 
+/**
+ * Qué hizo el Reino Unido en un cambio (./cambios.ts): cambió a dónde
+ * desaconseja viajar, sumó información, sacó información, o la actualizó.
+ */
+export const CAMBIOS = ["consejo", "nueva", "retira", "actualiza"] as const;
+
+export type Cambio = (typeof CAMBIOS)[number];
+
+/**
+ * Sobre qué es un cambio del Reino Unido (./cambios.ts). Los últimos seis son
+ * las páginas de su recomendación, para cuando el cambio no nombra un asunto
+ * más concreto.
+ */
+export const TEMAS = [
+  "terremoto",
+  "tsunami",
+  "volcan",
+  "ciclon",
+  "inundaciones",
+  "incendios",
+  "clima",
+  "huelga",
+  "protestas",
+  "elecciones",
+  "emergencia",
+  "toque-de-queda",
+  "terrorismo",
+  "explosion",
+  "conflicto",
+  "tensiones",
+  "delitos",
+  "enfermedades",
+  "metanol",
+  "drogas",
+  "vapeadores",
+  "medicamentos",
+  "vuelos",
+  "fronteras",
+  "combustible",
+  "electricidad",
+  "agua",
+  "advertencias",
+  "entrada",
+  "seguridad",
+  "zonas",
+  "salud",
+  "ayuda",
+] as const;
+
+export type Tema = (typeof TEMAS)[number];
+
 interface DatosComunes {
   id: string;
   /** El slug de la guía del país. */
@@ -47,7 +98,7 @@ interface DatosComunes {
 
 export type Aviso = DatosComunes &
   (
-    | { fuente: "fcdo" }
+    | { fuente: "fcdo"; cambio: Cambio; temas: Tema[] }
     | { fuente: "eeuu"; nivel: Nivel }
     | { fuente: "gdacs"; evento: Evento; alerta: Alerta }
   );

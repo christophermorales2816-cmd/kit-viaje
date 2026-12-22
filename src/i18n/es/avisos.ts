@@ -1,3 +1,5 @@
+import type { Tema } from "@/lib/avisos/tipos";
+
 /**
  * Los avisos del panel de noticias (spec, 28.2). Las fuentes publican en
  * inglés, y el título no se traduce: se arma con los datos del aviso y estos
@@ -6,13 +8,67 @@
  */
 const avisos = {
   titulos: {
-    fcdo: (pais: string) =>
-      `Reino Unido actualizó su recomendación de viaje para ${pais}`,
+    /** Según qué hizo el Reino Unido (src/lib/avisos/cambios.ts). */
+    fcdo: {
+      // Para más o para menos: la línea del FCDO no siempre deja saber cuál.
+      consejo: (pais: string) =>
+        `Reino Unido cambió dónde desaconseja viajar en ${pais}`,
+      nueva: (pais: string) =>
+        `Reino Unido agregó información a su recomendación de viaje para ${pais}`,
+      retira: (pais: string) =>
+        `Reino Unido retiró información de su recomendación de viaje para ${pais}`,
+      actualiza: (pais: string) =>
+        `Reino Unido actualizó su recomendación de viaje para ${pais}`,
+    },
+    conTemas: (titulo: string, temas: string) => `${titulo}: ${temas}`,
     eeuu: (pais: string, nivel: number, queDice: string) =>
       `Estados Unidos actualizó su recomendación de viaje para ${pais}: nivel ${nivel}, ${queDice}`,
     gdacs: (alerta: string, evento: string, pais: string) =>
       `Alerta ${alerta}: ${evento} en ${pais}`,
   },
+
+  /**
+   * Sobre qué es un cambio del Reino Unido. En general y en plural: el dato
+   * dice que el cambio nombra terremotos, no que hubo uno.
+   */
+  temas: {
+    terremoto: "terremotos",
+    tsunami: "tsunamis",
+    volcan: "volcanes",
+    ciclon: "ciclones tropicales",
+    inundaciones: "inundaciones",
+    incendios: "incendios forestales",
+    clima: "clima extremo",
+    huelga: "huelgas",
+    protestas: "protestas",
+    elecciones: "elecciones",
+    emergencia: "estado de emergencia",
+    "toque-de-queda": "toque de queda",
+    terrorismo: "terrorismo",
+    explosion: "explosiones",
+    conflicto: "conflicto armado",
+    tensiones: "tensiones regionales",
+    delitos: "delitos",
+    enfermedades: "enfermedades",
+    metanol: "intoxicación con metanol",
+    drogas: "drogas",
+    vapeadores: "vapeadores",
+    medicamentos: "medicamentos",
+    vuelos: "vuelos",
+    fronteras: "fronteras",
+    combustible: "combustible",
+    electricidad: "electricidad",
+    agua: "agua",
+
+    // Las páginas de la recomendación.
+    advertencias: "advertencias",
+    // Esa página es para quien viaja con pasaporte británico, y lo dice.
+    entrada: "entrada con pasaporte británico",
+    seguridad: "seguridad",
+    zonas: "riesgos por zona",
+    salud: "salud",
+    ayuda: "contactos de ayuda",
+  } satisfies Record<Tema, string>,
 
   /** Lo que dice cada nivel de Estados Unidos, en sus palabras. */
   niveles: {

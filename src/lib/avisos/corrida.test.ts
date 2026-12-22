@@ -20,6 +20,8 @@ function aviso(fuente: "fcdo" | "eeuu"): Aviso {
         publicado: "2026-12-01T00:00:00.000Z",
         enlace: "https://www.gov.uk/foreign-travel-advice/peru",
         vigente: true,
+        cambio: "actualiza",
+        temas: [],
       }
     : {
         id: "eeuu:PER:x",

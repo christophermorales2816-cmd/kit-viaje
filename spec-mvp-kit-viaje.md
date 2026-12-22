@@ -4113,3 +4113,51 @@ cron externo con un token de GitHub, que es una clave más guardada afuera.
 
 **Quedó para después.** Una página con todos los avisos, o los de cada país en
 su guía: hoy el panel muestra los más nuevos y nada más.
+
+### 28.8 Los avisos dicen qué cambió, y la portada los muestra enseguida
+
+A dos semanas de publicado, el panel tenía tres problemas (22 de diciembre de
+2026).
+
+**La única alerta vigente no aparecía.** GDACS mandó el terremoto de Turquía
+del 19 de diciembre en naranja y en curso, con la lista de países afectados
+vacía y el país en otro campo (`iso3`). La carga miraba solo la lista, lo
+descartaba, y la columna de clima decía que no había ninguna alerta. Ahora, si
+la lista viene vacía, usa ese campo. Lo de alta mar sigue afuera: ahí vienen
+vacíos los dos.
+
+**"Reino Unido actualizó su recomendación" no es una noticia.** El índice del
+FCDO, que la carga ya bajaba, trae una línea que describe cada cambio. De ahí
+salen dos datos (`src/lib/avisos/cambios.ts`):
+
+- **qué hizo**: cambió a dónde desaconseja viajar, agregó información, la
+  retiró o la actualizó;
+- **sobre qué**: hasta tres temas de una lista fija (terremotos, protestas,
+  vuelos…) o, si no nombra ninguno, la página que cambió (seguridad, salud…).
+
+El título los dice con el diccionario: "Reino Unido actualizó su recomendación
+de viaje para Filipinas: volcanes". Sigue la regla de 28.2: no se guarda ni se
+traduce el texto. Un tema afirma solo que el cambio lo nombra, y por eso van en
+general y en plural: "terremotos", no "un terremoto".
+
+La lista de palabras se armó y se probó contra los 3.214 cambios que el FCDO
+publicó entre enero de 2025 y diciembre de 2026: el 54 % nombra un tema, el
+43 % solo la página, y el 3 % ninguna de las dos y queda con el título de
+siempre. Lo que se escapa es para el lado prudente: unos pocos cambios de
+consejo escritos sin "now" salen como "actualizó", que es cierto.
+
+**Los cambios que son solo de requisitos de entrada no van en el panel.** Valen
+para el pasaporte británico, y los requisitos por pasaporte están afuera
+(28.1). Son el 18 % de los cambios, y llegan juntos: el 18 de diciembre el FCDO
+publicó el mismo para los 29 países de Schengen en diez minutos. Se guardan
+igual, para cuando haya una página por país. Si nombran un tema más concreto,
+como los vapeadores en Tailandia, entran.
+
+**La portada se rearma con cada carga.** Dependía de su hora de vigencia, y la
+primera visita después de esa hora ve la versión anterior: con pocas visitas, la
+de hace muchas horas. Ahora la carga vence la etiqueta `avisos` y visita la
+portada, así que esa versión anterior le toca a la carga y no a una persona. Se
+descartó `revalidatePath("/")`: no conserva la versión anterior, y probado con
+la base caída después de una carga, la portada entera respondía 500. Con la
+etiqueta sigue con los últimos avisos buenos. Cuando carga el respaldo de
+GitHub, que no puede avisarle al sitio, sigue valiendo la hora de vigencia.

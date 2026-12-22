@@ -5,7 +5,7 @@ import { getGuide } from "@/content/guias";
 import { TEXTOS_DE_LOS_AVISOS, type TextosDeLosAvisos } from "@/i18n/avisos";
 import { TEXTOS_DE_LA_PORTADA, type TextosDeLaPortada } from "@/i18n/portada";
 import { textos } from "@/i18n/servidor";
-import { avisosVigentes } from "@/lib/avisos/base";
+import { avisosDelPanel } from "@/lib/avisos/base";
 import type { Aviso } from "@/lib/avisos/tipos";
 import { tituloDelAviso } from "@/lib/avisos/titulo";
 import { formatDate } from "@/lib/format";
@@ -24,7 +24,7 @@ import { EncabezadoDeSeccion } from "./encabezado-de-seccion";
  * siguiente (28.5).
  *
  * Los avisos se cargan cada hora (src/app/api/avisos/cargar/route.ts, que
- * llama Supabase) y la portada se vuelve a armar cada hora (src/app/page.tsx).
+ * llama Supabase), y esa carga hace que la portada se vuelva a armar.
  */
 
 /** Cuántos avisos muestra cada columna: los más nuevos. */
@@ -58,17 +58,19 @@ export async function Noticias() {
 /**
  * Los avisos de cada columna, o null si la base no respondió.
  *
- * Al volver a armar la página en producción, un error se deja pasar: Next
- * sigue sirviendo la última portada buena y reintenta en la próxima visita,
- * que es mejor que una hora con "no pudimos leer". Durante el build no hay
+ * Al volver a armar la página en producción, una base que falla no llega acá:
+ * la caché devuelve los últimos avisos buenos (src/lib/avisos/base.ts). Si no
+ * tiene ninguno, el error se deja pasar: Next sigue sirviendo la última portada
+ * buena y reintenta en la próxima visita, que es mejor que una hora con "no
+ * pudimos leer". Durante el build no hay
  * portada anterior, y un hipo de Supabase no tiene por qué frenar un deploy:
  * ahí la portada sale con el cartel.
  */
 async function leerLosAvisos(): Promise<Columnas | null> {
   try {
     const [clima, cancillerias] = await Promise.all([
-      avisosVigentes(["gdacs"], AVISOS_POR_COLUMNA),
-      avisosVigentes(["fcdo", "eeuu"], AVISOS_POR_COLUMNA),
+      avisosDelPanel(["gdacs"], AVISOS_POR_COLUMNA),
+      avisosDelPanel(["fcdo", "eeuu"], AVISOS_POR_COLUMNA),
     ]);
     return { clima, cancillerias };
   } catch (error) {

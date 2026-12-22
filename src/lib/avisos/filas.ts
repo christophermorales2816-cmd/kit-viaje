@@ -1,12 +1,19 @@
 import {
   type Aviso,
+  type Cambio,
+  CAMBIOS,
   EVENTOS,
   type Evento,
   FUENTES,
   type Fuente,
+  type Tema,
+  TEMAS,
 } from "./tipos";
 
-/** Una fila de la tabla `avisos` (supabase/migrations/20261207120000_avisos.sql). */
+/**
+ * Una fila de la tabla `avisos` (supabase/migrations/20261207120000_avisos.sql
+ * y 20261222210000_cambios_de_los_avisos.sql).
+ */
 export interface FilaDeAviso {
   id: string;
   fuente: Fuente;
@@ -18,6 +25,8 @@ export interface FilaDeAviso {
   nivel: number | null;
   evento: string | null;
   alerta: string | null;
+  cambio: string | null;
+  temas: string[] | null;
 }
 
 export function filaDelAviso(aviso: Aviso, leido: string): FilaDeAviso {
@@ -34,6 +43,8 @@ export function filaDelAviso(aviso: Aviso, leido: string): FilaDeAviso {
     nivel: aviso.fuente === "eeuu" ? aviso.nivel : null,
     evento: aviso.fuente === "gdacs" ? aviso.evento : null,
     alerta: aviso.fuente === "gdacs" ? aviso.alerta : null,
+    cambio: aviso.fuente === "fcdo" ? aviso.cambio : null,
+    temas: aviso.fuente === "fcdo" ? aviso.temas : null,
   };
 }
 
@@ -70,7 +81,19 @@ export function avisoDeLaFila(valor: unknown): Aviso | null {
 
   switch (fuente as Fuente) {
     case "fcdo":
-      return { ...comun, fuente: "fcdo" };
+      // Sin cambio ni temas —un aviso cargado antes de que existieran—, o con
+      // un tema que este código no conoce, queda el título de siempre: que la
+      // recomendación se actualizó es cierto igual.
+      return {
+        ...comun,
+        fuente: "fcdo",
+        cambio: CAMBIOS.includes(fila.cambio as Cambio)
+          ? (fila.cambio as Cambio)
+          : "actualiza",
+        temas: Array.isArray(fila.temas)
+          ? fila.temas.filter((tema): tema is Tema => TEMAS.includes(tema))
+          : [],
+      };
     case "eeuu":
       return fila.nivel === 1 ||
         fila.nivel === 2 ||

@@ -15,6 +15,16 @@ const base: BaseDeAvisos = {
   ultimaLectura: vi.fn(async () => null),
 };
 
+const revalidateTag = vi.fn();
+const despues = vi.fn<(tarea: () => Promise<void>) => void>();
+
+vi.mock("next/cache", () => ({
+  revalidateTag: (...args: unknown[]) => revalidateTag(...args),
+  unstable_cache: (lectura: unknown) => lectura,
+}));
+vi.mock("next/server", () => ({
+  after: (tarea: () => Promise<void>) => despues(tarea),
+}));
 vi.mock("@/lib/supabase/admin", () => ({ adminClient: () => ({}) }));
 vi.mock("@/lib/avisos/supabase", () => ({ baseDeSupabase: () => base }));
 vi.mock("@/lib/avisos/lectores", () => ({
@@ -60,6 +70,9 @@ describe("POST /api/avisos/cargar", () => {
     expect(respuesta.headers.get("cache-control")).toBe("no-store");
     expect(cuerpo.caidas).toEqual([]);
     expect(base.anotarLectura).toHaveBeenCalledTimes(3);
+    // "max" y no un vencimiento inmediato: la portada anterior se sigue
+    // sirviendo mientras se arma la nueva, y si la base falla, después.
+    expect(revalidateTag).toHaveBeenCalledWith("avisos", "max");
   });
 
   it("sin el secreto, o con otro, no toca nada", async () => {
@@ -76,6 +89,8 @@ describe("POST /api/avisos/cargar", () => {
 
     expect(lectores).not.toHaveBeenCalled();
     expect(base.anotarLectura).not.toHaveBeenCalled();
+    expect(revalidateTag).not.toHaveBeenCalled();
+    expect(despues).not.toHaveBeenCalled();
   });
 
   it("si CRON_SECRET falta o es corto, no atiende a nadie", async () => {
@@ -98,5 +113,26 @@ describe("POST /api/avisos/cargar", () => {
     expect(cuerpo.caidas).toEqual(["gdacs (última carga buena: ninguna)"]);
     expect(cuerpo.lineas).toContain("Error: gdacs: respondió 503.");
     expect(base.anotarLectura).toHaveBeenCalledTimes(2);
+    // Lo que sí cargó tiene que verse.
+    expect(revalidateTag).toHaveBeenCalledWith("avisos", "max");
+  });
+
+  it("después de responder visita la portada, y si no puede no es un error", async () => {
+    const visitar = vi.spyOn(globalThis, "fetch");
+    await pedir(`Bearer ${SECRETO}`);
+    const [tarea] = despues.mock.calls[0];
+
+    // En local no hay dominio que visitar.
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "");
+    await tarea();
+    expect(visitar).not.toHaveBeenCalled();
+
+    vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "www.ejemplo.com");
+    visitar.mockResolvedValueOnce(new Response("ok"));
+    await tarea();
+    expect(visitar.mock.calls[0][0]).toBe("https://www.ejemplo.com");
+
+    visitar.mockRejectedValueOnce(new Error("sin red"));
+    await expect(tarea()).resolves.toBeUndefined();
   });
 });

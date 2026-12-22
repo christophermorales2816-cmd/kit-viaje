@@ -779,6 +779,41 @@ begin
   exception when check_violation then
     raise notice 'OK  el enlace de un aviso es https';
   end;
+
+  -- Qué cambió (20261222210000): con y sin esos datos, solo el Reino Unido.
+  insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, cambio, temas)
+  values ('fcdo:peru:z', 'fcdo', 'peru', now(), 'https://example.org', true, now(),
+          'actualiza', array['protestas', 'vuelos']),
+         ('fcdo:chile:z', 'fcdo', 'chile', now(), 'https://example.org', true, now(),
+          'retira', array[]::text[]),
+         ('fcdo:cuba:z', 'fcdo', 'cuba', now(), 'https://example.org', true, now(),
+          null, null);
+  raise notice 'OK  un aviso del FCDO dice qué cambió, o nada';
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, nivel, temas)
+    values ('eeuu:PER:z', 'eeuu', 'peru', now(), 'https://example.org', true, now(), 2, array['protestas']);
+    raise exception 'FALLA  se aceptó un aviso de Estados Unidos con temas';
+  exception when check_violation then
+    raise notice 'OK  solo el FCDO lleva cambio y temas';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, cambio)
+    values ('fcdo:peru:w', 'fcdo', 'peru', now(), 'https://example.org', true, now(), 'otro');
+    raise exception 'FALLA  se aceptó un cambio que no existe';
+  exception when check_violation then
+    raise notice 'OK  solo los cuatro cambios conocidos';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, temas)
+    values ('fcdo:peru:v', 'fcdo', 'peru', now(), 'https://example.org', true, now(),
+            array['a', 'b', 'c', 'd']);
+    raise exception 'FALLA  se aceptó un aviso con cuatro temas';
+  exception when check_violation then
+    raise notice 'OK  hasta tres temas por aviso';
+  end;
 end $$;
 
 -- ---------------------------------------------------------------------------

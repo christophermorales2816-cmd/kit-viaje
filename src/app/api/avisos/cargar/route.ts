@@ -1,9 +1,14 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
+import { revalidateTag } from "next/cache";
+import { after } from "next/server";
+
+import { ETIQUETA_DE_LOS_AVISOS } from "@/lib/avisos/base";
 import { HORAS_SIN_CARGAR } from "@/lib/avisos/carga";
 import { correr } from "@/lib/avisos/corrida";
 import { lectoresDeLaRed } from "@/lib/avisos/lectores";
 import { baseDeSupabase } from "@/lib/avisos/supabase";
+import { urlDelSitio } from "@/lib/sitio/url";
 import { adminClient } from "@/lib/supabase/admin";
 
 /**
@@ -53,6 +58,28 @@ function respuesta(status: number, cuerpo: object): Response {
   });
 }
 
+/**
+ * Visita la portada para que se rearme ahora. Una página vencida se rearma con
+ * la primera visita, y a esa visita le toca todavía la anterior: en un sitio
+ * con pocas visitas, la de hace muchas horas. Mejor que le toque a la carga.
+ *
+ * Si falla no pasa nada: la rearma la próxima visita. En local no hay dominio
+ * y no se hace.
+ */
+async function rearmarLaPortada(): Promise<void> {
+  const sitio = urlDelSitio();
+  if (!sitio) return;
+
+  try {
+    const portada = await fetch(sitio, { signal: AbortSignal.timeout(8_000) });
+    await portada.body?.cancel();
+  } catch (error) {
+    console.warn(
+      `Avisos: no se pudo visitar la portada. ${error instanceof Error ? error.message : String(error)}`,
+    );
+  }
+}
+
 export async function POST(request: Request): Promise<Response> {
   const secreto = process.env.CRON_SECRET?.trim() ?? "";
 
@@ -92,6 +119,11 @@ export async function POST(request: Request): Promise<Response> {
       },
     },
   );
+
+  // La portada se rearma con lo que se acaba de cargar. Va aunque una fuente
+  // haya fallado, porque las otras cargaron.
+  revalidateTag(ETIQUETA_DE_LOS_AVISOS, "max");
+  after(rearmarLaPortada);
 
   if (caidas.length > 0) {
     const mensaje = `Sin cargar hace más de ${HORAS_SIN_CARGAR} horas: ${caidas.join(", ")}.`;

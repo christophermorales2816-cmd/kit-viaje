@@ -11,6 +11,8 @@ const AVISOS: Aviso[] = [
     publicado: "2026-11-26T10:26:20.000Z",
     enlace: "https://www.gov.uk/foreign-travel-advice/peru",
     vigente: true,
+    cambio: "nueva",
+    temas: ["protestas", "vuelos"],
   },
   {
     id: "eeuu:GTM:2026-12-01T00:00:00.000Z",
@@ -50,6 +52,30 @@ describe("las filas de la base", () => {
       "TC",
       "roja",
     ]);
+    expect([fcdo.cambio, fcdo.temas]).toEqual([
+      "nueva",
+      ["protestas", "vuelos"],
+    ]);
+    for (const otra of [eeuu, gdacs]) {
+      expect([otra.cambio, otra.temas]).toEqual([null, null]);
+    }
+  });
+
+  it("un aviso del Reino Unido de antes de los temas sigue siendo un aviso", () => {
+    const fila = filaDelAviso(AVISOS[0], "");
+    const generico = { cambio: "actualiza", temas: [] };
+
+    expect(avisoDeLaFila({ ...fila, cambio: null, temas: null })).toMatchObject(
+      generico,
+    );
+    // La base todavía sin las columnas.
+    expect(
+      avisoDeLaFila({ ...fila, cambio: undefined, temas: undefined }),
+    ).toMatchObject(generico);
+    // Un tema que este código no conoce.
+    expect(
+      avisoDeLaFila({ ...fila, temas: ["marcianos", "vuelos"] }),
+    ).toMatchObject({ temas: ["vuelos"] });
   });
 
   it("lee la fecha como la devuelve Postgres", () => {
