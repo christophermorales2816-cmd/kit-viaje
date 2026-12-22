@@ -73,6 +73,9 @@ Una tarde, en este orden. Cada punto cierra una puerta concreta.
 - [ ] **Environment Variables**: `SUPABASE_SERVICE_ROLE_KEY` marcada como
       _Sensitive_ (no se puede volver a leer desde el panel). Las otras dos son
       públicas por diseño.
+- [ ] **Environment Variables**: `CRON_SECRET`, también _Sensitive_, el mismo
+      valor que guarda Supabase Vault. Lo pide la carga de los avisos de cada
+      hora (abajo, "Los avisos de la portada").
 - [ ] **Deployment Protection**: protección activa para los _Preview
       Deployments_. Los previews usan la misma base que producción; no tienen
       por qué estar abiertos al mundo.
@@ -118,13 +121,58 @@ falta el secret—, o si la base falla, el mapa le pregunta a Overpass.
 
 El panel de noticias de la portada muestra los avisos de las cancillerías del
 Reino Unido (FCDO) y de Estados Unidos, y las alertas naranjas y rojas de
-GDACS en los países con guía (spec, 28.2). Los carga cada hora el workflow
-**Avisos** (`.github/workflows/avisos.yml`), con los mismos secrets que los
-lugares: si esos ya están, no hay nada que configurar. Las tres APIs son
-abiertas y no piden cuenta.
+GDACS en los países con guía (spec, 28.2). Las tres APIs son abiertas y no
+piden cuenta. Hay dos cargas (spec, 28.7):
 
-Para correrlo a mano: GitHub → Actions → **Avisos** → _Run workflow_. Para
-ver qué traería sin tocar la base:
+- **La de cada hora**: Supabase, con pg_cron, llama al minuto 11 a
+  `/api/avisos/cargar` en el sitio, y el sitio carga. La ruta solo atiende a
+  quien trae el secreto `CRON_SECRET`.
+- **El respaldo**: el workflow **Avisos** (`.github/workflows/avisos.yml`),
+  con los mismos secrets que los lugares. Por horario carga solo las fuentes
+  que la de cada hora dejó más de dos horas atrasadas. Es el que manda el
+  mail si una fuente pasa 12 horas sin cargar.
+
+La de cada hora se configura una vez, en este orden:
+
+1.  **Crear el secreto**, en Supabase → SQL Editor:
+
+        select vault.create_secret(
+          replace(gen_random_uuid()::text, '-', '') || replace(gen_random_uuid()::text, '-', ''),
+          'avisos_cron_secret',
+          'CRON_SECRET de Vercel: lo manda pg_cron a /api/avisos/cargar'
+        );
+        select decrypted_secret from vault.decrypted_secrets where name = 'avisos_cron_secret';
+
+    La segunda consulta lo muestra: 64 letras y números. Copialo de ahí y no
+    lo pegues en ningún otro lado que el paso 2.
+
+2.  **Cargarlo en Vercel**: Settings → Environment Variables → `CRON_SECRET`,
+    solo en _Production_, marcada como _Sensitive_. Después, Deployments → el
+    último → _Redeploy_: una variable nueva no llega a los deploys que ya
+    están.
+
+3.  **Programar la llamada**: pegar en el SQL Editor el contenido de
+    `supabase/cron/avisos.sql` y correrlo. Prende pg_cron y pg_net si no
+    estaban, y falla avisando si el secreto del paso 1 no existe.
+
+4.  **Verificar**, pasado el minuto 11 de la hora siguiente:
+
+        select status, return_message, start_time
+        from cron.job_run_details order by start_time desc limit 3;
+        select status_code, content, created
+        from net._http_response order by created desc limit 3;
+
+    La primera dice que pg_cron hizo el pedido; la segunda, qué contestó el
+    sitio: 200 y el log de la carga. Supabase guarda las respuestas unas seis
+    horas.
+
+Para cambiar el secreto: `select vault.update_secret((select id from
+vault.secrets where name = 'avisos_cron_secret'), '<el nuevo>');` en el SQL
+Editor, el mismo valor en Vercel, y _Redeploy_. Para apagar la carga de cada
+hora: `select cron.unschedule('avisos');`.
+
+Para correr el respaldo a mano, que carga todo: GitHub → Actions → **Avisos**
+→ _Run workflow_. Para ver qué traería sin tocar la base:
 
     npx tsx herramientas/avisos/cargar.ts --salida avisos.json
 
@@ -282,13 +330,21 @@ limitar más o a pedir clave, que se consigue aportando datos con una antena
 **El panel de noticias no muestra avisos nuevos, o dice que no pudo leerlos.**
 "No pudimos leer los avisos" sale solo si la base no respondió durante el
 deploy: se corrige en la próxima hora, cuando la portada se rearma. Si los
-avisos más nuevos tienen más de un día, el workflow **Avisos** está fallando.
-Una fuente caída un rato no hace fallar la corrida: queda como advertencia en
-el resumen de la corrida, en Actions, y la siguiente la pone al día. La
-corrida falla, y GitHub manda un mail, recién cuando una fuente lleva más de
-12 horas sin cargar; el log dice cuál y desde cuándo. Las otras se cargan
-igual, y la que falló queda con lo último que cargó.
+avisos más nuevos tienen más de un día, las dos cargas están fallando. Una
+fuente caída un rato no hace fallar nada: queda como advertencia y la carga
+siguiente la pone al día. El workflow **Avisos** falla, y GitHub manda un
+mail, recién cuando una fuente lleva más de 12 horas sin cargar; el log dice
+cuál y desde cuándo. Las otras se cargan igual, y la que falló queda con lo
+último que cargó.
 
+- Para ver la de cada hora, las dos consultas del paso 4 de arriba. Un 401 es
+  que el secreto de Vault y el de Vercel no son iguales; un 503, que
+  `CRON_SECRET` no llegó al deploy (falta el _Redeploy_); un 308, que la URL
+  de `supabase/cron/avisos.sql` no es la del dominio de producción. En
+  Vercel → Logs, filtrando por `/api/avisos/cargar`, está el log de cada
+  carga.
+- Si el resumen del workflow dice "Sin cargar en las últimas horas", la de
+  cada hora no está andando para esas fuentes y el respaldo las cargó.
 - "Faltan estos secrets": los mismos que los lugares (sección 2).
 - "Parece roto": una cancillería devolvió menos de 100 países. Casi siempre es
   pasajero; si sigue al día siguiente, la fuente cambió su API y hay que
@@ -400,6 +456,7 @@ alguien que lo haga): así el arreglo queda escrito y no se repite.
 | `NEXT_PUBLIC_SUPABASE_URL`      | Vercel                              | El servidor de la app                                                  | Nada: es pública                                                        |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel                              | El servidor, para leer datos de referencia                             | Nada: es pública por diseño y solo puede leer destinos, clima y precios |
 | `SUPABASE_SERVICE_ROLE_KEY`     | Vercel (Sensitive) y GitHub Secrets | Las escrituras de viajes y el cupo de creación; el workflow de lugares | **Crítico**: permite todo en la base. Rotar ya, en los dos lugares      |
+| `CRON_SECRET`                   | Vercel (Sensitive) y Supabase Vault | La carga de los avisos de cada hora (`/api/avisos/cargar`)             | Bajo: permite disparar cargas de más. Cambiarlo en los dos lugares      |
 | `SUPABASE_ACCESS_TOKEN`         | GitHub Secrets                      | El workflow de migraciones                                             | Alto: permite administrar tus proyectos de Supabase. Revocar ya         |
 | `SUPABASE_DB_PASSWORD`          | GitHub Secrets                      | El workflow de migraciones                                             | Alto: acceso directo a la base. Cambiar ya                              |
 | `SUPABASE_PROJECT_REF`          | GitHub Secrets                      | El workflow de migraciones                                             | Bajo: identifica el proyecto, no da acceso                              |

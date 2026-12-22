@@ -10,8 +10,8 @@ import type { Aviso, Fuente } from "./tipos";
  * Los avisos vigentes de unas fuentes, los más nuevos primero (spec, 28.2).
  * Se leen con la anon key: son públicos.
  *
- * Vuelve a filtrar los de más de 90 días aunque la carga los borre: si el
- * workflow deja de correr, el panel no muestra avisos viejos como si fueran
+ * Vuelve a filtrar los de más de 90 días aunque la carga los borre: si la
+ * carga deja de correr, el panel no muestra avisos viejos como si fueran
  * de hoy.
  */
 export async function avisosVigentes(

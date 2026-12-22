@@ -164,8 +164,9 @@ elige como origen tampoco está en la base: vive en una cookie de su navegador
 
 ## Avisos de la portada
 
-La tabla `avisos` (spec, 28.2) la llena cada hora el workflow de avisos y
-la lee la portada con la anon key. Una fila es un cambio que publicó una
+La tabla `avisos` (spec, 28.2) la llena cada hora la carga que Supabase
+dispara contra el sitio (spec, 28.7), con el workflow de avisos de respaldo,
+y la lee la portada con la anon key. Una fila es un cambio que publicó una
 fuente, con su fecha: no el estado de un país. No guarda texto de la fuente,
 solo los datos con que se arma el título en cada idioma (`nivel` para Estados
 Unidos, `evento` y `alerta` para GDACS) y el enlace. `vigente` lo decide cada
