@@ -31,8 +31,9 @@ import {
  *   licencia; sus términos dicen que sus alertas son estimaciones automáticas
  *   que hay que confirmar con las autoridades locales, y el panel lo dice.
  *
- * De ninguna se guarda texto: solo los datos con que se arma el título, la
- * fecha y el enlace.
+ * De ninguna se guarda el texto original: solo los datos con que se arma el
+ * título, la fecha y el enlace. La línea del FCDO sale en `originales`, para
+ * que la carga la traduzca (./resumenes.ts).
  */
 
 export const URL_DEL_FCDO =
@@ -133,6 +134,7 @@ export function avisosDelFcdo(json: unknown): Lectura {
   }
 
   const avisos: Aviso[] = [];
+  const originales = new Map<string, string>();
   const vistos = new Set<string>();
 
   for (const hijo of hijos) {
@@ -148,18 +150,25 @@ export function avisosDelFcdo(json: unknown): Lectura {
     const pais = POR_FCDO.get(slug);
     if (!pais || !publicado || !enlace?.startsWith("https://")) continue;
 
+    const id = `fcdo:${slug}:${publicado}`;
+    // Vienen con saltos de línea y espacios de más, al final y en el medio.
+    const descripcion = (texto(detalles?.change_description) ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (descripcion !== "") originales.set(id, descripcion);
+
     avisos.push({
-      id: `fcdo:${slug}:${publicado}`,
+      id,
       fuente: "fcdo",
       pais,
       publicado,
       enlace,
       vigente: true,
-      ...queCambio(texto(detalles?.change_description) ?? ""),
+      ...queCambio(descripcion),
     });
   }
 
-  return { avisos, sinDatos: faltantes("fcdo", vistos) };
+  return { avisos, sinDatos: faltantes("fcdo", vistos), originales };
 }
 
 /**

@@ -29,6 +29,10 @@ export interface BaseDeAvisos {
   anotarLectura(fuente: Fuente, leida: string): Promise<void>;
   /** La última vez que la fuente cargó bien; null si nunca. */
   ultimaLectura(fuente: Fuente): Promise<string | null>;
+  /** De esos avisos, los que ya tienen resumen (./resumenes.ts). */
+  conResumen(ids: readonly string[]): Promise<ReadonlySet<string>>;
+  /** Guarda el resumen de un aviso que ya está en la base. */
+  guardarResumen(id: string, resumen: string): Promise<void>;
 }
 
 export async function cargarAvisos(

@@ -65,5 +65,26 @@ export function baseDeSupabase(cliente: SupabaseClient): BaseDeAvisos {
       if (error) throw fallo("leer la última lectura", error);
       return data?.leida ?? null;
     },
+
+    async conResumen(ids) {
+      const { data, error } = await cliente
+        .from("avisos")
+        .select("id")
+        .in("id", [...ids])
+        .not("resumen", "is", null)
+        .overrideTypes<{ id: string }[], { merge: false }>();
+
+      if (error) throw fallo("ver qué avisos ya tienen resumen", error);
+      return new Set((data ?? []).map(({ id }) => id));
+    },
+
+    async guardarResumen(id, resumen) {
+      const { error } = await cliente
+        .from("avisos")
+        .update({ resumen })
+        .eq("id", id);
+
+      if (error) throw fallo("guardar un resumen", error);
+    },
   };
 }

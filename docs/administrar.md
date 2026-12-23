@@ -76,6 +76,9 @@ Una tarde, en este orden. Cada punto cierra una puerta concreta.
 - [ ] **Environment Variables**: `CRON_SECRET`, también _Sensitive_, el mismo
       valor que guarda Supabase Vault. Lo pide la carga de los avisos de cada
       hora (abajo, "Los avisos de la portada").
+- [ ] **Environment Variables**: `ANTHROPIC_API_KEY`, también _Sensitive_ y solo
+      en _Production_. Es opcional: traduce los avisos del Reino Unido (abajo,
+      "Las traducciones de los avisos").
 - [ ] **Deployment Protection**: protección activa para los _Preview
       Deployments_. Los previews usan la misma base que producción; no tienen
       por qué estar abiertos al mundo.
@@ -179,6 +182,37 @@ Para correr el respaldo a mano, que carga todo: GitHub → Actions → **Avisos*
 Si una fuente le cambia el nombre a un país, la corrida lo dice ("no trajo
 nada para …") y el arreglo va en `src/lib/avisos/paises.ts`. Al sumar una
 guía, el test de esa tabla pide sus códigos.
+
+#### Las traducciones de los avisos
+
+Debajo de cada aviso del Reino Unido, el panel cuenta en español qué cambió
+(spec, 28.9). Lo traduce la API de Claude, que es paga: son unos 98 avisos por
+mes, uno o dos dólares según lo estimado en diciembre de 2026. Sin la clave todo
+lo demás anda, y esos avisos salen solo con el título.
+
+1.  **Crear la clave** en [platform.claude.com](https://platform.claude.com):
+    una cuenta con crédito, un _workspace_ solo para el sitio con un límite de
+    gasto de 5 dólares por mes, y ahí una API key. Con el límite, un error o un
+    robo cuestan eso como mucho.
+2.  **Cargarla en GitHub**: Settings → Secrets and variables → Actions → _New
+    repository secret_, `ANTHROPIC_API_KEY`.
+3.  **Leer una muestra antes de publicar**: Actions → **Avisos** → _Run
+    workflow_, con _Solo mostrar las traducciones_ marcado. El log muestra las
+    últimas 30 líneas del Reino Unido con su traducción y no toca la base.
+4.  **Publicarlas**: otra vez _Run workflow_, sin marcar nada. La portada las
+    muestra en una hora como mucho.
+5.  **Cargarla en Vercel**: Settings → Environment Variables →
+    `ANTHROPIC_API_KEY`, solo en _Production_, como _Sensitive_, y _Redeploy_.
+    Es la que usa la carga de cada hora.
+
+El paso 2 solo no alcanza: por horario, el workflow de GitHub carga nada más lo
+que la carga de cada hora dejó atrasado.
+
+Para apagarlas, borrar la clave de los dos lugares. Las que ya están siguen en
+el panel hasta que el Reino Unido publica otro cambio para ese país. Para sacar
+una que salió mal, en Supabase → SQL Editor: `update avisos set resumen = null
+where id = '<el id>';`. Si sigue entre las diez más nuevas, la carga siguiente
+la traduce de nuevo.
 
 #### Overpass, el respaldo
 
@@ -350,6 +384,15 @@ cuál y desde cuándo. Las otras se cargan igual, y la que falló queda con lo
   pasajero; si sigue al día siguiente, la fuente cambió su API y hay que
   mirar `src/lib/avisos/fuentes.ts`.
 
+**Los avisos nuevos del Reino Unido salen sin la traducción.**
+El log de la carga (Vercel → Logs, o el resumen del workflow **Avisos**) dice
+"sin resumen para …" y por qué. "No acepta la clave" es que está vencida o mal
+copiada. "Límite de pedidos o de gasto" es casi siempre el límite del mes. "La
+traducción no tiene las mismas cifras", o "perdió «ya no desaconseja»", es que un
+control la frenó, y muestra las dos líneas: si la traducción estaba bien, el
+control se corrige en `src/lib/avisos/traductor.ts`. Si el log no dice nada, falta
+`ANTHROPIC_API_KEY` o el _Redeploy_.
+
 **El mapa de un plato no muestra lugares, o dice que no puede traerlos.**
 La ficha del plato sigue andando: solo el mapa depende de los lugares. Debajo
 del mapa dice de cuándo son los datos. Si la fecha tiene más de dos días, el
@@ -451,15 +494,16 @@ alguien que lo haga): así el arreglo queda escrito y no se repite.
 
 ## 7. Mapa de secretos
 
-| Variable                        | Dónde vive                          | Quién la usa                                                           | Qué tan grave es que se filtre                                          |
-| ------------------------------- | ----------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`      | Vercel                              | El servidor de la app                                                  | Nada: es pública                                                        |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel                              | El servidor, para leer datos de referencia                             | Nada: es pública por diseño y solo puede leer destinos, clima y precios |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Vercel (Sensitive) y GitHub Secrets | Las escrituras de viajes y el cupo de creación; el workflow de lugares | **Crítico**: permite todo en la base. Rotar ya, en los dos lugares      |
-| `CRON_SECRET`                   | Vercel (Sensitive) y Supabase Vault | La carga de los avisos de cada hora (`/api/avisos/cargar`)             | Bajo: permite disparar cargas de más. Cambiarlo en los dos lugares      |
-| `SUPABASE_ACCESS_TOKEN`         | GitHub Secrets                      | El workflow de migraciones                                             | Alto: permite administrar tus proyectos de Supabase. Revocar ya         |
-| `SUPABASE_DB_PASSWORD`          | GitHub Secrets                      | El workflow de migraciones                                             | Alto: acceso directo a la base. Cambiar ya                              |
-| `SUPABASE_PROJECT_REF`          | GitHub Secrets                      | El workflow de migraciones                                             | Bajo: identifica el proyecto, no da acceso                              |
+| Variable                        | Dónde vive                          | Quién la usa                                                           | Qué tan grave es que se filtre                                                               |
+| ------------------------------- | ----------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Vercel                              | El servidor de la app                                                  | Nada: es pública                                                                             |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Vercel                              | El servidor, para leer datos de referencia                             | Nada: es pública por diseño y solo puede leer destinos, clima y precios                      |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Vercel (Sensitive) y GitHub Secrets | Las escrituras de viajes y el cupo de creación; el workflow de lugares | **Crítico**: permite todo en la base. Rotar ya, en los dos lugares                           |
+| `CRON_SECRET`                   | Vercel (Sensitive) y Supabase Vault | La carga de los avisos de cada hora (`/api/avisos/cargar`)             | Bajo: permite disparar cargas de más. Cambiarlo en los dos lugares                           |
+| `ANTHROPIC_API_KEY`             | Vercel (Sensitive) y GitHub Secrets | Traducir los avisos del Reino Unido                                    | Medio: permite gastar hasta el límite de su _workspace_. Borrarla en la consola y crear otra |
+| `SUPABASE_ACCESS_TOKEN`         | GitHub Secrets                      | El workflow de migraciones                                             | Alto: permite administrar tus proyectos de Supabase. Revocar ya                              |
+| `SUPABASE_DB_PASSWORD`          | GitHub Secrets                      | El workflow de migraciones                                             | Alto: acceso directo a la base. Cambiar ya                                                   |
+| `SUPABASE_PROJECT_REF`          | GitHub Secrets                      | El workflow de migraciones                                             | Bajo: identifica el proyecto, no da acceso                                                   |
 
 Ninguna va en el repo, en un archivo `.env` subido a GitHub, en un chat ni en
 una captura de pantalla. El repo es público: lo que se sube ahí lo puede leer

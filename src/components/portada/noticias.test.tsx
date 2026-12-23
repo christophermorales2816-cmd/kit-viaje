@@ -58,6 +58,33 @@ describe("el panel de avisos", () => {
     expect(html).toContain('rel="noopener noreferrer"');
   });
 
+  it("con resumen, dice qué cambió, que es una traducción y de dónde sale", async () => {
+    const html = await panel({
+      clima: [],
+      cancillerias: [
+        { ...PERU, resumen: "Actualizó la información sobre <las protestas>." },
+      ],
+    });
+
+    expect(html).toContain("Perú: protestas");
+    expect(html).not.toContain("Reino Unido actualizó");
+    // Es texto de afuera: se escapa.
+    expect(html).toContain(
+      "Actualizó la información sobre &lt;las protestas&gt;.",
+    );
+    expect(html).toContain(t.traduccion);
+    expect(html).toContain(t.verElOriginal);
+    // La atribución que pide la Open Government Licence.
+    expect(html).toContain(t.nombreDeLaLicencia);
+  });
+
+  it("sin resumen no habla de traducciones ni de su licencia", async () => {
+    const html = await panel({ clima: [CICLON], cancillerias: [PERU] });
+
+    expect(html).not.toContain(t.traduccion);
+    expect(html).not.toContain(t.nombreDeLaLicencia);
+  });
+
   it("dice cuando una columna no tiene avisos, sin inventar ninguno", async () => {
     const html = await panel({ clima: [], cancillerias: [PERU] });
 

@@ -64,6 +64,25 @@ describe("avisosDelFcdo", () => {
     ]);
   });
 
+  it("trae la línea de cada cambio, limpia, para traducirla", () => {
+    const { avisos, originales } = avisosDelFcdo(
+      indiceDelFcdo(
+        paisDelFcdo(
+          "peru",
+          "2026-11-26T10:26:20Z",
+          "New information  about protests (‘Safety and security’ page).\r\n\r\n ",
+        ),
+      ),
+    );
+
+    expect([...(originales ?? [])]).toEqual([
+      [
+        avisos[0].id,
+        "New information about protests (‘Safety and security’ page).",
+      ],
+    ]);
+  });
+
   it("sin la descripción del cambio, el aviso entra igual", () => {
     const peru = paisDelFcdo("peru", "2026-11-26T10:26:20Z");
     const { avisos } = avisosDelFcdo(

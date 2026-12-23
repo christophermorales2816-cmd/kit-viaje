@@ -167,10 +167,12 @@ elige como origen tampoco está en la base: vive en una cookie de su navegador
 La tabla `avisos` (spec, 28.2) la llena cada hora la carga que Supabase
 dispara contra el sitio (spec, 28.7), con el workflow de avisos de respaldo,
 y la lee la portada con la anon key. Una fila es un cambio que publicó una
-fuente, con su fecha: no el estado de un país. No guarda texto de la fuente,
-solo los datos con que se arma el título en cada idioma (`nivel` para Estados
-Unidos, `evento` y `alerta` para GDACS, `cambio` y `temas` para el Reino Unido)
-y el enlace. `vigente` lo decide cada corrida, y lo de más de 90 días se borra.
+fuente, con su fecha: no el estado de un país. No guarda el texto original de la
+fuente, solo los datos con que se arma el título en cada idioma (`nivel` para
+Estados Unidos, `evento` y `alerta` para GDACS, `cambio` y `temas` para el Reino
+Unido) y el enlace. Los del Reino Unido tienen además `resumen`: qué cambió, en
+español, traducido con la API de Claude (spec, 28.9); en null, el aviso sale solo
+con el título. `vigente` lo decide cada corrida, y lo de más de 90 días se borra.
 Qué código usa cada fuente para cada guía está en `src/lib/avisos/paises.ts`, y
 de qué palabras sale cada tema, en `src/lib/avisos/cambios.ts` (spec, 28.8).
 

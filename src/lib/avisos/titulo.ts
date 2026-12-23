@@ -11,6 +11,9 @@ import type { Aviso } from "./tipos";
  * Los temas del Reino Unido van al final, después de dos puntos (28.8). El
  * cambio de consejo no los lleva: lo que importa es que cambió a dónde
  * desaconseja viajar, y el tema sería una palabra suelta de la explicación.
+ *
+ * Si el aviso tiene resumen (28.9), el título es corto, "Serbia: explosiones":
+ * qué hizo el Reino Unido lo dice el resumen, que va debajo.
  */
 export function tituloDelAviso(
   aviso: Aviso,
@@ -19,6 +22,17 @@ export function tituloDelAviso(
 ): string {
   switch (aviso.fuente) {
     case "fcdo":
+      if (aviso.resumen) {
+        if (aviso.cambio === "consejo")
+          return t.titulos.conResumen.consejo(pais);
+        return aviso.temas.length === 0
+          ? t.titulos.conResumen.sinTemas(pais)
+          : t.titulos.conTemas(
+              pais,
+              enumerar(aviso.temas.map((tema) => t.temas[tema])),
+            );
+      }
+
       return aviso.cambio === "consejo" || aviso.temas.length === 0
         ? t.titulos.fcdo[aviso.cambio](pais)
         : t.titulos.conTemas(

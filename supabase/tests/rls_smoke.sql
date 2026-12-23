@@ -814,6 +814,39 @@ begin
   exception when check_violation then
     raise notice 'OK  hasta tres temas por aviso';
   end;
+
+  -- El resumen (20261223060000): se agrega después, y solo a los del FCDO.
+  update avisos set resumen = 'Actualizó la información sobre las protestas.'
+  where id = 'fcdo:peru:z';
+
+  -- Lo que hace la carga siguiente: sube el mismo aviso sin nombrar el resumen.
+  insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, cambio, temas)
+  values ('fcdo:peru:z', 'fcdo', 'peru', now(), 'https://example.org', true, now(),
+          'actualiza', array['protestas'])
+  on conflict (id) do update set
+    fuente = excluded.fuente, pais = excluded.pais, publicado = excluded.publicado,
+    enlace = excluded.enlace, vigente = excluded.vigente, leido = excluded.leido,
+    cambio = excluded.cambio, temas = excluded.temas;
+
+  if (select resumen from avisos where id = 'fcdo:peru:z') is null then
+    raise exception 'FALLA  volver a cargar un aviso le borró el resumen';
+  end if;
+  raise notice 'OK  volver a cargar un aviso no le borra el resumen';
+
+  begin
+    update avisos set resumen = '' where id = 'fcdo:peru:z';
+    raise exception 'FALLA  se aceptó un resumen vacío';
+  exception when check_violation then
+    raise notice 'OK  un resumen no puede estar vacío';
+  end;
+
+  begin
+    insert into avisos (id, fuente, pais, publicado, enlace, vigente, leido, nivel, resumen)
+    values ('eeuu:PER:y', 'eeuu', 'peru', now(), 'https://example.org', true, now(), 2, 'Algo.');
+    raise exception 'FALLA  se aceptó un aviso de Estados Unidos con resumen';
+  exception when check_violation then
+    raise notice 'OK  solo el FCDO lleva resumen';
+  end;
 end $$;
 
 -- ---------------------------------------------------------------------------

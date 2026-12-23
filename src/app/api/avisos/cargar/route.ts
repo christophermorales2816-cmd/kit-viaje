@@ -8,6 +8,7 @@ import { HORAS_SIN_CARGAR } from "@/lib/avisos/carga";
 import { correr } from "@/lib/avisos/corrida";
 import { lectoresDeLaRed } from "@/lib/avisos/lectores";
 import { baseDeSupabase } from "@/lib/avisos/supabase";
+import { traductorDelEntorno } from "@/lib/avisos/traductor";
 import { urlDelSitio } from "@/lib/sitio/url";
 import { adminClient } from "@/lib/supabase/admin";
 
@@ -26,6 +27,9 @@ import { adminClient } from "@/lib/supabase/admin";
  * CRON_SECRET, y si esa variable falta o es corta no atiende a nadie:
  * mejor una carga que no corre que una ruta abierta.
  *
+ * Con ANTHROPIC_API_KEY en Vercel, además traduce qué cambió en los avisos
+ * nuevos del Reino Unido (spec, 28.9). Sin ella carga igual.
+ *
  * Responde 200 si todo quedó bien o con advertencias, y 500 si alguna fuente
  * lleva más de HORAS_SIN_CARGAR sin cargar. El cuerpo trae el log de la
  * corrida; Supabase lo guarda unas horas en net._http_response, y Vercel en
@@ -34,12 +38,15 @@ import { adminClient } from "@/lib/supabase/admin";
 
 /**
  * Lo máximo que la función puede correr. Sesenta segundos entran en cualquier
- * plan de Vercel. Cada fuente tiene ESPERA_POR_FUENTE_MS para contestar, se
- * leen a la vez, y lo que sobra alcanza para escribir en la base.
+ * plan de Vercel. Cada fuente tiene ESPERA_POR_FUENTE_MS para contestar y se
+ * leen a la vez. Las traducciones, todas juntas, tienen ESPERA_POR_TRADUCIR_MS
+ * desde que carga el Reino Unido. Lo que sobra alcanza para escribir en la base.
  */
 export const maxDuration = 60;
 
 const ESPERA_POR_FUENTE_MS = 40_000;
+
+const ESPERA_POR_TRADUCIR_MS = 15_000;
 
 /** Lo mínimo que se le pide al secreto: 32 caracteres, como 16 bytes en hex. */
 const LARGO_MINIMO_DEL_SECRETO = 32;
@@ -118,6 +125,7 @@ export async function POST(request: Request): Promise<Response> {
         console.error(`Avisos: ${mensaje}`);
       },
     },
+    traductorDelEntorno(ESPERA_POR_TRADUCIR_MS),
   );
 
   // La portada se rearma con lo que se acaba de cargar. Va aunque una fuente

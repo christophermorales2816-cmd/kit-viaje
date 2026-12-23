@@ -69,6 +69,13 @@ const portada = {
     sinDatos: "No pudimos leer los avisos. Vuelve a mirar en un rato.",
     /** Para el lector de pantalla: el enlace sale del sitio. */
     abreLaFuente: "(abre la fuente original)",
+    /** Debajo del resumen de un aviso del Reino Unido (spec, 28.9). */
+    traduccion: "Traducción automática",
+    verElOriginal: "ver el original en inglés",
+    /** La atribución que pide la licencia de los textos del Reino Unido. */
+    licencia:
+      "Los resúmenes de los avisos del Reino Unido traducen información de su sector público, publicada con la",
+    nombreDeLaLicencia: "Open Government Licence v3.0",
     alertaRoja: "Alerta roja",
     alertaNaranja: "Alerta naranja",
     nota: "Se actualizan varias veces por día desde las fuentes oficiales, que tienen el detalle. Las alertas de GDACS son estimaciones automáticas: confírmalas con las autoridades del lugar.",

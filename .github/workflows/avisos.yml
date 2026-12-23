@@ -21,6 +21,11 @@
 # no hay nada más que cargar. Hasta que estén, este workflow avisa qué falta y
 # el panel dice que no hay avisos.
 #
+# Opcional: ANTHROPIC_API_KEY, una clave de la API de Claude. Con ella traduce
+# qué cambió en los avisos nuevos del Reino Unido (spec, 28.9); sin ella, carga
+# igual. Para leer las traducciones antes de que salgan: Run workflow, con
+# "Solo mostrar las traducciones" marcado.
+#
 # SEGURIDAD
 #
 # Corre con una clave que puede escribir toda la base, así que solo corre
@@ -44,6 +49,11 @@ on:
     # Minuto 41: a la hora en punto GitHub demora más los horarios.
     - cron: "41 * * * *"
   workflow_dispatch:
+    inputs:
+      probar:
+        description: Solo mostrar las traducciones, sin tocar la base
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -102,10 +112,18 @@ jobs:
         env:
           SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EVENTO: ${{ github.event_name }}
+          PROBAR: ${{ inputs.probar }}
         # Por horario, de respaldo: solo lo atrasado. A mano, todo.
         run: |
-          if [ "$EVENTO" = "schedule" ]; then
+          if [ "$PROBAR" = "true" ]; then
+            if [ -z "$ANTHROPIC_API_KEY" ]; then
+              echo "Falta el secret ANTHROPIC_API_KEY: no hay con qué traducir."
+              exit 1
+            fi
+            npx tsx herramientas/avisos/cargar.ts --salida "$RUNNER_TEMP/avisos.json"
+          elif [ "$EVENTO" = "schedule" ]; then
             npx tsx herramientas/avisos/cargar.ts --si-hace-falta
           else
             npx tsx herramientas/avisos/cargar.ts

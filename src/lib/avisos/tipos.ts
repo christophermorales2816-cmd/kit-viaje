@@ -3,9 +3,10 @@
  * fuente oficial, con su fecha. No el estado de un país: si la fuente publica
  * otro cambio, es otro aviso.
  *
- * No guarda un título ni texto de la fuente. El título se arma al mostrarlo,
- * con estos datos y el diccionario del idioma de la página (./titulo.ts), y
- * el detalle está en el enlace.
+ * No guarda un título ni el texto original de la fuente. El título se arma al
+ * mostrarlo, con estos datos y el diccionario del idioma de la página
+ * (./titulo.ts), y el detalle está en el enlace. Lo único que es texto es el
+ * resumen de los del Reino Unido (./resumenes.ts).
  */
 
 export const FUENTES = ["fcdo", "eeuu", "gdacs"] as const;
@@ -98,7 +99,16 @@ interface DatosComunes {
 
 export type Aviso = DatosComunes &
   (
-    | { fuente: "fcdo"; cambio: Cambio; temas: Tema[] }
+    | {
+        fuente: "fcdo";
+        cambio: Cambio;
+        temas: Tema[];
+        /**
+         * Qué cambió, en español (./resumenes.ts). Falta en lo que se acaba de
+         * leer de la fuente, y en la base hasta que se traduce.
+         */
+        resumen?: string;
+      }
     | { fuente: "eeuu"; nivel: Nivel }
     | { fuente: "gdacs"; evento: Evento; alerta: Alerta }
   );
@@ -113,4 +123,9 @@ export interface Lectura {
    * los países donde pasó algo.
    */
   sinDatos: string[];
+  /**
+   * La línea en inglés con que la fuente describe cada aviso, por id. No se
+   * guarda: es lo que se traduce (./resumenes.ts). Solo la trae el FCDO.
+   */
+  originales?: ReadonlyMap<string, string>;
 }

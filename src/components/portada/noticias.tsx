@@ -23,6 +23,10 @@ import { EncabezadoDeSeccion } from "./encabezado-de-seccion";
  * actualizaciones del Reino Unido. Los artículos del blog son el paso
  * siguiente (28.5).
  *
+ * Los del Reino Unido llevan un resumen de qué cambió, traducido (28.9). Por eso
+ * la fuente y la fecha van arriba de cada aviso: el resumen dice "Actualizó…"
+ * sin decir quién, y quién es lo primero que se lee.
+ *
  * Los avisos se cargan cada hora (src/app/api/avisos/cargar/route.ts, que
  * llama Supabase), y esa carga hace que la portada se vuelva a armar.
  */
@@ -88,6 +92,14 @@ interface Columnas {
   cancillerias: Aviso[];
 }
 
+const URL_DE_LA_LICENCIA =
+  "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
+
+/** Qué cambió, si el aviso lo trae: solo los del Reino Unido ya traducidos. */
+function resumenDe(aviso: Aviso): string | undefined {
+  return aviso.fuente === "fcdo" ? aviso.resumen : undefined;
+}
+
 /** El panel en sí, sin leer nada: así se prueba sin base. */
 export function PanelDeAvisos({
   columnas,
@@ -127,7 +139,24 @@ export function PanelDeAvisos({
         </div>
       )}
 
-      <p className="max-w-3xl text-xs text-pretty text-slate-500">{t.nota}</p>
+      <p className="max-w-3xl text-xs text-pretty text-slate-500">
+        {t.nota}
+        {columnas?.cancillerias.some(resumenDe) ? (
+          <>
+            {" "}
+            {t.licencia}{" "}
+            <a
+              href={URL_DE_LA_LICENCIA}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-orange-700"
+            >
+              {t.nombreDeLaLicencia}
+            </a>
+            .
+          </>
+        ) : null}
+      </p>
     </div>
   );
 }
@@ -180,6 +209,12 @@ function Columna({
               key={aviso.id}
               className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0"
             >
+              <p className="text-xs text-slate-500">
+                {textosDeLosAvisos.fuentes[aviso.fuente]} ·{" "}
+                <time dateTime={aviso.publicado}>
+                  {formatDate(aviso.publicado.slice(0, 10))}
+                </time>
+              </p>
               <a
                 href={aviso.enlace}
                 target="_blank"
@@ -207,12 +242,26 @@ function Columna({
                   className="mt-0.5 size-3.5 shrink-0 text-slate-400 group-hover:text-orange-700"
                 />
               </a>
-              <p className="text-xs text-slate-500">
-                {textosDeLosAvisos.fuentes[aviso.fuente]} ·{" "}
-                <time dateTime={aviso.publicado}>
-                  {formatDate(aviso.publicado.slice(0, 10))}
-                </time>
-              </p>
+              {resumenDe(aviso) ? (
+                <>
+                  <p className="text-sm text-pretty text-slate-700">
+                    {resumenDe(aviso)}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {t.traduccion} ·{" "}
+                    <a
+                      href={aviso.enlace}
+                      hrefLang="en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-orange-700"
+                    >
+                      {t.verElOriginal}
+                      <span className="sr-only">: {pais}</span>
+                    </a>
+                  </p>
+                </>
+              ) : null}
             </li>
           ))}
         </ul>

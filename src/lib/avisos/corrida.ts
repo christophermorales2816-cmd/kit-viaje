@@ -6,7 +6,9 @@ import {
   HORAS_SIN_CARGAR,
   hayQueAvisar,
 } from "./carga";
+import { resumirLosQueFaltan } from "./resumenes";
 import type { Fuente, Lectura } from "./tipos";
+import type { Traductor } from "./traductor";
 
 /**
  * Una carga de los avisos en la base (spec, 28.2 y 28.7): la que dispara
@@ -22,6 +24,10 @@ import type { Fuente, Lectura } from "./tipos";
  * tarda (GDACS a veces más de un minuto); a la vez, la corrida dura lo que la
  * fuente más lenta y no la suma de las tres. Cargar es rápido, y de a una el
  * log sale siempre en el mismo orden.
+ *
+ * Los resúmenes (spec, 28.9) se traducen apenas carga la fuente que los trae,
+ * mientras se espera a las otras, por lo mismo. Que fallen no es una fuente
+ * caída: el aviso ya está cargado y sale con el título de siempre.
  */
 
 export type Lector = (ahora: Date) => Promise<Lectura>;
@@ -57,13 +63,50 @@ export async function fuentesAtrasadas(
   return atrasadas;
 }
 
+/** Traduce los resúmenes que faltan y devuelve qué escribir en el log. No rechaza. */
+async function resumir(
+  base: BaseDeAvisos,
+  fuente: Fuente,
+  lectura: Lectura,
+  traductor: Traductor,
+  ahora: Date,
+): Promise<{ info: string[]; advertencias: string[] }> {
+  try {
+    const { guardados, fallas } = await resumirLosQueFaltan(
+      base,
+      lectura,
+      traductor,
+      ahora,
+    );
+
+    // Una clave vencida falla igual en todos: se dice una vez, con los países.
+    const porMotivo = Map.groupBy(fallas, ({ motivo }) => motivo);
+
+    return {
+      info: guardados > 0 ? [`${fuente}: ${guardados} resúmenes nuevos.`] : [],
+      advertencias: [...porMotivo].map(
+        ([motivo, suyas]) =>
+          `${fuente}: sin resumen para ${suyas.map(({ pais }) => pais).join(", ")}: ${motivo}. Salen con el título de siempre, y la próxima carga lo intenta de nuevo.`,
+      ),
+    };
+  } catch (error) {
+    return {
+      info: [],
+      advertencias: [`${fuente}: sin resúmenes nuevos. ${mensajeDe(error)}`],
+    };
+  }
+}
+
 export async function correr(
   base: BaseDeAvisos,
   lectores: Readonly<Partial<Record<Fuente, Lector>>>,
   ahora: Date,
   registro: Registro,
+  /** Null si no hay clave de la API: los avisos se cargan sin resumen. */
+  traductor: Traductor | null = null,
 ): Promise<{ caidas: string[] }> {
   const caidas: string[] = [];
+  const resumenes: ReturnType<typeof resumir>[] = [];
   const fuentes = Object.entries(lectores) as [Fuente, Lector][];
 
   // Una promesa que no rechaza: el error se mira abajo, fuente por fuente.
@@ -98,6 +141,10 @@ export async function correr(
       registro.info(
         `${fuente}: ${subidos} avisos de los últimos 90 días, ${vigentes} vigentes.`,
       );
+
+      if (traductor && leida.lectura.originales) {
+        resumenes.push(resumir(base, fuente, leida.lectura, traductor, ahora));
+      }
     } catch (error) {
       registro.error(`${fuente}: ${mensajeDe(error)}`);
 
@@ -115,6 +162,11 @@ export async function correr(
         );
       }
     }
+  }
+
+  for (const { info, advertencias } of await Promise.all(resumenes)) {
+    for (const linea of info) registro.info(linea);
+    for (const linea of advertencias) registro.advertencia(linea);
   }
 
   // Si falla, la corrida siguiente lo vuelve a intentar, y el panel no muestra
