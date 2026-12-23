@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { vaEnElPanel } from "./base";
+import { vaEnElPanel } from "./panel";
 import type { Aviso, Tema } from "./tipos";
 
 function delReinoUnido(...temas: Tema[]): Aviso {

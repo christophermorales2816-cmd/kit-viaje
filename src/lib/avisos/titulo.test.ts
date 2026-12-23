@@ -52,6 +52,23 @@ describe("el título de un aviso", () => {
     );
   });
 
+  it("con resumen es corto: qué hizo el Reino Unido lo dice el resumen", () => {
+    const titulo = (cambio: Cambio, temas: Tema[]): string =>
+      tituloDelAviso(
+        { ...COMUN, fuente: "fcdo", cambio, temas, resumen: "Actualizó…" },
+        t,
+        "Serbia",
+      );
+
+    expect(titulo("actualiza", ["explosion"])).toBe("Serbia: explosiones");
+    expect(titulo("consejo", ["fronteras"])).toBe(
+      "Serbia: cambia dónde se desaconseja viajar",
+    );
+    expect(titulo("nueva", [])).toBe(
+      "Serbia: cambios en la recomendación de viaje",
+    );
+  });
+
   it("dice el nivel de Estados Unidos con sus palabras", () => {
     expect(
       tituloDelAviso({ ...COMUN, fuente: "eeuu", nivel: 3 }, t, "Guatemala"),

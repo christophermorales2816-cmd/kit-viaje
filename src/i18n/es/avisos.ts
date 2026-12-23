@@ -3,8 +3,9 @@ import type { Tema } from "@/lib/avisos/tipos";
 /**
  * Los avisos del panel de noticias (spec, 28.2). Las fuentes publican en
  * inglés, y el título no se traduce: se arma con los datos del aviso y estos
- * textos (src/lib/avisos/titulo.ts). Así sale exacto en cada idioma, sin
- * traductor.
+ * textos (src/lib/avisos/titulo.ts). Así sale exacto en cada idioma. Lo que sí
+ * se traduce es el resumen de los del Reino Unido (28.9), que no está acá: lo
+ * trae cada aviso.
  */
 const avisos = {
   titulos: {
@@ -21,6 +22,12 @@ const avisos = {
         `Reino Unido actualizó su recomendación de viaje para ${pais}`,
     },
     conTemas: (titulo: string, temas: string) => `${titulo}: ${temas}`,
+    /** Los del Reino Unido con resumen: qué hizo lo dice el resumen. */
+    conResumen: {
+      consejo: (pais: string) => `${pais}: cambia dónde se desaconseja viajar`,
+      sinTemas: (pais: string) =>
+        `${pais}: cambios en la recomendación de viaje`,
+    },
     eeuu: (pais: string, nivel: number, queDice: string) =>
       `Estados Unidos actualizó su recomendación de viaje para ${pais}: nivel ${nivel}, ${queDice}`,
     gdacs: (alerta: string, evento: string, pais: string) =>

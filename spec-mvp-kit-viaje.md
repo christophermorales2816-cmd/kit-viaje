@@ -3955,7 +3955,8 @@ ejemplo:
 
 Así sale exacto en los dos idiomas, sin traductor y sin costo. Cada aviso lleva
 el nombre de la fuente, su fecha y el enlace al texto original, que es donde
-está el detalle.
+está el detalle. Los del Reino Unido llevan además un resumen de qué cambió, que
+sí es una traducción (28.9).
 
 **Por qué esto no contradice 8.4.** La guía no lleva alertas porque su prosa no
 tiene una frescura verificable. El panel sí la tiene: cada aviso tiene fecha,
@@ -4054,8 +4055,9 @@ Un PR por paso, cada uno usable por sí solo:
 | Estados Unidos | La API del Departamento de Estado: una recomendación por país, con su nivel                             | Dominio público (obra del gobierno federal)                                                                                                            | Cuando publica otra para ese país                                  |
 | GDACS          | Su API de eventos, filtrada a naranja y rojo; trae los países afectados                                 | No publica una licencia. Sus términos dicen que las alertas son estimaciones automáticas que hay que confirmar con las autoridades locales: el panel lo dice | Cuando deja de darlo como en curso (`iscurrent`), o baja de naranja |
 
-De ninguna se guarda texto: solo los datos con que se arma el título, la fecha
-y el enlace.
+De ninguna se guarda el texto original: solo los datos con que se arma el
+título, la fecha y el enlace. Del Reino Unido, desde 28.9, también un resumen
+traducido.
 
 **Cómo quedó.**
 
@@ -4161,3 +4163,53 @@ descartó `revalidatePath("/")`: no conserva la versión anterior, y probado con
 la base caída después de una carga, la portada entera respondía 500. Con la
 etiqueta sigue con los últimos avisos buenos. Cuando carga el respaldo de
 GitHub, que no puede avisarle al sitio, sigue valiendo la hora de vigencia.
+
+### 28.9 Los avisos del Reino Unido cuentan qué pasó, en español
+
+"Serbia: explosiones" dice de qué es un aviso, pero no qué pasó. El dueño del
+sitio pidió la noticia (23 de diciembre de 2026), y para eso cambió la regla de
+28.2 de no guardar ni traducir texto. Se guarda, ya en español, la línea con que
+el FCDO describe cada cambio. El original en inglés no se guarda: está en el
+enlace.
+
+**Cómo se ve.** Con resumen, el aviso lleva un título corto ("Serbia:
+explosiones"), el resumen debajo, y "Traducción automática", con el enlace al
+original. La fuente y la fecha pasaron arriba de cada aviso, porque el resumen
+empieza por el verbo ("Actualizó…") y hay que saber quién. Sin resumen, el aviso
+sale como en 28.8. El pie cita la Open Government Licence, que permite traducir
+el texto y pide nombrarla.
+
+**Quién traduce.** La API de Claude (`src/lib/avisos/traductor.ts`), en la misma
+carga que trae el aviso. Se descartó traducir al armar la portada: un pedido
+lento o caído frenaría la página.
+
+**Nadie revisa la traducción antes de que salga, así que la revisa el código.**
+Compara con el original lo que se puede comparar sin entenderlo:
+
+- las cifras tienen que ser las mismas: fechas, kilómetros, magnitudes;
+- si el original dice "no longer advises against", "advises against" o "all but
+  essential", la traducción tiene que decir "ya no desaconseja", "desaconseja" o
+  "que no sea esencial". Dar vuelta un consejo es el peor error posible;
+- es una línea de texto, sin enlaces ni marcas.
+
+Si algo no coincide, el aviso sale sin resumen y el log muestra las dos líneas.
+Estos controles no ven un error de otro tipo, como un verbo mal elegido: por eso
+el panel dice que es automática y enlaza al original.
+
+**Cuánto se gasta.** Cada aviso se traduce una vez. Una carga mira solo los diez
+más nuevos que van en el panel, el doble de los que muestra la columna, y
+traduce los que faltan. En los países con guía son 98 por mes (diciembre de 2025
+a diciembre de 2026). Ese tope importa: el FCDO llegó a publicar 39 en una hora.
+Uno que falla se vuelve a intentar en cada carga mientras siga entre los diez, y
+por eso la clave tiene que tener un límite de gasto (`docs/administrar.md`).
+
+**Sin clave, o con la API caída, el panel sigue.** Que falle una traducción no
+hace fallar la carga ni manda un mail: queda como advertencia en el log y el
+aviso sale con el título de siempre.
+
+**Solo en español, por ahora.** La columna es `resumen`, sin idioma. Cuando el
+sitio tenga inglés (21), esa versión puede mostrar la línea original, que
+habría que empezar a guardar.
+
+**Solo el Reino Unido.** Estados Unidos no publica una línea por cambio: su API
+trae la recomendación entera. Y el título de GDACS ya dice qué pasó y dónde.

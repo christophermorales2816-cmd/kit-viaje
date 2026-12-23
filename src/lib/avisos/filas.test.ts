@@ -61,6 +61,20 @@ describe("las filas de la base", () => {
     }
   });
 
+  it("el resumen se lee de la base, y volver a subir el aviso no lo pisa", () => {
+    const conResumen = {
+      ...AVISOS[0],
+      resumen: "Agregó información.",
+    } as Aviso;
+    const fila = filaDelAviso(conResumen, "");
+
+    expect(fila).not.toHaveProperty("resumen");
+    expect(avisoDeLaFila({ ...fila, resumen: "Agregó información." })).toEqual(
+      conResumen,
+    );
+    expect(avisoDeLaFila({ ...fila, resumen: null })).toEqual(AVISOS[0]);
+  });
+
   it("un aviso del Reino Unido de antes de los temas sigue siendo un aviso", () => {
     const fila = filaDelAviso(AVISOS[0], "");
     const generico = { cambio: "actualiza", temas: [] };

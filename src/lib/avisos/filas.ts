@@ -11,8 +11,13 @@ import {
 } from "./tipos";
 
 /**
- * Una fila de la tabla `avisos` (supabase/migrations/20261207120000_avisos.sql
- * y 20261222210000_cambios_de_los_avisos.sql).
+ * Lo que la carga sube de cada aviso a la tabla `avisos`
+ * (supabase/migrations/20261207120000_avisos.sql y
+ * 20261222210000_cambios_de_los_avisos.sql).
+ *
+ * La tabla tiene además `resumen`, que no va acá a propósito: la carga vuelve a
+ * subir cada aviso todas las horas, y con esa columna borraría la traducción
+ * que ya está. Se guarda aparte (`guardarResumen`, en ./supabase.ts).
  */
 export interface FilaDeAviso {
   id: string;
@@ -54,7 +59,9 @@ export function filaDelAviso(aviso: Aviso, leido: string): FilaDeAviso {
  * se rompa si algún día no.
  */
 export function avisoDeLaFila(valor: unknown): Aviso | null {
-  const fila = valor as Partial<Record<keyof FilaDeAviso, unknown>> | null;
+  const fila = valor as Partial<
+    Record<keyof FilaDeAviso | "resumen", unknown>
+  > | null;
   if (typeof fila !== "object" || fila === null) return null;
 
   const { id, fuente, pais, publicado, enlace, vigente } = fila;
@@ -93,6 +100,9 @@ export function avisoDeLaFila(valor: unknown): Aviso | null {
         temas: Array.isArray(fila.temas)
           ? fila.temas.filter((tema): tema is Tema => TEMAS.includes(tema))
           : [],
+        ...(typeof fila.resumen === "string" && fila.resumen !== ""
+          ? { resumen: fila.resumen }
+          : {}),
       };
     case "eeuu":
       return fila.nivel === 1 ||

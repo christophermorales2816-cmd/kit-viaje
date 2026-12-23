@@ -45,6 +45,10 @@ function baseDePrueba() {
     async ultimaLectura() {
       return null;
     },
+    async conResumen() {
+      return new Set();
+    },
+    async guardarResumen() {},
   };
 
   return { base, llamadas, subidos };

@@ -13,6 +13,8 @@ const base: BaseDeAvisos = {
   borrar: vi.fn(async () => {}),
   anotarLectura: vi.fn(async () => {}),
   ultimaLectura: vi.fn(async () => null),
+  conResumen: vi.fn(async () => new Set<string>()),
+  guardarResumen: vi.fn(async () => {}),
 };
 
 const revalidateTag = vi.fn();

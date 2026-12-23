@@ -28,7 +28,7 @@ vuelve a ellos por un link con un token.
 | Mapas de MapLibre         | Lo común al radar, al mapa de lugares y al de cada guía: el estilo, los textos y la carga de la librería                                       | `src/lib/mapa`, `src/components/mapa`                                                    |
 | CI                        | GitHub Actions: lint, tests, build, typecheck; migraciones + RLS + integridad sobre Postgres 16                                                | `.github/workflows/ci.yml`                                                               |
 | Lugares de comida         | GitHub Actions, una vez por día: extractos de Geofabrik, osmium y la carga en Supabase                                                         | `.github/workflows/lugares.yml`, `herramientas/lugares`                                  |
-| Avisos de la portada      | Supabase (pg_cron) llama cada hora a una ruta del sitio, que lee el FCDO, Estados Unidos y GDACS; GitHub Actions de respaldo                   | `src/app/api/avisos`, `supabase/cron`, `src/lib/avisos`, `.github/workflows/avisos.yml`  |
+| Avisos de la portada      | Supabase (pg_cron) llama cada hora a una ruta del sitio, que lee el FCDO, Estados Unidos y GDACS; traduce el FCDO; GitHub Actions de respaldo  | `src/app/api/avisos`, `supabase/cron`, `src/lib/avisos`, `.github/workflows/avisos.yml`  |
 | Migraciones en producción | GitHub Actions con el CLI de Supabase, al mergear                                                                                              | `.github/workflows/migraciones.yml`                                                      |
 
 ## Rutas y cómo se renderiza cada una

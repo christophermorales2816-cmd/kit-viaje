@@ -8,6 +8,7 @@ import {
   type Registro,
 } from "./corrida";
 import type { Aviso, Fuente } from "./tipos";
+import type { Traductor } from "./traductor";
 
 const AHORA = new Date("2026-12-07T12:00:00Z");
 
@@ -40,6 +41,7 @@ function baseDePrueba(
   { fallaBorrar = false, fallaLectura = false } = {},
 ) {
   const anotadas: Partial<Record<Fuente, string>> = {};
+  const resumenes: Record<string, string> = {};
 
   const base: BaseDeAvisos = {
     async subir() {},
@@ -54,9 +56,15 @@ function baseDePrueba(
       if (fallaLectura) throw new Error("No se pudo leer la última lectura.");
       return lecturas[fuente] ?? null;
     },
+    async conResumen() {
+      return new Set();
+    },
+    async guardarResumen(id, resumen) {
+      resumenes[id] = resumen;
+    },
   };
 
-  return { base, anotadas };
+  return { base, anotadas, resumenes };
 }
 
 function registroDePrueba() {
@@ -248,6 +256,77 @@ describe("una corrida", () => {
     await correr(base, { gdacs: sinAlertas }, AHORA, registro);
 
     expect(Object.keys(anotadas)).toEqual(["gdacs"]);
+  });
+});
+
+describe("los resúmenes de una corrida", () => {
+  const conLinea: Lector = async () => ({
+    avisos: [aviso("fcdo")],
+    sinDatos: [],
+    originales: new Map([["fcdo:peru:x", "Updated information"]]),
+  });
+  const con = (traducir: Traductor["traducir"]): Traductor => ({
+    traducir,
+    esperaMs: 1_000,
+  });
+
+  it("traduce lo que trajo el Reino Unido", async () => {
+    const { base, resumenes } = baseDePrueba({});
+    const { registro, lineas } = registroDePrueba();
+
+    await correr(
+      base,
+      { fcdo: conLinea, eeuu: anda("eeuu") },
+      AHORA,
+      registro,
+      con(async () => "Actualizó la información"),
+    );
+
+    expect(resumenes).toEqual({ "fcdo:peru:x": "Actualizó la información" });
+    expect(lineas.at(-1)).toBe("info fcdo: 1 resúmenes nuevos.");
+  });
+
+  it("que falle la traducción no es una fuente caída", async () => {
+    const { base, anotadas, resumenes } = baseDePrueba({});
+    const { registro, lineas } = registroDePrueba();
+
+    const { caidas } = await correr(
+      base,
+      { fcdo: conLinea },
+      AHORA,
+      registro,
+      con(async () => {
+        throw new Error("la clave no sirve");
+      }),
+    );
+
+    expect(caidas).toEqual([]);
+    expect(anotadas.fcdo).toBe(AHORA.toISOString());
+    expect(resumenes).toEqual({});
+    expect(lineas.at(-1)).toContain(
+      "advertencia fcdo: sin resumen para peru: la clave no sirve.",
+    );
+  });
+
+  it("si la base no dice cuáles faltan, tampoco", async () => {
+    const { base } = baseDePrueba({});
+    base.conResumen = async () => {
+      throw new Error("no existe la columna.");
+    };
+    const { registro, lineas } = registroDePrueba();
+
+    const { caidas } = await correr(
+      base,
+      { fcdo: conLinea },
+      AHORA,
+      registro,
+      con(async () => "x"),
+    );
+
+    expect(caidas).toEqual([]);
+    expect(lineas.at(-1)).toBe(
+      "advertencia fcdo: sin resúmenes nuevos. no existe la columna.",
+    );
   });
 });
 
