@@ -4168,7 +4168,16 @@ GitHub, que no puede avisarle al sitio, sigue valiendo la hora de vigencia.
 
 "Serbia: explosiones" dice de qué es un aviso, pero no qué pasó. El dueño del
 sitio pidió la noticia (23 de diciembre de 2026), y para eso cambió la regla de
-28.2 de no guardar ni traducir texto. Se guarda, ya en español, la línea con que
+28.2 de no guardar ni traducir texto.
+
+**En pausa, por decisión del dueño (24 de diciembre de 2026).** Está publicado y
+la clave está en GitHub, pero la cuenta de la API no tiene saldo, y el dueño lo
+va a comprar cuando el sitio esté listo y salga en inglés (21). Hasta entonces
+los avisos salen solo con el título, y no hay que pedirle nada. Ninguna
+traducción real se probó todavía: lo primero, el día que haya saldo, es correr
+la prueba de `docs/administrar.md`.
+
+**Qué se guarda.** Se guarda, ya en español, la línea con que
 el FCDO describe cada cambio. El original en inglés no se guarda: está en el
 enlace.
 
