@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { allCatalogos } from "@/content/comidas";
 import { allGuides } from "@/content/guias";
 import { CONTINENTES } from "@/content/guias/continentes";
+import { rutaDelTema, TEMAS_DE_IMPERDIBLES } from "@/content/portada";
 import { urlDelSitio } from "@/lib/sitio/url";
 
 /**
@@ -24,6 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${sitio}/destinos/${continente.id}`,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...TEMAS_DE_IMPERDIBLES.map(({ id }) => ({
+      url: `${sitio}${rutaDelTema(id)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     { url: `${sitio}/nosotros`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${sitio}/vuelos`, changeFrequency: "daily", priority: 0.7 },

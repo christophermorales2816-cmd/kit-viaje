@@ -5,11 +5,8 @@ import fondo from "@/assets/portada/mar.jpg";
 import { ExploradorDelGlobo } from "@/components/landing/explorador-del-globo";
 import { Imperdibles } from "@/components/portada/imperdibles";
 import { Noticias } from "@/components/portada/noticias";
-import { Ongs } from "@/components/portada/ongs";
 import { PlanificaTuViaje } from "@/components/portada/planifica-tu-viaje";
 import { PorContinente } from "@/components/portada/por-continente";
-import { PreguntasFrecuentes } from "@/components/portada/preguntas-frecuentes";
-import { TendenciasYOfertas } from "@/components/portada/tendencias-y-ofertas";
 import { Button } from "@/components/ui/button";
 import { allGuides, type DestinationGuide } from "@/content/guias";
 import { continenteDeLaZona, rasgoDeLaGuia } from "@/content/guias/continentes";
@@ -29,8 +26,9 @@ import { textos } from "@/i18n/servidor";
  * el layout, como estaba previsto (8.6), con un velo para que el texto blanco
  * se lea sobre el cielo, que es claro.
  *
- * Debajo del hero van las secciones nuevas (spec, 19.6), de las noticias a las
- * preguntas frecuentes. La lista de destinos por zona se mudó a /destinos.
+ * Debajo del hero van las secciones (spec, 19.6), y todas funcionan: lo que
+ * todavía no existe no se anuncia. La lista de destinos por zona está en
+ * /destinos.
  */
 
 /**
@@ -172,15 +170,13 @@ export default async function Home() {
       {/*
         Debajo del hero, en este orden (spec, 19.6): primero las noticias, que
         reemplazan a la lista de destinos (ahora en /destinos), y después lo
-        que invita a explorar. Lo que todavía no existe dice "Próximamente".
+        que invita a explorar. El planificador, que es la franja oscura, va
+        antes que los continentes para no quedar pegado al pie.
       */}
       <Noticias />
-      <TendenciasYOfertas />
       <Imperdibles />
-      <PorContinente guias={GUIAS} />
       <PlanificaTuViaje destinos={PLANIFICABLES} />
-      <Ongs />
-      <PreguntasFrecuentes />
+      <PorContinente guias={GUIAS} />
     </main>
   );
 }

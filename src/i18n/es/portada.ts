@@ -1,8 +1,8 @@
-import type { IdDeOpcion, IdDeTarjeta } from "@/content/portada";
+import type { IdDeTema } from "@/content/portada";
 
 interface TextoDeTarjeta {
   titulo: string;
-  /** Una línea que dice qué va a haber. */
+  /** Una línea que dice qué hay. */
   descripcion: string;
 }
 
@@ -44,13 +44,6 @@ const portada = {
       `No tenemos guía de “${consulta}” todavía.`,
   },
 
-  /** El cartel de lo que todavía no existe. */
-  pronto: {
-    cartel: "Próximamente",
-    /** Dentro de un título, solo para el lector de pantalla. */
-    enElTitulo: " (próximamente)",
-  },
-
   /** El panel de noticias (spec, 28): por ahora, los avisos. */
   noticias: {
     antetitulo: "Noticias para viajeros",
@@ -82,16 +75,6 @@ const portada = {
   },
 
   tarjetas: {
-    "en-tendencia": {
-      titulo: "En tendencia",
-      descripcion:
-        "Los destinos que más se están mirando en el sitio, semana a semana.",
-    },
-    ofertas: {
-      titulo: "Ofertas de último momento",
-      descripcion:
-        "Las mejores tarifas de vuelos y hoteles para salir pronto, con el precio y la hora en que se vio.",
-    },
     "edificios-historicos": {
       titulo: "Edificios históricos y cascos antiguos",
       descripcion:
@@ -118,10 +101,6 @@ const portada = {
       titulo: "Arte y espectáculos",
       descripcion: "Teatros, salas de música y festivales.",
     },
-    "elegidos-por-la-comunidad": {
-      titulo: "Los elegidos por la comunidad",
-      descripcion: "Los lugares que más recomiendan quienes ya fueron.",
-    },
     paisajes: {
       titulo: "Paisajes",
       descripcion: "Glaciares, desiertos, fiordos y volcanes.",
@@ -135,12 +114,7 @@ const portada = {
       titulo: "Vacaciones",
       descripcion: "Playas, islas y lugares para no hacer nada.",
     },
-  } satisfies Record<IdDeTarjeta, TextoDeTarjeta>,
-
-  opciones: {
-    "ultimas-ofertas": "Últimas ofertas",
-    "mejores-hoteles": "Mejores hoteles",
-  } satisfies Record<IdDeOpcion, string>,
+  } satisfies Record<IdDeTema, TextoDeTarjeta>,
 
   imperdibles: {
     antetitulo: "Imperdibles",
@@ -151,8 +125,6 @@ const portada = {
     porTema: "Imperdibles por tema",
     cultura: "Cultura",
     naturaleza: "Naturaleza",
-    verOpciones: "Ver opciones",
-    ocultarOpciones: "Ocultar opciones",
   },
 
   porContinente: {
@@ -192,18 +164,6 @@ const portada = {
     queHaceElBuscador:
       "Te lleva al planificador de ese destino, donde eliges la ciudad y las fechas.",
     todaviaNoSabes: "¿Todavía no sabes adónde? Mira todos los destinos",
-  },
-
-  ongs: {
-    titulo: "ONG en cada destino",
-    bajada:
-      "Organizaciones que trabajan en los lugares que visitas, para conocerlas, apoyarlas o sumarte como voluntario.",
-  },
-
-  preguntas: {
-    antetitulo: "Ayuda",
-    titulo: "Preguntas frecuentes",
-    bajada: "Las dudas que más llegan, con su respuesta.",
   },
 };
 

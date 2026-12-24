@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Pronto, ProntoEnElTitulo } from "./pronto";
-
 /**
  * El encabezado de cada sección de la portada (spec, 19.6): un antetítulo
  * naranja que dice de qué se trata, el título y una línea. Todas las
@@ -14,7 +12,6 @@ export function EncabezadoDeSeccion({
   antetitulo,
   titulo,
   children,
-  pronto = false,
   accion,
   oscuro = false,
   className,
@@ -25,7 +22,6 @@ export function EncabezadoDeSeccion({
   titulo: string;
   /** La línea debajo del título. */
   children?: ReactNode;
-  pronto?: boolean;
   /** Un enlace a la derecha, como "Ver todos los destinos". */
   accion?: ReactNode;
   oscuro?: boolean;
@@ -39,27 +35,19 @@ export function EncabezadoDeSeccion({
       )}
     >
       <div className="flex max-w-2xl flex-col gap-2">
-        {/*
-          El cartel va en la línea del antetítulo y no al lado del título: con
-          un título largo, al lado se caía solo a la línea de abajo.
-        */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <p
-            className={cn(
-              "text-xs font-semibold tracking-[0.14em] uppercase",
-              oscuro ? "text-orange-400" : "text-orange-600",
-            )}
-          >
-            {antetitulo}
-          </p>
-          {pronto ? <Pronto sobreFoto={oscuro} oculto /> : null}
-        </div>
+        <p
+          className={cn(
+            "text-xs font-semibold tracking-[0.14em] uppercase",
+            oscuro ? "text-orange-400" : "text-orange-600",
+          )}
+        >
+          {antetitulo}
+        </p>
         <h2
           id={id}
           className="text-3xl font-semibold tracking-tight text-balance md:text-4xl"
         >
           {titulo}
-          {pronto ? <ProntoEnElTitulo /> : null}
         </h2>
         {children ? (
           <p

@@ -23,7 +23,6 @@ const sitio = {
       `Los ${total}, por continente y zona.`,
     abrirElMenu: "Abrir el menú",
     descripcionDelMenu: "Destinos, herramientas y secciones del sitio.",
-    proximamente: "Próximamente",
   },
 
   enlaces: {
@@ -36,15 +35,7 @@ const sitio = {
       descripcion: "Los platos de cada país y dónde probarlos.",
     },
     planificar: "Planifica tu viaje",
-    blog: "Blog",
     nosotros: "Nosotros",
-    contacto: "Contacto",
-    foros: "Foros",
-    ingresar: "Ingresar",
-    ingresarPronto: "Muy pronto: tu cuenta y los foros",
-    privacidad: "Privacidad",
-    terminos: "Términos de uso",
-    mapaDelSitio: "Mapa del sitio",
   },
 
   pie: {
@@ -52,8 +43,6 @@ const sitio = {
     destinos: "Destinos",
     todosLosDestinos: (total: number) => `Los ${total} destinos`,
     herramientas: "Herramientas",
-    legal: "Legal",
-    pronto: "pronto",
     aviso:
       "Medimos las visitas sin cookies para saber qué se usa. No vendemos datos ni mostramos anuncios.",
     build: "build",

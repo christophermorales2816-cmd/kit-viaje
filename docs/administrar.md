@@ -190,6 +190,14 @@ Debajo de cada aviso del Reino Unido, el panel cuenta en español qué cambió
 mes, uno o dos dólares según lo estimado en diciembre de 2026. Sin la clave todo
 lo demás anda, y esos avisos salen solo con el título.
 
+**En pausa desde el 24 de diciembre de 2026** (spec, 28.9): el paso 2 está hecho
+y falta el saldo. La API se paga aparte de la suscripción de Claude: el plan Pro
+no la incluye, y se compra desde 5 dólares en
+[platform.claude.com/buy_credits](https://platform.claude.com/buy_credits). El
+"Buy usage credits" de claude.ai es otra cosa y no sirve para el sitio. Apenas
+haya saldo, seguir con el paso 3: la carga de respaldo ya tiene la clave y
+publica traducciones por su cuenta.
+
 1.  **Crear la clave** en [platform.claude.com](https://platform.claude.com):
     una cuenta con crédito, un _workspace_ solo para el sitio con un límite de
     gasto de 5 dólares por mes, y ahí una API key. Con el límite, un error o un
@@ -387,7 +395,8 @@ cuál y desde cuándo. Las otras se cargan igual, y la que falló queda con lo
 **Los avisos nuevos del Reino Unido salen sin la traducción.**
 El log de la carga (Vercel → Logs, o el resumen del workflow **Avisos**) dice
 "sin resumen para …" y por qué. "No acepta la clave" es que está vencida o mal
-copiada. "Límite de pedidos o de gasto" es casi siempre el límite del mes. "La
+copiada. "Your credit balance is too low" es que la cuenta de la API no tiene
+saldo. "Límite de pedidos o de gasto" es que se pidió demasiado seguido. "La
 traducción no tiene las mismas cifras", o "perdió «ya no desaconseja»", es que un
 control la frenó, y muestra las dos líneas: si la traducción estaba bien, el
 control se corrige en `src/lib/avisos/traductor.ts`. Si el log no dice nada, falta

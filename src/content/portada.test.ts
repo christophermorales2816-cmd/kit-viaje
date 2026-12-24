@@ -1,67 +1,83 @@
-import { existsSync } from "node:fs";
-import path from "node:path";
-
 import { describe, expect, it } from "vitest";
 
+import { allGuides } from "@/content/guias";
 import { IDIOMAS } from "@/i18n/idiomas";
 import { TEXTOS_DE_LA_PORTADA } from "@/i18n/portada";
 
-import {
-  EN_TENDENCIA,
-  IMPERDIBLES_DE_CULTURA,
-  IMPERDIBLES_DE_NATURALEZA,
-  OFERTAS,
-  VACACIONES,
-} from "./portada";
+import { IMPERDIBLES } from "./imperdibles";
+import { TEMAS_DE_IMPERDIBLES } from "./portada";
 
-/**
- * Las tarjetas de la portada (spec, 19.6). Hoy casi todas dicen
- * "Próximamente"; estos tests cuidan el momento en que dejen de decirlo.
- */
+/** Las tarjetas de la portada y lo que hay detrás de cada una (spec, 19.6). */
 
-const TARJETAS = [
-  EN_TENDENCIA,
-  OFERTAS,
-  ...IMPERDIBLES_DE_CULTURA,
-  ...IMPERDIBLES_DE_NATURALEZA,
-];
+const GUIAS = new Map(allGuides().map((guia) => [guia.slug, guia]));
 
-const ENLACES = [
-  ...TARJETAS.map(({ id, href }) => ({ id, href })),
-  ...VACACIONES.opciones.map(({ id, href }) => ({ id, href })),
-];
+/** La frase de "Qué tener en cuenta" en las guías con aviso (spec, 15.8). */
+const DESACONSEJADO = /gobiernos desaconsejan/;
 
-/** La página de Next que atiende una ruta sin parámetros. */
-function paginaDe(href: string): string {
-  return path.join(process.cwd(), "src/app", href, "page.tsx");
-}
+const ELEGIDOS = Object.entries(IMPERDIBLES).flatMap(([tema, lugares]) =>
+  lugares.map((elegido) => ({ tema, ...elegido })),
+);
 
-describe("tarjetas de la portada", () => {
-  it("no repiten id: son las claves de React y los ids de los títulos", () => {
-    const ids = [...ENLACES.map(({ id }) => id), VACACIONES.id];
+describe("temas de los imperdibles", () => {
+  it("no repiten id: es su dirección", () => {
+    const ids = TEMAS_DE_IMPERDIBLES.map(({ id }) => id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("cuando tienen enlace, llevan a una página que existe", () => {
-    for (const { id, href } of ENLACES) {
-      if (href === null) continue;
-      expect(href.startsWith("/"), id).toBe(true);
-      expect(existsSync(paginaDe(href)), `${id}: ${href}`).toBe(true);
+  it("tienen su tarjeta, y cada tarjeta lleva a una lista con lugares", () => {
+    expect(TEMAS_DE_IMPERDIBLES.map(({ id }) => id).sort()).toEqual(
+      Object.keys(IMPERDIBLES).sort(),
+    );
+
+    for (const [tema, lugares] of Object.entries(IMPERDIBLES)) {
+      expect(lugares.length, tema).toBe(12);
     }
   });
 
-  it("todas tienen su título y su descripción en cada idioma", () => {
+  it("tienen su título y su descripción en cada idioma", () => {
     for (const idioma of IDIOMAS) {
-      const { tarjetas, opciones } = TEXTOS_DE_LA_PORTADA[idioma];
+      const { tarjetas } = TEXTOS_DE_LA_PORTADA[idioma];
 
-      for (const { id } of [...TARJETAS, VACACIONES]) {
-        expect(tarjetas[id]?.titulo, `${idioma}: ${id}`).toBeTruthy();
-        expect(tarjetas[id]?.descripcion, `${idioma}: ${id}`).toBeTruthy();
+      for (const { id } of TEMAS_DE_IMPERDIBLES) {
+        expect(tarjetas[id].titulo, `${idioma}: ${id}`).toBeTruthy();
+        expect(tarjetas[id].descripcion, `${idioma}: ${id}`).toBeTruthy();
       }
+    }
+  });
+});
 
-      for (const { id } of VACACIONES.opciones) {
-        expect(opciones[id], `${idioma}: ${id}`).toBeTruthy();
-      }
+describe("los lugares elegidos", () => {
+  it("están en su guía: la tarjeta lleva ahí", () => {
+    for (const { tema, guia, lugar } of ELEGIDOS) {
+      const ids = GUIAS.get(guia)?.places.map(({ id }) => id) ?? [];
+      expect(ids, `${tema}: ${guia}/${lugar}`).toContain(lugar);
+    }
+  });
+
+  it("no se repiten dentro de un tema", () => {
+    for (const [tema, lugares] of Object.entries(IMPERDIBLES)) {
+      const claves = lugares.map(({ guia, lugar }) => `${guia}/${lugar}`);
+      expect(new Set(claves).size, tema).toBe(claves.length);
+    }
+  });
+
+  it("no son de un país que su propia guía manda a pensar dos veces", () => {
+    // Si nadie cumple el patrón, la frase cambió y este test no cuida nada.
+    const conAviso = [...GUIAS.values()].filter((guia) =>
+      DESACONSEJADO.test(JSON.stringify(guia)),
+    );
+    expect(conAviso.length).toBeGreaterThan(10);
+
+    const slugs = new Set(conAviso.map(({ slug }) => slug));
+    expect(ELEGIDOS.filter(({ guia }) => slugs.has(guia))).toEqual([]);
+  });
+
+  it("dicen por qué, en una línea y en el tuteo del sitio", () => {
+    for (const { tema, guia, lugar, porque } of ELEGIDOS) {
+      const donde = `${tema}: ${guia}/${lugar}`;
+      expect(porque.length, donde).toBeLessThanOrEqual(110);
+      expect(porque, donde).toMatch(/^[A-ZÁÉÍÓÚÑ].*\.$/);
+      expect(porque, donde).not.toMatch(/\b(vos|llevá|mirá|tenés|podés)\b/i);
     }
   });
 });
