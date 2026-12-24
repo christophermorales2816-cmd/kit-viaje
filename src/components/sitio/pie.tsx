@@ -2,23 +2,20 @@ import Link from "next/link";
 
 import { Logo } from "@/components/sitio/logo";
 import type { ContinenteDelMenu } from "@/content/guias/continentes";
+import { rutaDelTema, TEMAS_DE_IMPERDIBLES } from "@/content/portada";
+import { TEXTOS_DE_LA_PORTADA } from "@/i18n/portada";
 import { textos } from "@/i18n/servidor";
 import { TEXTOS_DEL_SITIO } from "@/i18n/sitio";
 import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
-import {
-  enlacesDelSitio,
-  esPronto,
-  type ItemDelSitio,
-} from "@/lib/sitio/navegacion";
+import { enlacesDelSitio, type EnlaceDelSitio } from "@/lib/sitio/navegacion";
 import { BUILD_ID, BUILD_URL } from "@/lib/version";
 
 /**
  * El pie de todas las páginas (spec, 19.2).
  *
  * Columnas de enlaces como en los sitios de viajes de referencia: destinos,
- * herramientas, el sitio y lo legal. Lo que todavía no existe aparece en gris
- * con "pronto", sin enlace. Abajo siguen el aviso de analytics y el commit que
- * está corriendo, que estaban antes solos.
+ * imperdibles, herramientas y el sitio. Abajo siguen el aviso de analytics y el
+ * commit que está corriendo, que estaban antes solos.
  *
  * `print:hidden`: el PDF de la lista de equipaje no lleva el pie.
  */
@@ -28,9 +25,10 @@ export async function Pie({
   continentes: ContinenteDelMenu[];
 }) {
   const t = await textos(TEXTOS_DEL_SITIO);
+  const { tarjetas, imperdibles } = await textos(TEXTOS_DE_LA_PORTADA);
   const total = continentes.reduce((suma, { cantidad }) => suma + cantidad, 0);
 
-  const columnas: { titulo: string; items: ItemDelSitio[] }[] = [
+  const columnas: { titulo: string; items: EnlaceDelSitio[] }[] = [
     {
       titulo: t.pie.destinos,
       items: [
@@ -45,6 +43,14 @@ export async function Pie({
           href: "/destinos",
         },
       ],
+    },
+    {
+      titulo: imperdibles.antetitulo,
+      items: TEMAS_DE_IMPERDIBLES.map(({ id }) => ({
+        id,
+        nombre: tarjetas[id].titulo,
+        href: rutaDelTema(id),
+      })),
     },
     ...enlacesDelSitio(t).columnasDelPie,
   ];
@@ -74,21 +80,12 @@ export async function Pie({
             <ul className="flex flex-col gap-2.5 text-sm">
               {columna.items.map((item) => (
                 <li key={item.id}>
-                  {esPronto(item) ? (
-                    <span className="inline-flex items-center gap-2 text-slate-500">
-                      {item.nombre}
-                      <span className="rounded-full border border-slate-700 px-1.5 py-px text-[0.65rem] tracking-wide uppercase">
-                        {t.pie.pronto}
-                      </span>
-                    </span>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="rounded-sm transition-colors outline-none hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-orange-400/60"
-                    >
-                      {item.nombre}
-                    </Link>
-                  )}
+                  <Link
+                    href={item.href}
+                    className="rounded-sm transition-colors outline-none hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-orange-400/60"
+                  >
+                    {item.nombre}
+                  </Link>
                 </li>
               ))}
             </ul>

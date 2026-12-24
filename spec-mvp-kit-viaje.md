@@ -2882,45 +2882,46 @@ portada (19.6).
 
 ### 19.1 La barra de arriba
 
-En todas las páginas, con el logo y cinco entradas:
+En todas las páginas, con el logo y tres entradas:
 
 - **Destinos**: se despliega al pasar el mouse con los cinco continentes, cada
   uno con su cantidad de destinos y una línea, y "Todos los destinos". Lleva a
   `/destinos/{continente}` y `/destinos`.
 - **Herramientas**: el radar de vuelos y "Qué comer y beber", que antes eran
   dos enlaces sueltos en el hero.
-- **Blog** y **Contacto**: en gris, todavía no existen. Contacto necesita
-  primero un canal (un mail del sitio o un formulario con su manejo de spam),
-  que no hay.
 - **Nosotros**: la página de 19.4.
-- **Ingresar**: un botón de otro estilo, también en gris. Las cuentas son para
-  los foros, que vienen más adelante, y cuando lleguen hay que revisar la
-  decisión de "sin registro" de la sección 2 y el modelo de seguridad de la
-  sección 3, que se apoyan en ella.
+
+**Solo van páginas que existen.** Hasta diciembre de 2026 también estaban, en
+gris y con "Próximamente", Blog, Contacto e Ingresar; y en el pie, Foros,
+Privacidad, Términos y Mapa del sitio. Siete enlaces que no llevan a ningún
+lado hacían ver el sitio a medio hacer. Cada uno entra con su página:
+
+- **Contacto** necesita primero un canal (un mail del sitio o un formulario con
+  su manejo de spam).
+- **Ingresar** es para los foros. Cuando lleguen hay que revisar la decisión de
+  "sin registro" de la sección 2 y el modelo de seguridad de la sección 3, que
+  se apoyan en ella.
 
 Los desplegables son el `NavigationMenu` de Radix: el patrón de "disclosure"
 que WAI-ARIA recomienda para la navegación de un sitio. Se abren al pasar el
-mouse, con Enter o la flecha desde el teclado, y Escape los cierra. Lo que
-está en gris es un botón con `aria-disabled` y no un `disabled`: se puede
-enfocar, y al pasar el mouse o llegar con Tab dice "Próximamente".
+mouse, con Enter o la flecha desde el teclado, y Escape los cierra.
 
 En la portada la barra arranca transparente sobre el hero y se vuelve sólida al
 scrollear; en el resto de las páginas es sólida desde el principio. El primer
 Tab de cualquier página es "Saltar al contenido". En pantallas de menos de
-1024 px el menú es un panel lateral, con todos los enlaces a la vista: son una
-docena, y abrir cada grupo sería un toque de más. La lista de enlaces es una
+1024 px el menú es un panel lateral, con todos los enlaces a la vista: son
+nueve, y abrir cada grupo sería un toque de más. La lista de enlaces es una
 sola para la barra, el panel y el pie (`src/lib/sitio/navegacion.ts`), y un
 test verifica que cada uno lleve a una página que existe.
 
 ### 19.2 El pie
 
 Columnas como las de los sitios de viajes de referencia: Destinos (los
-continentes), Herramientas, Kit de viaje (Nosotros, Contacto, Blog, Foros) y
-Legal (Privacidad, Términos, Mapa del sitio). Lo que todavía no existe dice
-"pronto" y no tiene enlace. Abajo siguen el aviso de analytics y el commit que
-está corriendo.
+continentes), Imperdibles (los nueve temas de 19.6), Herramientas y
+GlobalSunstone (Nosotros). Lo que todavía no existe no va (19.1). Abajo siguen
+el aviso de analytics y el commit que está corriendo.
 
-Privacidad es lo primero de esa columna que conviene escribir: el sitio usa
+Privacidad es la próxima página del pie que conviene escribir: el sitio usa
 analytics sin cookies y una cookie para el aeropuerto de salida (17.3), y hoy
 eso se explica en el pie y en /vuelos.
 
@@ -3021,47 +3022,55 @@ Debajo del hero ya no está "Elegí tu destino": esa lista vive en `/destinos`
    son el paso siguiente. Nunca muestra una noticia de ejemplo: una noticia
    inventada en un sitio de viajes es información falsa, aunque diga
    "ejemplo".
-2. **En tendencia** y **Ofertas de último momento**, lado a lado. Las dos
-   necesitan datos que todavía no hay: qué se mira más en el sitio y precios
-   de vuelos y hoteles (los afiliados de `docs/monetizacion.md`). Van juntas en
-   una franja para que la portada no abra con una fila de cosas que no están.
-3. **Imperdibles**, en dos pestañas. Cultura: edificios históricos y cascos
+2. **Imperdibles**, en dos pestañas. Cultura: edificios históricos y cascos
    antiguos, sitios arqueológicos, espacios religiosos y sagrados, castillos y
-   fortalezas, museos, arte y espectáculos. Naturaleza: los elegidos por la
-   comunidad, paisajes, qué hacer y vacaciones, que despliega "Últimas
-   ofertas" y "Mejores hoteles". Todas dicen "Próximamente". Armarlas con lo
-   que hay sería adivinar: los 1491 lugares de las guías tienen una etiqueta
-   libre ("Ciudad maya", "Castillo en un lago") y no una categoría. El camino
-   es sumarle a cada lugar su categoría en las guías; con eso, cada tarjeta
-   lleva a su lista.
-4. **Por continente.** Funciona entera: un mosaico con los cinco continentes,
-   cuántos destinos y zonas tiene cada uno, y el enlace a su página. América va
-   grande porque es lo más cercano para quien usa el sitio.
-5. **Planificá tu viaje.** Funciona entera, y es la única franja oscura entre
-   el hero y el pie, porque es lo que el sitio hace distinto: los tres pasos
-   del planificador y un buscador que lleva al de cada destino
-   (`/guia/{slug}/planificar`). Es el mismo buscador del globo.
-6. **ONGs en cada destino**, "Próximamente", en una franja angosta.
-7. **Preguntas frecuentes**, en gris. Las preguntas las escribe el dueño del
-   sitio aparte; mientras tanto se ve la forma de la lista, sin texto, para no
-   inventar preguntas que nadie hizo.
+   fortalezas, museos, arte y espectáculos. Naturaleza: paisajes, qué hacer y
+   vacaciones. Cada tarjeta lleva a `/imperdibles/{tema}`, con doce lugares.
+3. **Planificá tu viaje.** Es la única franja oscura entre el hero y el pie,
+   porque es lo que el sitio hace distinto: los tres pasos del planificador y
+   un buscador que lleva al de cada destino (`/guia/{slug}/planificar`). Es el
+   mismo buscador del globo.
+4. **Por continente.** Un mosaico con los cinco continentes, cuántos destinos y
+   zonas tiene cada uno, y el enlace a su página. América va grande porque es
+   lo más cercano para quien usa el sitio. Va última para que la franja oscura
+   no quede pegada al pie.
 
-Los nombres de las secciones son traducciones de los del pedido ("On trend",
-"Top Deals", "Must-see"…): cambiarlos es cambiar un texto.
+**Los imperdibles son una selección a mano** (`src/content/imperdibles.ts`): 108
+lugares de los 1.699 que tienen las guías. Clasificarlos por palabras clave
+sería adivinar: tienen una etiqueta libre ("Ciudad maya", "Castillo en un
+lago"), hay casi 1.500 distintas y la mitad de los lugares no cae en ningún
+tema. Y una lista de doscientos no le sirve a quien todavía no sabe adónde ir.
+Las reglas:
+
+- El lugar está en una guía, y su tarjeta lleva ahí. La línea que dice por qué
+  está en el tema usa solo lo que ya dice su guía.
+- Ningún país cuya guía avise que varios gobiernos desaconsejan viajar (15.8).
+  El sitio no puede decir "revisá si te conviene ir" en una página y "no te lo
+  pierdas" en otra. Un test lo controla: si una guía suma ese aviso, falla
+  hasta que el lugar salga de la selección.
+- Cada página pide revisar la recomendación del propio país antes de reservar,
+  porque la selección no se actualiza sola con los avisos (28).
+
+**Lo que se sacó** en diciembre de 2026, que decía "Próximamente", y qué
+necesita para volver:
+
+- **En tendencia**: datos de qué se mira más en el sitio.
+- **Ofertas de último momento** y **Mejores hoteles**: precios de vuelos y
+  hoteles (los afiliados de `docs/monetizacion.md`).
+- **Los elegidos por la comunidad**: una comunidad.
+- **ONGs en cada destino**: una lista verificada.
+- **Preguntas frecuentes**: las preguntas las escribe el dueño del sitio, para
+  no inventar preguntas que nadie hizo.
+
+Con los imperdibles, que tampoco llevaban a ningún lado, cuatro de las siete
+secciones eran promesas. Una sección entra cuando funciona.
 
 **Las fotos.** Cada tarjeta tiene su lugar para una foto, que elige el dueño
 del sitio. Mientras no haya, se ve un degradé de su color con la trama de
 puntos del globo y su ícono en grande, que es un diseño terminado y no un
 hueco. Todo está en un solo archivo, `src/content/portada.ts`: para poner una
 foto se la guarda en `src/assets/portada/`, se la importa ahí y se reemplaza el
-`imagen: null` de su tarjeta. Lo mismo con los enlaces: `href: null` es
-"Próximamente", y al ponerle un enlace la tarjeta pasa a serlo; un test
-verifica que lleve a una página que existe.
-
-**Lo que todavía no existe** se ve, con el cartel "Próximamente" y sin enlace,
-como en la barra y en el pie: las tarjetas no reaccionan al mouse y no están
-en el orden de Tab. El lector de pantalla lo escucha en el título mismo, así
-quien salta de título en título también se entera.
+`imagen: null` de su tarjeta.
 
 ### 19.7 El globo con la foto de la Tierra
 
@@ -3986,8 +3995,8 @@ fecha y la cita corta que se publica.
 fuente, no hay frases de relleno, y la guía de estilo del bot crece con lo que
 se corrige en cada revisión.
 
-**Dónde viven.** En `/blog`, que activa la entrada en gris de la barra (19.1),
-en inglés y español. El panel de la portada muestra los avisos y las tarjetas
+**Dónde viven.** En `/blog`, que suma su entrada a la barra (19.1), en
+inglés y español. El panel de la portada muestra los avisos y las tarjetas
 de los últimos artículos.
 
 **Viven en el repo, como las guías (8.2).** Cada artículo llega como un PR y no

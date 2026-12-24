@@ -3,7 +3,6 @@
 import {
   ArrowRight,
   ChevronDown,
-  CircleUser,
   Menu,
   Radar,
   UtensilsCrossed,
@@ -12,7 +11,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
-import { NavigationMenu, Tooltip } from "radix-ui";
+import { NavigationMenu } from "radix-ui";
 
 import {
   Sheet,
@@ -31,7 +30,6 @@ import {
   enlacesDelSitio,
   estaEn,
   seccionActiva,
-  type EnlacePronto,
   type SeccionDelSitio,
 } from "@/lib/sitio/navegacion";
 import { cn } from "@/lib/utils";
@@ -48,9 +46,6 @@ import { cn } from "@/lib/utils";
  * En la portada arranca transparente, sobre la foto, y se vuelve sólida al
  * scrollear: el hero es lo primero que se ve, sin una franja blanca encima. En
  * el resto de las páginas es sólida desde el principio.
- *
- * Lo que todavía no existe (Blog, Contacto, Ingresar) está en gris: se puede
- * enfocar y dice "Próximamente", pero no lleva a ningún lado.
  */
 
 const ICONOS: Record<string, LucideIcon> = {
@@ -81,8 +76,7 @@ export function Encabezado({
   continentes: ContinenteDelMenu[];
 }) {
   const t = useTextos(TEXTOS_DEL_SITIO);
-  const { herramientas, blog, nosotros, contacto, ingresar } =
-    enlacesDelSitio(t);
+  const { herramientas, nosotros } = enlacesDelSitio(t);
   const pathname = usePathname();
   const arriba = useArribaDeTodo();
   const transparente = pathname === "/" && arriba;
@@ -90,190 +84,166 @@ export function Encabezado({
   const total = continentes.reduce((suma, { cantidad }) => suma + cantidad, 0);
 
   return (
-    <Tooltip.Provider delayDuration={150}>
-      <header
-        data-transparente={transparente || undefined}
-        className={cn(
-          "group/barra sticky top-0 z-50 transition-[background-color,color,box-shadow] duration-300 print:hidden",
-          transparente
-            ? "text-white"
-            : "bg-background/95 text-foreground shadow-[0_1px_0_var(--color-border)] backdrop-blur-md",
-        )}
+    <header
+      data-transparente={transparente || undefined}
+      className={cn(
+        "group/barra sticky top-0 z-50 transition-[background-color,color,box-shadow] duration-300 print:hidden",
+        transparente
+          ? "text-white"
+          : "bg-background/95 text-foreground shadow-[0_1px_0_var(--color-border)] backdrop-blur-md",
+      )}
+    >
+      <a
+        href="#contenido"
+        className="sr-only rounded-md bg-white px-3 py-2 text-sm font-medium text-slate-950 shadow-lg focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60]"
       >
-        <a
-          href="#contenido"
-          className="sr-only rounded-md bg-white px-3 py-2 text-sm font-medium text-slate-950 shadow-lg focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-[60]"
-        >
-          {t.barra.saltarAlContenido}
-        </a>
+        {t.barra.saltarAlContenido}
+      </a>
 
-        {/*
+      {/*
           Sobre la foto, una sombra suave detrás de la barra: el cielo es
           claro y el texto blanco solo no se leería.
         */}
-        {transparente ? (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-linear-to-b from-slate-950/70 via-slate-950/35 to-transparent"
-          />
-        ) : null}
+      {transparente ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-linear-to-b from-slate-950/70 via-slate-950/35 to-transparent"
+        />
+      ) : null}
 
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-orange-400/60"
-          >
-            <Logo className="h-6 sm:h-7" />
-          </Link>
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 rounded-md font-semibold tracking-tight outline-none focus-visible:ring-[3px] focus-visible:ring-orange-400/60"
+        >
+          <Logo className="h-6 sm:h-7" />
+        </Link>
 
-          <NavigationMenu.Root
-            aria-label={t.barra.navegacionPrincipal}
-            className="relative ml-4 hidden lg:block"
-          >
-            <NavigationMenu.List className="flex items-center gap-1">
-              <NavigationMenu.Item className="relative">
-                <NavigationMenu.Trigger
-                  className={estiloDeItem(seccion === "destinos")}
-                >
-                  {t.barra.destinos}
-                  <ChevronDown
-                    aria-hidden
-                    className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                  />
-                </NavigationMenu.Trigger>
-                <Desplegable ancho="w-[36rem]">
-                  <ul className="grid grid-cols-2 gap-1">
-                    {continentes.map((continente) => (
-                      <li key={continente.id}>
-                        <EnlaceDelMenu
-                          href={`/destinos/${continente.id}`}
-                          actual={estaEn(
-                            pathname,
-                            `/destinos/${continente.id}`,
-                          )}
-                        >
-                          <span className="flex items-baseline justify-between gap-3">
-                            <span className="font-medium">
-                              {continente.nombre}
-                            </span>
-                            <span className="text-muted-foreground text-xs tabular-nums">
-                              {t.barra.cantidadDeDestinos(continente.cantidad)}
-                            </span>
-                          </span>
-                          <span className="text-muted-foreground text-sm text-pretty">
-                            {continente.resumen}
-                          </span>
-                        </EnlaceDelMenu>
-                      </li>
-                    ))}
-                    <li>
+        <NavigationMenu.Root
+          aria-label={t.barra.navegacionPrincipal}
+          className="relative ml-4 hidden lg:block"
+        >
+          <NavigationMenu.List className="flex items-center gap-1">
+            <NavigationMenu.Item className="relative">
+              <NavigationMenu.Trigger
+                className={estiloDeItem(seccion === "destinos")}
+              >
+                {t.barra.destinos}
+                <ChevronDown
+                  aria-hidden
+                  className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                />
+              </NavigationMenu.Trigger>
+              <Desplegable ancho="w-[36rem]">
+                <ul className="grid grid-cols-2 gap-1">
+                  {continentes.map((continente) => (
+                    <li key={continente.id}>
                       <EnlaceDelMenu
-                        href="/destinos"
-                        actual={pathname === "/destinos"}
-                        className="bg-muted/60 h-full justify-center"
+                        href={`/destinos/${continente.id}`}
+                        actual={estaEn(pathname, `/destinos/${continente.id}`)}
                       >
-                        <span className="flex items-center gap-1.5 font-medium">
-                          {t.barra.todosLosDestinos}
-                          <ArrowRight aria-hidden className="size-4" />
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className="font-medium">
+                            {continente.nombre}
+                          </span>
+                          <span className="text-muted-foreground text-xs tabular-nums">
+                            {t.barra.cantidadDeDestinos(continente.cantidad)}
+                          </span>
                         </span>
-                        <span className="text-muted-foreground text-sm">
-                          {t.barra.todosPorContinente(total)}
+                        <span className="text-muted-foreground text-sm text-pretty">
+                          {continente.resumen}
                         </span>
                       </EnlaceDelMenu>
                     </li>
-                  </ul>
-                </Desplegable>
-              </NavigationMenu.Item>
+                  ))}
+                  <li>
+                    <EnlaceDelMenu
+                      href="/destinos"
+                      actual={pathname === "/destinos"}
+                      className="bg-muted/60 h-full justify-center"
+                    >
+                      <span className="flex items-center gap-1.5 font-medium">
+                        {t.barra.todosLosDestinos}
+                        <ArrowRight aria-hidden className="size-4" />
+                      </span>
+                      <span className="text-muted-foreground text-sm">
+                        {t.barra.todosPorContinente(total)}
+                      </span>
+                    </EnlaceDelMenu>
+                  </li>
+                </ul>
+              </Desplegable>
+            </NavigationMenu.Item>
 
-              <NavigationMenu.Item className="relative">
-                <NavigationMenu.Trigger
-                  className={estiloDeItem(seccion === "herramientas")}
-                >
-                  {t.barra.herramientas}
-                  <ChevronDown
-                    aria-hidden
-                    className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
-                  />
-                </NavigationMenu.Trigger>
-                <Desplegable ancho="w-[22rem]">
-                  <ul className="flex flex-col gap-1">
-                    {herramientas.map((herramienta) => {
-                      const Icono = ICONOS[herramienta.id];
+            <NavigationMenu.Item className="relative">
+              <NavigationMenu.Trigger
+                className={estiloDeItem(seccion === "herramientas")}
+              >
+                {t.barra.herramientas}
+                <ChevronDown
+                  aria-hidden
+                  className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                />
+              </NavigationMenu.Trigger>
+              <Desplegable ancho="w-[22rem]">
+                <ul className="flex flex-col gap-1">
+                  {herramientas.map((herramienta) => {
+                    const Icono = ICONOS[herramienta.id];
 
-                      return (
-                        <li key={herramienta.id}>
-                          <EnlaceDelMenu
-                            href={herramienta.href}
-                            actual={estaEn(pathname, herramienta.href)}
-                            className="flex-row items-start gap-3"
-                          >
-                            {Icono ? (
-                              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
-                                <Icono aria-hidden className="size-5" />
-                              </span>
-                            ) : null}
-                            <span className="flex flex-col gap-0.5">
-                              <span className="font-medium">
-                                {herramienta.nombre}
-                              </span>
-                              <span className="text-muted-foreground text-sm">
-                                {herramienta.descripcion}
-                              </span>
+                    return (
+                      <li key={herramienta.id}>
+                        <EnlaceDelMenu
+                          href={herramienta.href}
+                          actual={estaEn(pathname, herramienta.href)}
+                          className="flex-row items-start gap-3"
+                        >
+                          {Icono ? (
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
+                              <Icono aria-hidden className="size-5" />
                             </span>
-                          </EnlaceDelMenu>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </Desplegable>
-              </NavigationMenu.Item>
+                          ) : null}
+                          <span className="flex flex-col gap-0.5">
+                            <span className="font-medium">
+                              {herramienta.nombre}
+                            </span>
+                            <span className="text-muted-foreground text-sm">
+                              {herramienta.descripcion}
+                            </span>
+                          </span>
+                        </EnlaceDelMenu>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Desplegable>
+            </NavigationMenu.Item>
 
-              <NavigationMenu.Item>
-                <ItemPronto item={blog} className={ESTILO_DE_ITEM_PRONTO} />
-              </NavigationMenu.Item>
-
-              <NavigationMenu.Item>
-                <NavigationMenu.Link
-                  asChild
-                  active={estaEn(pathname, nosotros.href)}
+            <NavigationMenu.Item>
+              <NavigationMenu.Link
+                asChild
+                active={estaEn(pathname, nosotros.href)}
+              >
+                <Link
+                  href={nosotros.href}
+                  className={estiloDeItem(seccion === "nosotros")}
                 >
-                  <Link
-                    href={nosotros.href}
-                    className={estiloDeItem(seccion === "nosotros")}
-                  >
-                    {nosotros.nombre}
-                  </Link>
-                </NavigationMenu.Link>
-              </NavigationMenu.Item>
+                  {nosotros.nombre}
+                </Link>
+              </NavigationMenu.Link>
+            </NavigationMenu.Item>
+          </NavigationMenu.List>
+        </NavigationMenu.Root>
 
-              <NavigationMenu.Item>
-                <ItemPronto item={contacto} className={ESTILO_DE_ITEM_PRONTO} />
-              </NavigationMenu.Item>
-            </NavigationMenu.List>
-          </NavigationMenu.Root>
-
-          <div className="ml-auto flex items-center gap-2">
-            <ItemPronto
-              item={ingresar}
-              className={cn(
-                "hidden h-9 items-center gap-2 rounded-full border px-4 text-sm font-medium lg:inline-flex",
-                transparente
-                  ? "border-white/40 text-white"
-                  : "border-border text-foreground",
-              )}
-              icono={<CircleUser aria-hidden className="size-4" />}
-            />
-
-            <MenuDelTelefono
-              continentes={continentes}
-              total={total}
-              pathname={pathname}
-              transparente={transparente}
-            />
-          </div>
+        <div className="ml-auto flex items-center gap-2">
+          <MenuDelTelefono
+            continentes={continentes}
+            total={total}
+            pathname={pathname}
+            transparente={transparente}
+          />
         </div>
-      </header>
-    </Tooltip.Provider>
+      </div>
+    </header>
   );
 }
 
@@ -290,10 +260,6 @@ function estiloDeItem(activo: boolean): string {
       "after:absolute after:inset-x-3 after:-bottom-[0.6rem] after:h-0.5 after:rounded-full after:bg-orange-500",
   );
 }
-
-/** Lo mismo, sin el fondo al pasar el mouse: no hay nada que clickear. */
-const ESTILO_DE_ITEM_PRONTO =
-  "inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-orange-400/60";
 
 /**
  * El panel de un desplegable. El espacio de arriba es parte del panel y no un
@@ -348,46 +314,6 @@ function EnlaceDelMenu({
 }
 
 /**
- * Algo que todavía no existe: en gris, con la explicación al pasar el mouse o
- * al llegar con Tab. Es un botón con aria-disabled y no un `disabled`, para
- * que se pueda enfocar y el lector de pantalla lea por qué está así.
- */
-function ItemPronto({
-  item,
-  className,
-  icono,
-}: {
-  item: EnlacePronto;
-  className?: string;
-  icono?: ReactNode;
-}) {
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>
-        <button
-          type="button"
-          aria-disabled="true"
-          className={cn(className, "cursor-not-allowed opacity-55")}
-        >
-          {icono}
-          {item.nombre}
-        </button>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Content
-          side="bottom"
-          sideOffset={8}
-          className="data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 z-[60] rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-md"
-        >
-          {item.pronto}
-          <Tooltip.Arrow className="fill-slate-900" />
-        </Tooltip.Content>
-      </Tooltip.Portal>
-    </Tooltip.Root>
-  );
-}
-
-/**
  * En el teléfono, todo en un panel lateral y sin desplegables: son una docena
  * de enlaces y caben a la vista, sin un toque de más para abrir cada grupo.
  */
@@ -403,8 +329,7 @@ function MenuDelTelefono({
   transparente: boolean;
 }) {
   const t = useTextos(TEXTOS_DEL_SITIO);
-  const { herramientas, blog, nosotros, contacto, ingresar } =
-    enlacesDelSitio(t);
+  const { herramientas, nosotros } = enlacesDelSitio(t);
   const [abierto, setAbierto] = useState(false);
   const cerrar = () => setAbierto(false);
 
@@ -477,17 +402,7 @@ function MenuDelTelefono({
             >
               {nosotros.nombre}
             </EnlaceDelTelefono>
-            <ProntoDelTelefono item={blog} />
-            <ProntoDelTelefono item={contacto} />
           </GrupoDelTelefono>
-
-          <p className="text-muted-foreground flex items-center justify-between gap-2 rounded-full border px-4 py-2.5 text-sm">
-            <span className="flex items-center gap-2 font-medium">
-              <CircleUser aria-hidden className="size-4" />
-              {ingresar.nombre}
-            </span>
-            <span className="text-xs">{t.barra.proximamente}</span>
-          </p>
         </nav>
       </SheetContent>
     </Sheet>
@@ -542,15 +457,6 @@ function EnlaceDelTelefono({
           </span>
         ) : null}
       </Link>
-    </li>
-  );
-}
-
-function ProntoDelTelefono({ item }: { item: EnlacePronto }) {
-  return (
-    <li className="text-muted-foreground flex min-h-11 items-center justify-between gap-3 px-3 text-[0.95rem]">
-      <span className="opacity-70">{item.nombre}</span>
-      <span className="text-xs">{item.pronto}</span>
     </li>
   );
 }

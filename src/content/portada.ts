@@ -1,18 +1,13 @@
 import {
   Amphora,
-  Award,
   Castle,
   Compass,
   Dome,
   Drama,
-  Hotel,
   Landmark,
   MountainSnow,
   Pyramid,
-  TicketPercent,
-  TicketsPlane,
   TreePalm,
-  TrendingUp,
   type LucideIcon,
 } from "lucide-react";
 import type { StaticImageData } from "next/image";
@@ -21,8 +16,9 @@ import type { ContinenteId } from "@/content/guias/continentes";
 
 /**
  * Las tarjetas de las secciones de la portada, debajo del hero (spec, 19.6):
- * el ícono, la foto y el enlace de cada una. El título y la descripción están
- * en el diccionario de la portada (src/i18n/es/portada.ts), con el mismo id.
+ * el ícono y la foto de cada una. El título y la descripción están en el
+ * diccionario de la portada (src/i18n/es/portada.ts), con el mismo id, y lo que
+ * hay detrás de cada tema, en ./imperdibles.ts.
  *
  * LAS FOTOS
  *
@@ -40,9 +36,9 @@ import type { ContinenteId } from "@/content/guias/continentes";
  *
  * LO QUE TODAVÍA NO EXISTE
  *
- * `href: null` es "Próximamente": la tarjeta se ve, sin enlace y con el
- * cartel. Cuando haya adónde llevar, se pone el enlace y la tarjeta pasa a
- * ser un enlace, sin tocar nada más.
+ * No va. Hasta diciembre de 2026 se mostraba con el cartel "Próximamente", y
+ * cuatro de las siete secciones de la portada eran promesas. Una sección entra
+ * cuando funciona.
  */
 
 /** Los degradés de las tarjetas sin foto. Las clases, en el componente. */
@@ -59,61 +55,24 @@ export type Tono =
   | "mar"
   | "naranja";
 
-/** Las tarjetas. Cada una tiene su título y su descripción en el diccionario. */
-export type IdDeTarjeta =
-  | "en-tendencia"
-  | "ofertas"
+/** Los temas de los imperdibles. El id es también su dirección. */
+export type IdDeTema =
   | "edificios-historicos"
   | "sitios-arqueologicos"
   | "espacios-sagrados"
   | "castillos"
   | "museos"
   | "arte-y-espectaculos"
-  | "elegidos-por-la-comunidad"
   | "paisajes"
   | "que-hacer"
   | "vacaciones";
 
-/** Las opciones que despliega una tarjeta, con su nombre en el diccionario. */
-export type IdDeOpcion = "ultimas-ofertas" | "mejores-hoteles";
-
 export interface TarjetaDeLaPortada {
-  id: IdDeTarjeta;
+  id: IdDeTema;
   icono: LucideIcon;
   tono: Tono;
   imagen: StaticImageData | null;
-  /** Adónde lleva. null: todavía no hay, y dice "Próximamente". */
-  href: string | null;
 }
-
-export interface OpcionDeLaPortada {
-  id: IdDeOpcion;
-  icono: LucideIcon;
-  href: string | null;
-}
-
-/** Una tarjeta que despliega opciones en vez de llevar a un lugar. */
-export interface TarjetaConOpciones extends Omit<TarjetaDeLaPortada, "href"> {
-  opciones: OpcionDeLaPortada[];
-}
-
-// EN TENDENCIA Y OFERTAS
-
-export const EN_TENDENCIA: TarjetaDeLaPortada = {
-  id: "en-tendencia",
-  icono: TrendingUp,
-  tono: "naranja",
-  imagen: null,
-  href: null,
-};
-
-export const OFERTAS: TarjetaDeLaPortada = {
-  id: "ofertas",
-  icono: TicketsPlane,
-  tono: "mar",
-  imagen: null,
-  href: null,
-};
 
 // IMPERDIBLES
 
@@ -123,87 +82,35 @@ export const IMPERDIBLES_DE_CULTURA: TarjetaDeLaPortada[] = [
     icono: Landmark,
     tono: "ambar",
     imagen: null,
-    href: null,
   },
   {
     id: "sitios-arqueologicos",
     icono: Pyramid,
     tono: "arena",
     imagen: null,
-    href: null,
   },
-  {
-    id: "espacios-sagrados",
-    icono: Dome,
-    tono: "violeta",
-    imagen: null,
-    href: null,
-  },
-  {
-    id: "castillos",
-    icono: Castle,
-    tono: "pizarra",
-    imagen: null,
-    href: null,
-  },
-  {
-    id: "museos",
-    icono: Amphora,
-    tono: "rosa",
-    imagen: null,
-    href: null,
-  },
-  {
-    id: "arte-y-espectaculos",
-    icono: Drama,
-    tono: "fucsia",
-    imagen: null,
-    href: null,
-  },
+  { id: "espacios-sagrados", icono: Dome, tono: "violeta", imagen: null },
+  { id: "castillos", icono: Castle, tono: "pizarra", imagen: null },
+  { id: "museos", icono: Amphora, tono: "rosa", imagen: null },
+  { id: "arte-y-espectaculos", icono: Drama, tono: "fucsia", imagen: null },
 ];
 
 export const IMPERDIBLES_DE_NATURALEZA: TarjetaDeLaPortada[] = [
-  {
-    id: "elegidos-por-la-comunidad",
-    icono: Award,
-    tono: "esmeralda",
-    imagen: null,
-    href: null,
-  },
-  {
-    id: "paisajes",
-    icono: MountainSnow,
-    tono: "cielo",
-    imagen: null,
-    href: null,
-  },
-  {
-    id: "que-hacer",
-    icono: Compass,
-    tono: "verde",
-    imagen: null,
-    href: null,
-  },
+  { id: "paisajes", icono: MountainSnow, tono: "cielo", imagen: null },
+  { id: "que-hacer", icono: Compass, tono: "verde", imagen: null },
+  { id: "vacaciones", icono: TreePalm, tono: "mar", imagen: null },
 ];
 
-export const VACACIONES: TarjetaConOpciones = {
-  id: "vacaciones",
-  icono: TreePalm,
-  tono: "mar",
-  imagen: null,
-  opciones: [
-    {
-      id: "ultimas-ofertas",
-      icono: TicketPercent,
-      href: null,
-    },
-    {
-      id: "mejores-hoteles",
-      icono: Hotel,
-      href: null,
-    },
-  ],
-};
+/** Los nueve temas, en el orden en que se muestran. */
+export const TEMAS_DE_IMPERDIBLES: TarjetaDeLaPortada[] = [
+  ...IMPERDIBLES_DE_CULTURA,
+  ...IMPERDIBLES_DE_NATURALEZA,
+];
+
+/** La página de un tema. */
+export function rutaDelTema(id: IdDeTema): string {
+  return `/imperdibles/${id}`;
+}
 
 // POR CONTINENTE
 
