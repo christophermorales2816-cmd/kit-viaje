@@ -29,6 +29,7 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
 import {
   enlacesDelSitio,
   estaEn,
+  rutaVisible,
   seccionActiva,
   type SeccionDelSitio,
 } from "@/lib/sitio/navegacion";
@@ -77,7 +78,7 @@ export function Encabezado({
 }) {
   const t = useTextos(TEXTOS_DEL_SITIO);
   const { herramientas, nosotros } = enlacesDelSitio(t);
-  const pathname = usePathname();
+  const pathname = rutaVisible(usePathname());
   const arriba = useArribaDeTodo();
   const transparente = pathname === "/" && arriba;
   const seccion = seccionActiva(pathname);
