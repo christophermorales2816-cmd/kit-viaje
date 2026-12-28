@@ -9,6 +9,7 @@ import { TEXTOS_DEL_SITIO } from "@/i18n/sitio";
 import {
   enlacesDelSitio,
   estaEn,
+  rutaVisible,
   seccionActiva,
   type EnlaceDelSitio,
 } from "./navegacion";
@@ -57,6 +58,12 @@ describe("navegación del sitio", () => {
     expect(seccionActiva("/que-comer/peru/ceviche")).toBe("herramientas");
     expect(seccionActiva("/nosotros")).toBe("nosotros");
     expect(seccionActiva("/viaje/abc")).toBeNull();
+  });
+
+  it("la portada rearmada por Vercel es la portada", () => {
+    expect(rutaVisible("/index")).toBe("/");
+    expect(rutaVisible("/")).toBe("/");
+    expect(rutaVisible("/destinos")).toBe("/destinos");
   });
 
   it("no confunde una ruta con otra que empieza igual", () => {
