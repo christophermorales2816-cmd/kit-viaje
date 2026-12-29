@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { allGuides } from "@/content/guias";
+import { fotoDeLaGuia } from "@/content/guias/fotos";
 import { GUIDE_FACTS_MAX_AGE_DAYS } from "@/content/guias/types";
 import { parseIsoDate, toUtcMillis } from "@/lib/packing/dates";
 
@@ -361,15 +362,17 @@ describe.each(allGuides().map((guia) => [guia.country, guia] as const))(
       expect(argentina.dataScopeNote.trim()).not.toBe("");
     });
 
-    it("acredita la foto del bloque informativo si hay foto", () => {
-      // image es null a propósito mientras no haya imagen con licencia (8.6).
-      // El día que la haya, la atribución no es opcional.
+    it("nombra solo fotos que pasaron por herramientas/comidas/fotos.py", () => {
+      // El script es el que comprueba la licencia y trae el autor (8.6): una
+      // foto que no está en fotos.json saldría sin crédito.
       if (argentina.image === null) return;
 
-      expect(argentina.image.src.trim()).not.toBe("");
+      const foto = fotoDeLaGuia(argentina.image);
+      expect(foto, argentina.image.archivo).not.toBeNull();
+      expect(foto?.autor.trim()).not.toBe("");
+      expect(foto?.licencia.trim()).not.toBe("");
+      expect(foto?.pagina).toMatch(/^https:\/\//);
       expect(argentina.image.alt.trim()).not.toBe("");
-      expect(argentina.image.credit.trim()).not.toBe("");
-      expect(argentina.image.creditUrl).toMatch(/^https:\/\//);
     });
 
     it("no repite destinos ni marca más de uno como destacado", () => {

@@ -79,7 +79,7 @@ export default async function QueComerEnElPais({
             foto={foto}
             alt=""
             prioridad
-            grande
+            tamano="grande"
             className="absolute inset-0 -z-10 h-full w-full opacity-45"
           />
         ) : (

@@ -10,11 +10,12 @@ import fotos from "./fotos.json";
  * Así el autor y la licencia salen de la fuente y no de lo que alguien copió a
  * mano, y una foto sin licencia libre no entra: el script la rechaza.
  *
- * Las miniaturas se sirven desde upload.wikimedia.org y no desde el sitio: es
- * la CDN de Wikimedia, gratis, y no gasta las optimizaciones de imágenes del
- * plan de Vercel.
+ * Las miniaturas se sirven desde la CDN de Wikimedia y no desde el sitio: es
+ * gratis, y no gasta las optimizaciones de imágenes del plan de Vercel.
  */
 export interface FotoDeComida {
+  /** La de las listas, de 330 de ancho. */
+  srcChica: string;
   /** La miniatura de las tarjetas y las fichas, de 960 de ancho. */
   src: string;
   /** La de los encabezados, de 1920. */

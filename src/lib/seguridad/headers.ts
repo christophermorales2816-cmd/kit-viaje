@@ -42,10 +42,17 @@ const MOSAICOS_DEL_MAPA = "https://*.basemaps.cartocdn.com";
 const MAPA_DEL_RADAR = "https://tiles.openfreemap.org";
 
 /**
- * Las fotos de "Qué comer" (src/content/comidas/fotos.ts): miniaturas de
- * Wikimedia Commons servidas por su CDN. Solo imágenes; nada de scripts.
+ * Las fotos de los países (src/content/guias/fotos.ts) y de "Qué comer"
+ * (src/content/comidas/fotos.ts), de Wikimedia Commons. Solo imágenes; nada
+ * de scripts.
+ *
+ * Son dos dominios: las miniaturas salen de `thumb`, y una foto más chica que
+ * la miniatura pedida, entera, de `upload`.
  */
-const FOTOS_DE_COMMONS = "https://upload.wikimedia.org";
+const FOTOS_DE_COMMONS = [
+  "https://thumb.wikimedia.org",
+  "https://upload.wikimedia.org",
+];
 
 /**
  * Vercel Web Analytics carga su script desde el mismo dominio en producción
@@ -97,7 +104,7 @@ export function contentSecurityPolicy(entorno: Entorno): string {
         "blob:",
         MOSAICOS_DEL_MAPA,
         MAPA_DEL_RADAR,
-        FOTOS_DE_COMMONS,
+        ...FOTOS_DE_COMMONS,
         ...extra(BARRA_DE_PREVIEW.img),
       ],
     ],

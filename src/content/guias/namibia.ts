@@ -24,7 +24,10 @@ export const namibia: DestinationGuide = {
   subhead:
     "Las dunas rojas de Sossusvlei, los animales de Etosha, la costa de niebla de Swakopmund y los grabados de Twyfelfontein. Un desierto con noches frías y rutas de ripio.",
 
-  image: null,
+  image: {
+    archivo: "006 Dune 45 in Sossusvlei at sunrise Photo by Giles Laurent.jpg",
+    alt: "La duna 45 de Sossusvlei, una mitad al sol y la otra en sombra.",
+  },
 
   highlights: [
     {
