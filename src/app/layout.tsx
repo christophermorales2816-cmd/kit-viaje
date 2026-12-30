@@ -9,6 +9,7 @@ import { ProveedorDeIdioma } from "@/i18n/cliente";
 import { idiomaActual, textos } from "@/i18n/servidor";
 import { TEXTOS_DEL_SITIO } from "@/i18n/sitio";
 import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
+import { SUFIJO_DEL_TITULO } from "@/lib/sitio/metadatos";
 import { urlDelSitio } from "@/lib/sitio/url";
 
 import "./globals.css";
@@ -33,9 +34,18 @@ export async function generateMetadata(): Promise<Metadata> {
     // dominio de producción, el propio cuando lo haya.
     ...(SITIO ? { metadataBase: new URL(SITIO) } : {}),
     // Cada página da su título y la plantilla le agrega el nombre del sitio.
-    title: { default: NOMBRE_DEL_SITIO, template: `%s — ${NOMBRE_DEL_SITIO}` },
+    title: { default: NOMBRE_DEL_SITIO, template: `%s${SUFIJO_DEL_TITULO}` },
     applicationName: NOMBRE_DEL_SITIO,
     description: t.metadatos.descripcion,
+    // La vista previa al compartir (spec, 19.10). El título y la descripción
+    // los copia Next de cada página, y la imagen es ./opengraph-image.jpg. Sin
+    // `url` ni `canonical`: acá los heredarían todas, también las de un viaje,
+    // y la dirección de un viaje es su llave.
+    openGraph: {
+      type: "website",
+      siteName: NOMBRE_DEL_SITIO,
+      locale: t.metadatos.idiomaAlCompartir,
+    },
   };
 }
 

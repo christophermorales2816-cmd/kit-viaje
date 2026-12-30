@@ -12,6 +12,9 @@ import {
 import { TEXTOS_DE_IMPERDIBLES } from "@/i18n/imperdibles";
 import { TEXTOS_DE_LA_PORTADA } from "@/i18n/portada";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Los imperdibles de un tema (spec, 19.6): adonde lleva cada tarjeta de la
@@ -74,10 +77,13 @@ export async function generateMetadata({
     tema.id
   ];
 
-  return {
-    title: titulo,
-    description: t.descripcion(IMPERDIBLES[tema.id].length, descripcion),
-  };
+  const cantidad = IMPERDIBLES[tema.id].length;
+
+  return metadatosDePagina({
+    titulo: t.tituloParaBuscadores(titulo, cantidad),
+    descripcion: t.descripcion(cantidad, descripcion),
+    ruta: rutaDelTema(tema.id),
+  });
 }
 
 export default async function ImperdiblesDelTema({
@@ -94,6 +100,9 @@ export default async function ImperdiblesDelTema({
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={migasDePan([{ nombre: titulo, ruta: rutaDelTema(tema.id) }])}
+      />
       <header className="bg-slate-950 py-14 text-slate-100 md:py-20">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6">
           <nav aria-label={t.rutaDeNavegacion}>

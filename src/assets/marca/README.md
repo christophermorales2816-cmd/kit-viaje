@@ -9,13 +9,18 @@ largo de 60°.
 cambio de peso separa la palabra compuesta, sin espacio. Las letras están convertidas a
 trazos, así que no hace falta la fuente. Albert Sans tiene licencia SIL OFL 1.1.
 
-| Archivo | Uso |
-| --- | --- |
-| `horizontal.svg` | La firma principal: el símbolo a la izquierda y el nombre |
-| `apilado.svg` | El símbolo arriba del nombre, para formatos cuadrados |
-| `simbolo.svg` | El símbolo solo: es el mismo en todos los tamaños, también en el favicon |
-| `nombre.svg` | El nombre solo |
-| `*-blanco.svg` | Las mismas firmas en blanco, para fondos oscuros |
+| Archivo          | Uso                                                                      |
+| ---------------- | ------------------------------------------------------------------------ |
+| `horizontal.svg` | La firma principal: el símbolo a la izquierda y el nombre                |
+| `apilado.svg`    | El símbolo arriba del nombre, para formatos cuadrados                    |
+| `simbolo.svg`    | El símbolo solo: es el mismo en todos los tamaños, también en el favicon |
+| `nombre.svg`     | El nombre solo                                                           |
+| `*-blanco.svg`   | Las mismas firmas en blanco, para fondos oscuros                         |
+
+La imagen que aparece al compartir un enlace es `src/app/opengraph-image.jpg` (1200 × 630):
+`horizontal-blanco.svg` sobre la foto de la portada (`src/assets/portada/mar.jpg`) con un velo
+de tinta, y el texto en Geist. Si cambia la frase, cambia también en
+`src/app/opengraph-image.alt.txt`.
 
 **Color:** negro sobre claro y blanco sobre oscuro. En el sitio se puede teñir con el color
 de la tinta (`#0F172A`). El símbolo no lleva degradés ni sombras.

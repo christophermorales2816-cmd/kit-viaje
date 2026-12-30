@@ -8,6 +8,8 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
 const destinos = {
   indice: {
     titulo: "Destinos",
+    tituloParaBuscadores: (cantidad: number) =>
+      `Guías de viaje de ${cantidad} destinos, por continente`,
     descripcion: (cantidad: number) =>
       `Los ${cantidad} destinos de ${NOMBRE_DEL_SITIO}, por continente: cada uno con su guía, su clima mes a mes y su presupuesto en moneda local.`,
     bajada: (cantidad: number) =>
@@ -18,6 +20,8 @@ const destinos = {
 
   continente: {
     titulo: (continente: string) => `Destinos en ${continente}`,
+    tituloParaBuscadores: (continente: string, cantidad: number) =>
+      `Destinos en ${continente}: ${cantidad} guías de viaje`,
     descripcion: (resumen: string, cantidad: number, continente: string) =>
       `${resumen} Los ${cantidad} destinos de ${continente}, cada uno con su guía, su clima y su presupuesto.`,
     /** El nombre de las migas de pan para el lector de pantalla. */

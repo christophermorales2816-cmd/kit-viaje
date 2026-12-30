@@ -8,6 +8,7 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
  */
 const nosotros = {
   titulo: "Nosotros",
+  tituloParaBuscadores: `Qué es ${NOMBRE_DEL_SITIO} y de dónde salen sus datos`,
   descripcion: `Qué es ${NOMBRE_DEL_SITIO}, cómo se hace y de dónde salen sus datos: sin registro, sin anuncios y con fuentes abiertas.`,
   bajada: `${NOMBRE_DEL_SITIO} es una guía para preparar el viaje: eliges un destino y te decimos qué llevar según el clima de tus fechas, cuánto vas a gastar en la moneda de allá y qué comer cuando llegues.`,
 

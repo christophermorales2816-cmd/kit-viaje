@@ -23,6 +23,14 @@ import {
 } from "@/lib/supabase/cached";
 import { TEXTOS_DE_LA_GUIA } from "@/i18n/guia";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import {
+  LARGO_DE_LA_DESCRIPCION,
+  LARGO_DEL_TITULO,
+  laQueEntre,
+  metadatosDePagina,
+} from "@/lib/sitio/metadatos";
 
 /**
  * Página 3 — "Condiciones actuales" (spec, sección 9).
@@ -56,8 +64,9 @@ export async function generateMetadata({
 
   if (!guia) return {};
 
-  // El título nombra la ciudad: dos links a esta página con distinta ciudad son
-  // dos páginas distintas, y compartir una debería decir de cuál habla.
+  // El título nombra la ciudad: al compartir el link de Cusco, la vista previa
+  // tiene que decir Cusco. Para Google, en cambio, la dirección principal es
+  // una sola, sin `?ciudad=` (src/lib/sitio/metadatos.ts).
   const { ciudad } = await searchParams;
   const destinos = await getDestinationsByCorridor(guia.slug);
   const destino = pickDestination(
@@ -65,12 +74,30 @@ export async function generateMetadata({
     typeof ciudad === "string" ? ciudad : undefined,
   );
 
-  const t = (await textos(TEXTOS_DE_LA_GUIA)).preparar;
+  const t = (await textos(TEXTOS_DE_LA_GUIA)).metadatos.preparar;
+  const pais = guia.country;
+  const ruta = `/guia/${guia.slug}/preparar` as const;
 
-  return {
-    title: t.titulo(destino?.name ?? guia.country),
-    description: guia.preparation.quickAnswer,
-  };
+  // Sin ciudad no hay clima que prometer: la página muestra el resto.
+  if (!destino) {
+    return metadatosDePagina({
+      titulo: t.sinCiudad.titulo(pais),
+      descripcion: t.sinCiudad.descripcion(pais),
+      ruta,
+    });
+  }
+
+  const { types } = guia.preparation.plug;
+  const enchufe = types.charAt(0).toLowerCase() + types.slice(1);
+
+  return metadatosDePagina({
+    titulo: laQueEntre(t.titulos(destino.name, pais), LARGO_DEL_TITULO),
+    descripcion: laQueEntre(
+      t.descripciones(destino.name, pais, enchufe),
+      LARGO_DE_LA_DESCRIPCION,
+    ),
+    ruta,
+  });
 }
 
 export default async function PrepararPage({
@@ -119,6 +146,15 @@ export default async function PrepararPage({
   const t = textosDeLaGuia.preparar;
   return (
     <main className="flex flex-1 flex-col items-center gap-14 px-6 py-12 md:gap-20 md:py-16">
+      <DatosEstructurados
+        datos={migasDePan([
+          { nombre: guia.country, ruta: `/guia/${guia.slug}` },
+          {
+            nombre: textosDeLaGuia.pagina.cierre.boton,
+            ruta: `/guia/${guia.slug}/preparar`,
+          },
+        ])}
+      />
       <header className="flex w-full max-w-5xl flex-col gap-8">
         <Link
           href={`/guia/${guia.slug}`}

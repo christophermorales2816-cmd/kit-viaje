@@ -4,8 +4,10 @@
  * es contenido (src/content/imperdibles.ts).
  */
 const imperdibles = {
+  tituloParaBuscadores: (tema: string, cantidad: number) =>
+    `${tema}: ${cantidad} lugares del mundo`,
   descripcion: (cantidad: number, resumen: string) =>
-    `${resumen} ${cantidad} lugares del mundo para no perderse, cada uno con la guía de su país, su clima y su presupuesto.`,
+    `${resumen} ${cantidad} lugares del mundo para no perderse, cada uno con su guía, su clima y su presupuesto.`,
   /** El nombre de las migas de pan para el lector de pantalla. */
   rutaDeNavegacion: "Ruta de navegación",
   imperdibles: "Imperdibles",

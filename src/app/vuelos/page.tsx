@@ -30,6 +30,7 @@ import { centroDeZona } from "@/lib/vuelos/zona";
 import { enriquecer } from "@/i18n/enriquecer";
 import { textos } from "@/i18n/servidor";
 import { TEXTOS_DE_VUELOS } from "@/i18n/vuelos";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Vuelos: el radar en vivo y "Salgo desde" (spec, 17.3 y 17.5).
@@ -50,7 +51,11 @@ import { TEXTOS_DE_VUELOS } from "@/i18n/vuelos";
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await textos(TEXTOS_DE_VUELOS)).metadatos;
 
-  return { title: t.titulo, description: t.descripcion };
+  return metadatosDePagina({
+    titulo: t.titulo,
+    descripcion: t.descripcion,
+    ruta: "/vuelos",
+  });
 }
 
 /** Un enlace a una fuente, en la línea de las fuentes del pie de la página. */

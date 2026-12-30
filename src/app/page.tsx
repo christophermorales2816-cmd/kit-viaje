@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,7 +12,11 @@ import { Button } from "@/components/ui/button";
 import { allGuides, type DestinationGuide } from "@/content/guias";
 import { continenteDeLaZona, rasgoDeLaGuia } from "@/content/guias/continentes";
 import { TEXTOS_DE_LA_PORTADA } from "@/i18n/portada";
-import { textos } from "@/i18n/servidor";
+import { idiomaActual, textos } from "@/i18n/servidor";
+import { TEXTOS_DEL_SITIO } from "@/i18n/sitio";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { elSitio } from "@/lib/sitio/datos-estructurados";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Página 1 — bienvenida (spec, sección 8.1).
@@ -92,6 +97,16 @@ const PLANIFICABLES = DESTINOS.map(({ label, href, zona }) => ({
   href: `${href}/planificar`,
 }));
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = (await textos(TEXTOS_DEL_SITIO)).metadatos;
+
+  return metadatosDePagina({
+    titulo: t.titulo,
+    descripcion: t.descripcion,
+    ruta: "/",
+  });
+}
+
 export default async function Home() {
   // Sin guías no hay adónde ir, y es mejor que falle al construir que en la
   // cara del visitante.
@@ -100,9 +115,13 @@ export default async function Home() {
   }
 
   const t = (await textos(TEXTOS_DE_LA_PORTADA)).hero;
+  const { metadatos } = await textos(TEXTOS_DEL_SITIO);
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={elSitio(metadatos.descripcion, await idiomaActual())}
+      />
       {/*
         `-mt-16` sube el hero por debajo de la barra, que en la portada arranca
         transparente (spec, 19.1); el padding de arriba le devuelve ese lugar al

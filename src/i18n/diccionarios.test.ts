@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { voseoEn } from "@/test/voseo";
+
 import { IDIOMAS, type PorIdioma } from "./idiomas";
 
 /**
@@ -59,84 +61,6 @@ function textosDe(valor: unknown, clave = ""): [string, string][] {
   return [];
 }
 
-/**
- * Formas del voseo que no van en el español del sitio, que es de tuteo neutro
- * (spec, 19.9): las que más aparecían cuando el sitio estaba en voseo. No es
- * la conjugación entera; es la red que ataja a las que se escapan por
- * costumbre.
- */
-const VOSEO = new Set([
-  "vos",
-  "sos",
-  "tenés",
-  "podés",
-  "querés",
-  "sabés",
-  "hacés",
-  "decís",
-  "necesitás",
-  "llevás",
-  "buscás",
-  "viajás",
-  "gastás",
-  "pagás",
-  "elegís",
-  "preferís",
-  "conocés",
-  "encontrás",
-  "probá",
-  "elegí",
-  "volvé",
-  "mirá",
-  "fijate",
-  "andá",
-  "hacé",
-  "decí",
-  "poné",
-  "salí",
-  "vení",
-  "planificá",
-  "buscá",
-  "llevá",
-  "llevate",
-  "armá",
-  "tocá",
-  "escribí",
-  "sumá",
-  "cambiá",
-  "agregá",
-  "compartí",
-  "guardá",
-  "abrí",
-  "cerrá",
-  "seguí",
-  "usá",
-  "revisá",
-  "consultá",
-  "descubrí",
-  "explorá",
-  "encontrá",
-  "reservá",
-  "pedí",
-  "empezá",
-  "arrancá",
-  "entrá",
-  "ingresá",
-  "copiá",
-  "descargá",
-  "imprimí",
-  "borrá",
-  "sacá",
-  "dejá",
-  "contá",
-  "avisá",
-  "viajá",
-  "comé",
-  "tomá",
-  "acordate",
-  "animate",
-]);
-
 describe("diccionarios", () => {
   it("encuentra los diccionarios del sitio", () => {
     expect(DICCIONARIOS.length).toBeGreaterThan(0);
@@ -177,12 +101,7 @@ describe("diccionarios", () => {
 
   it.each(DICCIONARIOS)("%s habla de tú, no de vos", (_, diccionario) => {
     for (const [clave, texto] of textosDe(diccionario.es)) {
-      const voseo = texto
-        .toLowerCase()
-        .split(/[^\p{L}]+/u)
-        .filter((palabra) => VOSEO.has(palabra));
-
-      expect(voseo, clave).toEqual([]);
+      expect(voseoEn(texto), clave).toEqual([]);
     }
   });
 });

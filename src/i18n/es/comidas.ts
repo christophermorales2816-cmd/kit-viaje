@@ -125,6 +125,9 @@ const comidas = {
 
   pais: {
     titulo: (pais: string) => `Qué comer y beber en ${pais}`,
+    /** `platos` son los imperdibles que entran: "asado, empanadas y 16 más". */
+    descripcion: (pais: string, platos: string) =>
+      `Los platos y bebidas de ${pais}: ${platos}. Qué llevan, a qué saben, cuánto cuestan y dónde probarlos.`,
     otrosPaises: "Qué comer en otros países",
     laGuiaDe: (pais: string) => `La guía de ${pais}`,
     antetitulo: "Qué comer y beber",
@@ -143,8 +146,17 @@ const comidas = {
   },
 
   plato: {
-    titulo: (plato: string, pais: string) =>
-      `${plato}: qué es y dónde comerlo en ${pais}`,
+    /** De la más completa a la más corta: va la primera que entre. */
+    titulos: (plato: string, pais: string) => [
+      `${plato}: qué es, ingredientes y precio en ${pais}`,
+      `${plato}: qué es y cuánto cuesta en ${pais}`,
+      `${plato} (${pais}): qué es`,
+    ],
+    descripciones: (resumen: string, pais: string) => [
+      `${resumen} Ingredientes, sabor, precio y dónde se sirve en ${pais}.`,
+      `${resumen} Ingredientes, sabor y precio.`,
+      resumen,
+    ],
     volver: (pais: string) => `Qué comer y beber en ${pais}`,
   },
 

@@ -18,6 +18,9 @@ import { formatDate } from "@/lib/format";
 import { enriquecer } from "@/i18n/enriquecer";
 import { TEXTOS_DE_COMIDAS } from "@/i18n/comidas";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import { conLosQueEntren, metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Qué comer y beber en un país (spec, sección 18.2).
@@ -51,12 +54,22 @@ export async function generateMetadata({
 
   const { country } = guiaDelCatalogo(catalogo);
 
-  const t = (await textos(TEXTOS_DE_COMIDAS)).pais;
+  const { pais: t, indice } = await textos(TEXTOS_DE_COMIDAS);
+  // Los imperdibles primero: son los que alguien busca por su nombre.
+  const nombres = [...catalogo.platos]
+    .sort((a, b) => Number(b.imperdible) - Number(a.imperdible))
+    // Solo la primera letra: "café de Boquete".
+    .map(({ nombre }) => nombre.charAt(0).toLowerCase() + nombre.slice(1));
 
-  return {
-    title: t.titulo(country),
-    description: catalogo.intro[0],
-  };
+  return metadatosDePagina({
+    titulo: t.titulo(country),
+    descripcion: conLosQueEntren(
+      nombres,
+      (platos) => t.descripcion(country, platos),
+      indice.yMas,
+    ),
+    ruta: `/que-comer/${catalogo.slug}`,
+  });
 }
 
 export default async function QueComerEnElPais({
@@ -73,6 +86,12 @@ export default async function QueComerEnElPais({
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={migasDePan([
+          { nombre: t.antetitulo, ruta: "/que-comer" },
+          { nombre: guia.country, ruta: `/que-comer/${catalogo.slug}` },
+        ])}
+      />
       <header className="relative isolate overflow-hidden bg-slate-950 text-white">
         {foto ? (
           <FotoDeComidaImagen

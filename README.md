@@ -78,8 +78,8 @@ en él perdió el viaje. El aviso al lado del link dice la verdad en su lugar
 (spec, 6C).
 
 Fuera del MVP y sin planificar: cuentas y tracking de gastos reales. La
-sección 2 del spec explica el porqué de cada uno. La monetización entra como
-experimento, con los links de afiliado de la sección de vuelos.
+sección 2 del spec explica el porqué de cada uno. La monetización entró
+después, por tandas: el plan está en `docs/monetizacion.md`.
 
 ### Vuelos, en construcción
 

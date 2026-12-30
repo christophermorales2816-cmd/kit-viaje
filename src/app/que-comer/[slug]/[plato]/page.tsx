@@ -7,6 +7,14 @@ import { getCatalogo, getPlato, guiaDelCatalogo } from "@/content/comidas";
 import { datosDelPlato, parametrosDePlatos } from "@/lib/comidas/datos";
 import { TEXTOS_DE_COMIDAS } from "@/i18n/comidas";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import {
+  LARGO_DE_LA_DESCRIPCION,
+  LARGO_DEL_TITULO,
+  laQueEntre,
+  metadatosDePagina,
+} from "@/lib/sitio/metadatos";
 
 /**
  * La página de un plato (spec, 18.3).
@@ -38,10 +46,14 @@ export async function generateMetadata({
 
   const t = (await textos(TEXTOS_DE_COMIDAS)).plato;
 
-  return {
-    title: t.titulo(plato.nombre, country),
-    description: plato.resumen,
-  };
+  return metadatosDePagina({
+    titulo: laQueEntre(t.titulos(plato.nombre, country), LARGO_DEL_TITULO),
+    descripcion: laQueEntre(
+      t.descripciones(plato.resumen, country),
+      LARGO_DE_LA_DESCRIPCION,
+    ),
+    ruta: `/que-comer/${catalogo.slug}/${plato.id}`,
+  });
 }
 
 export default async function PaginaDelPlato({
@@ -52,15 +64,26 @@ export default async function PaginaDelPlato({
     slug,
     id,
   );
+  const t = await textos(TEXTOS_DE_COMIDAS);
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-12">
+      <DatosEstructurados
+        datos={migasDePan([
+          { nombre: t.indice.titulo, ruta: "/que-comer" },
+          { nombre: guia.country, ruta: `/que-comer/${catalogo.slug}` },
+          {
+            nombre: plato.nombre,
+            ruta: `/que-comer/${catalogo.slug}/${plato.id}`,
+          },
+        ])}
+      />
       <Link
         href={`/que-comer/${catalogo.slug}`}
         className="text-muted-foreground hover:text-foreground flex w-fit items-center gap-2 text-sm transition-colors"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        {(await textos(TEXTOS_DE_COMIDAS)).plato.volver(guia.country)}
+        {t.plato.volver(guia.country)}
       </Link>
 
       <FichaDePlato

@@ -12,6 +12,7 @@ import {
 } from "@/lib/supabase/cached";
 import { TEXTOS_DE_LA_GUIA } from "@/i18n/guia";
 import { textos } from "@/i18n/servidor";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Página 4 — el planificador (spec, secciones 8.1 y 11).
@@ -37,10 +38,11 @@ export async function generateMetadata({
 
   const { metadatos } = (await textos(TEXTOS_DE_LA_GUIA)).planificar;
 
-  return {
-    title: metadatos.titulo(guia.country),
-    description: metadatos.descripcion(guia.country),
-  };
+  return metadatosDePagina({
+    titulo: metadatos.titulo(guia.country),
+    descripcion: metadatos.descripcion(guia.country),
+    ruta: `/guia/${guia.slug}/planificar`,
+  });
 }
 
 export default async function PlannerPage({

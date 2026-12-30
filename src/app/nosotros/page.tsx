@@ -13,6 +13,7 @@ import { enriquecer } from "@/i18n/enriquecer";
 import { TEXTOS_DE_NOSOTROS } from "@/i18n/nosotros";
 import { textos } from "@/i18n/servidor";
 import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Nosotros (spec, 19.4): qué es el sitio, cómo se hace y de dónde salen los
@@ -26,7 +27,11 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await textos(TEXTOS_DE_NOSOTROS);
 
-  return { title: t.titulo, description: t.descripcion };
+  return metadatosDePagina({
+    titulo: t.tituloParaBuscadores,
+    descripcion: t.descripcion,
+    ruta: "/nosotros",
+  });
 }
 
 /** El ícono de cada principio. Su título y su texto, en el diccionario. */

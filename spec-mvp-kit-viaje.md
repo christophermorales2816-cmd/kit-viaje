@@ -38,7 +38,7 @@ Ledger vivo, no lista cerrada de una sola vez — a medida que aparezcan decisio
 - Captura de email para descargar una plantilla. Rompe "sin registro", que es lo que sostiene el modelo de seguridad de la sección 3, y no hace falta: el export CSV de la sección 6B ya es la planilla, con el viaje real del usuario adentro (sección 8.1).
 - Más de un corredor.
 - Inglés / i18n. Entró después del MVP, con el inglés como idioma principal: ver sección 21.
-- Monetización — consistente con que esto es portfolio, no producto a monetizar.
+- Monetización. Entró después del MVP: el sitio busca recuperar lo que cuesta. El plan y las reglas para invertir están en `docs/monetizacion.md`.
 - Notificaciones: consecuencia directa de no tener login, no una exclusión aparte — sin cuenta no hay canal (mail/push) al que notificar.
 - Tracking de gastos reales e historial de gastos por viaje (vs. el presupuesto estimado): a diferencia de los ítems anteriores, esto no es un "más adelante en este proyecto" — es scope de un proyecto de finanzas/blog aparte que ya tenés en mente. Lo registro acá para no perderlo, no para reabrirlo en este MVP.
 
@@ -3139,6 +3139,39 @@ cambian: son para quien desarrolla.
 Queda una decisión que sale de esta: las cotizaciones del presupuesto (oficial,
 MEP, tarjeta, blue) son las del dólar en Argentina. Para el resto de
 Hispanoamérica hace falta otra respuesta, que se decide aparte.
+
+### 19.10 Lo que ve Google
+
+La auditoría de las 768 páginas del sitemap (diciembre de 2026) encontró que
+todas cargan y ninguna repite título, pero que los títulos no decían qué había
+adentro ("Perú", "Lima: condiciones actuales"), la mitad de las descripciones
+salía cortada, y no había dirección principal, imagen al compartir ni datos
+estructurados. Las reglas que quedaron:
+
+- **El título promete solo lo que tiene su página.** El de la guía no habla del
+  clima mes a mes, porque está en la de preparar. Entra en 60 caracteres, y el
+  nombre del sitio va al final solo si cabe. El `<h1>` no cambia: es para quien
+  ya entró.
+- **La descripción se arma, no se recorta.** Hasta 160 caracteres, con los
+  lugares o los platos de cada país para que no digan todas lo mismo, y en
+  tuteo neutro (19.9), aunque el texto de la guía siga en voseo.
+- **Una dirección principal por página** (`canonical`), sin parámetros. El
+  clima de cada ciudad (`?ciudad=cusco`) apunta al de su país: comparten casi
+  dos tercios del texto. Lo que se resigna es que "clima en Cusco" tenga un
+  resultado propio. Si Search Console muestra que se busca, la salida es darle
+  una ruta propia, con texto suyo, no sacar el `canonical`.
+- **Una sola imagen al compartir** para todo el sitio
+  (`src/app/opengraph-image.jpg`), con la foto del mar y la marca. Las fotos de
+  Commons no se usan ahí: en una vista previa no hay lugar para el crédito que
+  pide su licencia.
+- **Datos estructurados, solo los ciertos y los que Google usa:** el nombre y el
+  logo en la portada, y el camino hasta cada página. Los puntajes de las guías
+  son opinión nuestra y no se marcan como reseñas.
+- **El viaje de alguien no publica su dirección.** `/viaje/…` hereda la imagen y
+  el nombre del sitio, pero no lleva `canonical` ni `og:url`.
+
+`src/app/metadatos.test.ts` revisa todo esto en cada página del sitemap, con el
+contenido de verdad: un país nuevo entra solo.
 
 ## 20. La marca: GlobalSunstone
 

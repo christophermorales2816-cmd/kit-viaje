@@ -6,6 +6,10 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
  */
 const sitio = {
   metadatos: {
+    /** El de la portada: con el nombre del sitio, y qué se hace acá. */
+    titulo: `${NOMBRE_DEL_SITIO}: equipaje, clima y presupuesto de tu viaje`,
+    /** El idioma de la vista previa al compartir, con los códigos de Facebook. */
+    idiomaAlCompartir: "es_LA",
     descripcion:
       "Qué llevar y cuánto vas a gastar, con el clima de la ciudad a la que vas y la cotización que elijas. Sin registro.",
   },
