@@ -21,7 +21,10 @@ export const santaLucia: DestinationGuide = {
   subhead:
     "Los dos Pitons saliendo del mar, selva volcánica, fuentes de azufre y bahías escondidas. Una isla de montaña con playas en las calas.",
 
-  image: null,
+  image: {
+    archivo: "Pitonpair.JPG",
+    alt: "Los Pitons, los dos picos volcánicos de Santa Lucía, vistos desde el mar.",
+  },
 
   highlights: [
     {

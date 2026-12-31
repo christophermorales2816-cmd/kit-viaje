@@ -21,7 +21,10 @@ export const singapur: DestinationGuide = {
   subhead:
     "Una ciudad-estado sobre el ecuador: rascacielos junto a templos, jardines del futuro, patios de comida que son patrimonio de la humanidad y barrios chino, indio y malayo a pocas cuadras. Limpia, ordenada y fácil.",
 
-  image: null,
+  image: {
+    archivo: "Cricket match and Marina Bay Sands Hotel in Singapore.jpg",
+    alt: "Un partido de críquet frente a Marina Bay Sands, en Singapur.",
+  },
 
   highlights: [
     {

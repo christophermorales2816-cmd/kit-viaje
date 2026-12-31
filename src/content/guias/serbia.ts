@@ -19,7 +19,10 @@ export const serbia: DestinationGuide = {
   subhead:
     "Belgrado, una capital que no duerme sobre la confluencia de dos ríos, fortalezas en el Danubio, monasterios y montañas suaves. Inviernos fríos, veranos calurosos y cocina de kafana.",
 
-  image: null,
+  image: {
+    archivo: "Golubac Fortress (град Голубац).jpg",
+    alt: "La fortaleza de Golubac, en Serbia.",
+  },
 
   highlights: [
     {

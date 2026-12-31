@@ -19,7 +19,10 @@ export const barein: DestinationGuide = {
   subhead:
     "Una isla del Golfo con cuatro mil años de historia: el fuerte de la antigua Dilmun, miles de túmulos en el desierto, el camino de los perleros de Muharraq y un zoco junto a torres de vidrio. Chica, abierta y fácil de recorrer.",
 
-  image: null,
+  image: {
+    archivo: "Bahrain Fort March 2015.JPG",
+    alt: "La fortaleza de Qal'at al-Bahréin.",
+  },
 
   highlights: [
     {

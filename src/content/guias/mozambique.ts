@@ -25,7 +25,10 @@ export const mozambique: DestinationGuide = {
   subhead:
     "Playas del Índico, los tiburones ballena de Tofo, las dunas de Bazaruto, la Isla de Mozambique y los leones de Gorongosa. Se habla portugués, y la comida de mar tiene sabor a piri-piri.",
 
-  image: null,
+  image: {
+    archivo: "The warm blue of Mozambican waters.jpg",
+    alt: "Barcas en una playa de arena clara de Mozambique.",
+  },
 
   highlights: [
     {

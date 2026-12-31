@@ -19,7 +19,10 @@ export const eslovenia: DestinationGuide = {
   subhead:
     "Lagos alpinos, un río color esmeralda, cuevas enormes y un pedazo de Adriático, en un país que se cruza en dos horas. Inviernos fríos con nieve en la montaña y veranos con tormentas de tarde.",
 
-  image: null,
+  image: {
+    archivo: "Aerial image of Lake Bled (view from the southwest).jpg",
+    alt: "El lago Bled y su islita, en Eslovenia, desde el aire.",
+  },
 
   highlights: [
     {

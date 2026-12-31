@@ -21,7 +21,10 @@ export const islasCook: DestinationGuide = {
   subhead:
     "La laguna de Aitutaki y One Foot Island, la vuelta a Rarotonga en bus o en moto, el cruce de la isla entre la selva, las cuevas de Atiu y las danzas con tambores.",
 
-  image: null,
+  image: {
+    archivo: "Muri Beach, Rarotonga, Cook Islands.jpg",
+    alt: "La laguna de Muri, en Rarotonga, Islas Cook.",
+  },
 
   highlights: [
     {

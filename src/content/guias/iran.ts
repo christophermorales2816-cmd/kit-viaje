@@ -22,7 +22,10 @@ export const iran: DestinationGuide = {
   subhead:
     "Mezquitas de azulejos en Isfahán, las ruinas de Persépolis, los jardines y la poesía de Shiraz, la ciudad de adobe de Yazd entre torres de viento y una hospitalidad famosa. Una de las civilizaciones más antiguas del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Naghshe Jahan Square Isfahan modified2.jpg",
+    alt: "La plaza de Naqsh-e Yahán, en Isfahán.",
+  },
 
   highlights: [
     {

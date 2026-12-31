@@ -18,7 +18,10 @@ export const paisesBajos: DestinationGuide = {
   subhead:
     "Canales, museos de primer nivel y un país entero hecho para la bicicleta. Plano, húmedo y con viento todo el año: lo que manda en la valija no es el frío, es la lluvia.",
 
-  image: null,
+  image: {
+    archivo: "Giethoorn Netherlands flckr03.jpg",
+    alt: "Un canal de Giethoorn, en los Países Bajos.",
+  },
 
   highlights: [
     {

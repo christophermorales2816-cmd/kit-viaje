@@ -24,7 +24,10 @@ export const burundi: DestinationGuide = {
   subhead:
     "Playas de arena sobre el lago Tanganica, colinas verdes cultivadas hasta la cima, los tambores reales de Gishora y la fuente más austral del Nilo. Un país chico, casi sin turistas.",
 
-  image: null,
+  image: {
+    archivo: "Burundi beach and palmtrees (48713280041).jpg",
+    alt: "Palmeras en una playa de Burundi.",
+  },
 
   highlights: [
     {

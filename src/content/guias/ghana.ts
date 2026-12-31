@@ -24,7 +24,10 @@ export const ghana: DestinationGuide = {
   subhead:
     "Los castillos de Cape Coast y Elmina, los puentes colgantes de Kakum, el reino ashanti en Kumasi y la música y la comida de Accra. Calor húmedo todo el año, sobre el golfo de Guinea.",
 
-  image: null,
+  image: {
+    archivo: "Cape Coast Castle, Cape Coast, Ghana.JPG",
+    alt: "Los cañones del castillo de Cape Coast, frente al mar, en Ghana.",
+  },
 
   highlights: [
     {

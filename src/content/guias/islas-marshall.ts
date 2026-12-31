@@ -21,7 +21,10 @@ export const islasMarshall: DestinationGuide = {
   subhead:
     "Atolones de arena y palmeras, la laguna de Majuro, las bases japonesas de Maloelap y Mili, las casas de madera de Likiep y las cartas de navegación de palitos del museo Alele.",
 
-  image: null,
+  image: {
+    archivo: "Marshall Islands (9811274503).jpg",
+    alt: "Islotes del atolón de Jaluit, en las Islas Marshall, desde el aire.",
+  },
 
   highlights: [
     {

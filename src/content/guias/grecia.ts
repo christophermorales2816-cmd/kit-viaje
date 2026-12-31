@@ -19,7 +19,10 @@ export const grecia: DestinationGuide = {
   subhead:
     "Historia antigua, islas de agua transparente y tabernas junto al mar. El verano es largo, seco y muy caluroso; el invierno, suave en la costa y frío de verdad en el norte.",
 
-  image: null,
+  image: {
+    archivo: "L'acropole vue fin de journee.jpg",
+    alt: "La Acrópolis de Atenas al final de la tarde.",
+  },
 
   highlights: [
     {

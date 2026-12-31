@@ -21,7 +21,10 @@ export const micronesia: DestinationGuide = {
   subhead:
     "Nan Madol, la ciudad de piedra de Pohnpei, los naufragios de la laguna de Chuuk, el dinero de piedra de Yap y las ruinas de Lelu en Kosrae, cuatro estados unidos por un vuelo que salta de isla en isla.",
 
-  image: null,
+  image: {
+    archivo: "Nan madol.jpg",
+    alt: "Las ruinas de Nan Madol, en Pohnpei, Micronesia.",
+  },
 
   highlights: [
     {

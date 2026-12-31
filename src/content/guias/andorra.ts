@@ -19,7 +19,10 @@ export const andorra: DestinationGuide = {
   subhead:
     "Un país entero en valles de los Pirineos, entre España y Francia: esquí de diciembre a abril, senderos y lagos en verano, y compras con impuestos bajos. La altura manda más que el mes.",
 
-  image: null,
+  image: {
+    archivo: "Saint John church in Caselles (8).jpg",
+    alt: "La iglesia románica de Sant Joan de Caselles, en Andorra.",
+  },
 
   highlights: [
     {

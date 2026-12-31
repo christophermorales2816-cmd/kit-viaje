@@ -21,7 +21,10 @@ export const fiyi: DestinationGuide = {
   subhead:
     "Islas de arena blanca en las Mamanuca y las Yasawa, la ceremonia del kava en los pueblos, el buceo con tiburones de Pacific Harbour, la Suva colonial y la selva de Taveuni, partida por el meridiano 180.",
 
-  image: null,
+  image: {
+    archivo: "WayaYalobi.jpg",
+    alt: "La bahía de Yalobi, en la isla de Waya, Fiyi.",
+  },
 
   highlights: [
     {

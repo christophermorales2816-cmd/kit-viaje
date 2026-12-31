@@ -22,7 +22,10 @@ export const suiza: DestinationGuide = {
   subhead:
     "Los Alpes en su mejor versión, lagos turquesa y trenes que llegan hasta las cumbres. Todo funciona, todo es caro, y la valija la decide la altura más que el mes.",
 
-  image: null,
+  image: {
+    archivo: "Castle of Chillon N.jpg",
+    alt: "El castillo de Chillon, a orillas del lago Lemán, con los Alpes detrás.",
+  },
 
   highlights: [
     {

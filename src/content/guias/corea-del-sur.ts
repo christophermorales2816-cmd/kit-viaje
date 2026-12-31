@@ -19,7 +19,10 @@ export const coreaDelSur: DestinationGuide = {
   subhead:
     "Palacios reales en medio de Seúl, templos en la montaña, mercados de comida que no cierran, la isla volcánica de Jeju y un tren rápido que cruza el país en pocas horas.",
 
-  image: null,
+  image: {
+    archivo: "Seongsan Ilchulbong from the air.jpg",
+    alt: "El cráter volcánico de Seongsan Ilchulbong, en la isla de Jeju, desde el aire.",
+  },
 
   highlights: [
     {

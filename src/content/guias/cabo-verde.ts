@@ -23,7 +23,10 @@ export const caboVerde: DestinationGuide = {
   subhead:
     "Playas de arena blanca y kitesurf en Sal y Boa Vista, el volcán de Fogo, las caminatas de Santo Antão y la morna de Mindelo. Diez islas en el Atlántico, con sol y viento casi todo el año.",
 
-  image: null,
+  image: {
+    archivo: "Coastline Santo Antao.JPG",
+    alt: "Acantilados junto al mar en la isla de Santo Antão, Cabo Verde.",
+  },
 
   highlights: [
     {

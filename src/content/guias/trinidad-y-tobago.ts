@@ -24,7 +24,10 @@ export const trinidadYTobago: DestinationGuide = {
   subhead:
     "El carnaval más grande del Caribe, bosques con aves de todos los colores y las playas tranquilas de Tobago. Dos islas, dos viajes.",
 
-  image: null,
+  image: {
+    archivo: "Parlatuvier Bay view (2009a).jpg",
+    alt: "La bahía de Parlatuvier, en Tobago.",
+  },
 
   highlights: [
     {

@@ -22,7 +22,10 @@ export const myanmar: DestinationGuide = {
   subhead:
     "Miles de templos en la llanura de Bagan, la estupa dorada de Rangún, pescadores que reman con una pierna en el lago Inle y una roca dorada en equilibrio sobre un acantilado. Un país de pagodas y monjes.",
 
-  image: null,
+  image: {
+    archivo: "Old Bagan, Myanmar, Bagan plains at sunset.jpg",
+    alt: "Los templos de la llanura de Bagan, en Myanmar.",
+  },
 
   highlights: [
     {

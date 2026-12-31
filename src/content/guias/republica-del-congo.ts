@@ -22,7 +22,10 @@ export const republicaDelCongo: DestinationGuide = {
   subhead:
     "Los gorilas de llanura de Odzala, Brazzaville frente a Kinshasa sobre el río Congo, la ruta de los esclavos en Loango y una costa donde la selva llega al mar.",
 
-  image: null,
+  image: {
+    archivo: "Sunrise on the Congo River - 2.JPG",
+    alt: "Amanecer sobre el río Congo.",
+  },
 
   highlights: [
     {

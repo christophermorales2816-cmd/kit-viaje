@@ -18,7 +18,10 @@ export const estonia: DestinationGuide = {
   subhead:
     "Un casco medieval casi intacto, bosques, pantanos con pasarelas e islas en el Báltico. Inviernos largos bajo cero y veranos frescos con noches que casi no terminan.",
 
-  image: null,
+  image: {
+    archivo: "Tallinna vanalinn 2015.jpg",
+    alt: "El casco antiguo de Tallin desde el aire.",
+  },
 
   highlights: [
     {

@@ -23,7 +23,10 @@ export const turcasYCaicos: DestinationGuide = {
   subhead:
     "Grace Bay, cayos de arena blanca y un mar turquesa poco profundo. De Providenciales, la isla de los hoteles, a Grand Turk y Salt Cay, donde pasan las ballenas jorobadas.",
 
-  image: null,
+  image: {
+    archivo: "Grace Bay Beach Facing North.jpg",
+    alt: "La playa de Grace Bay, en las Islas Turcas y Caicos.",
+  },
 
   highlights: [
     {

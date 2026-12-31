@@ -23,7 +23,10 @@ export const aruba: DestinationGuide = {
   subhead:
     "Playas de arena blanca con agua calma, un parque nacional de cactus y cuevas, viento constante y casi nada de lluvia. Fuera del cinturón de huracanes.",
 
-  image: null,
+  image: {
+    archivo: "Plaza Daniel Leo, Oranjestad, Aruba - February 2020.jpg",
+    alt: "Edificios de estilo holandés en el centro de Oranjestad, Aruba.",
+  },
 
   highlights: [
     {

@@ -22,7 +22,10 @@ export const libano: DestinationGuide = {
   subhead:
     "Una de las ciudades más antiguas del mundo frente al Mediterráneo, los cedros en las montañas, monasterios en el valle de Qadisha, la mesa de mezze más generosa del mundo árabe y una Beirut que no duerme. La tierra de muchos abuelos latinoamericanos.",
 
-  image: null,
+  image: {
+    archivo: "Lebanon, Baalbek, Temple of Bacchus 2.jpg",
+    alt: "El templo de Baco, en Baalbek, Líbano.",
+  },
 
   highlights: [
     {

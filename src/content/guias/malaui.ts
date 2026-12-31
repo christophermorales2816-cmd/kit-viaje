@@ -23,7 +23,10 @@ export const malaui: DestinationGuide = {
   subhead:
     "El lago Malaui, con playas de agua dulce y peces de colores, los safaris en barco de Liwonde, las mesetas de Zomba y Nyika y el monte Mulanje. Un país chico que se presenta como el corazón cálido de África.",
 
-  image: null,
+  image: {
+    archivo: "Cape McLear, Malawi (2498435659).jpg",
+    alt: "El lago Malaui en Cape Maclear.",
+  },
 
   highlights: [
     {
