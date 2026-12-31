@@ -15,6 +15,9 @@ activa hasta que el anterior está en producción.
   dicen lo mismo con o sin enlaces.
 - **Siempre a la vista.** Cada enlace lleva `rel="sponsored nofollow noopener"`.
   Donde hay enlaces aparece un aviso breve, y una página explica el modelo.
+- **Se invierte por tandas.** Cada una tiene un tope y una condición de corte
+  decididos antes de empezar, y no se pone más en una que está perdiendo. Se
+  entra a la siguiente con datos (visitas, comisiones), no con ganas.
 - **Sin claves en el repo.** Los IDs de afiliado van en variables de entorno de
   Vercel, como la de Travelpayouts. En el código solo hay plantillas y
   placeholders.
@@ -23,19 +26,15 @@ activa hasta que el anterior está en producción.
 
 ## El plan, en PRs
 
-### 1. Auditoría SEO (diagnóstico, sin cambios)
+### 1. Auditoría SEO (hecha, diciembre de 2026)
 
-Sin tráfico de búsqueda no hay comisiones, así que esto va primero. Lo que ya
-se sabe:
+Se revisaron las 768 páginas del sitemap. Los arreglos y sus reglas están en
+la spec, 19.10. Quedó uno sin tocar, a propósito: las 355 páginas de platos
+son la mitad del sitio y tienen unas 130 palabras cada una. Es lo que más se
+parece al contenido en serie que Google castiga. Antes de decidir hay que ver
+en Search Console si las muestra; mientras tanto no se suman más.
 
-- Las páginas se renderizan en el servidor (SSG/SSR con Next): el contenido
-  está en el HTML servido. Solo las páginas de error son de cliente.
-- Ya existen `sitemap.ts` y `robots.ts`, y unas diez rutas definen su metadata.
-- **No hay `canonical`** en ninguna página.
-
-El PR revisa, ruta por ruta, título, descripción, canonical, Open Graph y
-datos estructurados, y que el sitemap tenga todas las guías y fichas. Su
-resultado es una lista de problemas. Los arreglos van en PRs aparte.
+Falta conectar Search Console (spec, 19.8), que es de donde sale ese dato.
 
 ### 2. Infraestructura de afiliados (sin cuentas todavía)
 

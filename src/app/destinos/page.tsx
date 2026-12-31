@@ -10,6 +10,9 @@ import {
 import { TEXTOS_DE_DESTINOS } from "@/i18n/destinos";
 import { textos } from "@/i18n/servidor";
 import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Todos los destinos, por continente y zona (spec, 19.3).
@@ -23,7 +26,11 @@ const GUIAS = allGuides();
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await textos(TEXTOS_DE_DESTINOS)).indice;
 
-  return { title: t.titulo, description: t.descripcion(GUIAS.length) };
+  return metadatosDePagina({
+    titulo: t.tituloParaBuscadores(GUIAS.length),
+    descripcion: t.descripcion(GUIAS.length),
+    ruta: "/destinos",
+  });
 }
 
 export default async function Destinos() {
@@ -31,6 +38,9 @@ export default async function Destinos() {
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={migasDePan([{ nombre: t.titulo, ruta: "/destinos" }])}
+      />
       <header className="bg-slate-950 px-6 py-14 text-slate-100 md:py-20">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
           <p className="text-sm font-medium tracking-wide text-orange-300 uppercase">

@@ -10,6 +10,9 @@ import {
 } from "@/content/guias/continentes";
 import { TEXTOS_DE_DESTINOS } from "@/i18n/destinos";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Los destinos de un continente (spec, 19.3). Es adonde lleva cada continente
@@ -32,14 +35,13 @@ export async function generateMetadata({
 
   const t = (await textos(TEXTOS_DE_DESTINOS)).continente;
 
-  return {
-    title: t.titulo(continente.nombre),
-    description: t.descripcion(
-      continente.resumen,
-      guiasDelContinente(continente.id).length,
-      continente.nombre,
-    ),
-  };
+  const cantidad = guiasDelContinente(continente.id).length;
+
+  return metadatosDePagina({
+    titulo: t.tituloParaBuscadores(continente.nombre, cantidad),
+    descripcion: t.descripcion(continente.resumen, cantidad, continente.nombre),
+    ruta: `/destinos/${continente.id}`,
+  });
 }
 
 export default async function DestinosDelContinente({
@@ -56,6 +58,12 @@ export default async function DestinosDelContinente({
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={migasDePan([
+          { nombre: t.destinos, ruta: "/destinos" },
+          { nombre: continente.nombre, ruta: `/destinos/${continente.id}` },
+        ])}
+      />
       <header className="bg-slate-950 px-6 py-14 text-slate-100 md:py-20">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
           <nav aria-label={t.rutaDeNavegacion}>

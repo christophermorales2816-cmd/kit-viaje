@@ -17,6 +17,14 @@ import { continenteDeLaZona } from "@/content/guias/continentes";
 import { TEXTOS_DE_DESTINOS } from "@/i18n/destinos";
 import { TEXTOS_DE_LA_GUIA } from "@/i18n/guia";
 import { textos } from "@/i18n/servidor";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import {
+  conLosQueEntren,
+  laQueEntre,
+  LARGO_DEL_TITULO,
+  metadatosDePagina,
+} from "@/lib/sitio/metadatos";
 
 /**
  * Página 2 — la guía del país (spec, sección 8.1).
@@ -50,10 +58,17 @@ export async function generateMetadata({ params }: PageProps<"/guia/[slug]">) {
 
   if (!guia) return {};
 
-  return {
-    title: `${guia.country}`,
-    description: guia.subhead,
-  };
+  const t = (await textos(TEXTOS_DE_LA_GUIA)).metadatos.guia;
+
+  return metadatosDePagina({
+    titulo: laQueEntre(t.titulos(guia.country), LARGO_DEL_TITULO),
+    descripcion: conLosQueEntren(
+      guia.places.map((lugar) => lugar.name),
+      (lugares) => t.descripcion(guia.country, lugares),
+      t.yMas,
+    ),
+    ruta: `/guia/${guia.slug}`,
+  });
 }
 
 export default async function GuidePage({ params }: PageProps<"/guia/[slug]">) {
@@ -71,6 +86,13 @@ export default async function GuidePage({ params }: PageProps<"/guia/[slug]">) {
   const { continente: destinos } = await textos(TEXTOS_DE_DESTINOS);
   return (
     <main className="flex flex-1 flex-col items-center gap-16 px-6 py-12 md:gap-24 md:py-16">
+      <DatosEstructurados
+        datos={migasDePan([
+          { nombre: destinos.destinos, ruta: "/destinos" },
+          { nombre: continente.nombre, ruta: `/destinos/${continente.id}` },
+          { nombre: guia.country, ruta: `/guia/${guia.slug}` },
+        ])}
+      />
       <header className="flex w-full max-w-5xl flex-col gap-8">
         <Link
           href={`/destinos/${continente.id}`}

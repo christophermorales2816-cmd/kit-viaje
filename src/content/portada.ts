@@ -108,7 +108,7 @@ export const TEMAS_DE_IMPERDIBLES: TarjetaDeLaPortada[] = [
 ];
 
 /** La página de un tema. */
-export function rutaDelTema(id: IdDeTema): string {
+export function rutaDelTema(id: IdDeTema): `/imperdibles/${IdDeTema}` {
   return `/imperdibles/${id}`;
 }
 

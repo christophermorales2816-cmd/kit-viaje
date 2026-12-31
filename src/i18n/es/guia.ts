@@ -8,6 +8,50 @@ import type { Season } from "@/lib/prepare/climate-year";
  * Las partes entre <marcas> se dibujan aparte, con `enriquecer()`.
  */
 const guia = {
+  /**
+   * Lo que se ve en Google y al compartir (spec, 19.10). Cada título promete
+   * solo lo que tiene su página: el clima mes a mes está en la de preparar, no
+   * en la guía. Los que son una lista van de la opción más completa a la más
+   * corta, y se usa la primera que entre.
+   */
+  metadatos: {
+    guia: {
+      titulos: (pais: string) => [
+        `Viajar a ${pais}: qué saber y adónde ir`,
+        `Guía para viajar a ${pais}`,
+      ],
+      descripcion: (pais: string, lugares: string) =>
+        `Guía para viajar a ${pais}: lo bueno, lo difícil y qué saber antes de reservar. Adónde ir: ${lugares}.`,
+      yMas: (cantidad: number) => `${cantidad} más`,
+    },
+    preparar: {
+      titulos: (ciudad: string, pais: string) =>
+        ciudad === pais
+          ? [
+              `Clima en ${pais} mes a mes: cuándo ir y qué llevar`,
+              `Clima en ${pais} mes a mes y qué llevar`,
+            ]
+          : [
+              `Clima en ${ciudad} (${pais}) mes a mes: cuándo ir y qué llevar`,
+              `Clima en ${ciudad} (${pais}) mes a mes y qué llevar`,
+              `Clima en ${ciudad} (${pais}) mes a mes`,
+              // El país antes que la ciudad: se busca más "Singapur" que
+              // "Marina Bay".
+              `Clima en ${pais} mes a mes y qué llevar`,
+              `Clima en ${pais} mes a mes`,
+            ],
+      descripciones: (ciudad: string, pais: string, enchufe: string) => [
+        `El clima de ${ciudad} mes a mes y cuándo conviene ir. Qué llevar a ${pais}, qué dejar en casa y qué enchufe se usa (${enchufe}).`,
+        `El clima de ${ciudad} mes a mes y cuándo conviene ir. Qué llevar a ${pais}, qué dejar en casa y qué enchufe se usa.`,
+      ],
+      sinCiudad: {
+        titulo: (pais: string) => `Qué llevar a ${pais}`,
+        descripcion: (pais: string) =>
+          `Cómo preparar el viaje a ${pais}: qué llevar, qué dejar en casa, qué enchufe se usa y las preguntas más comunes.`,
+      },
+    },
+  },
+
   volverALaGuia: (pais: string) => `Volver a la guía de ${pais}`,
 
   pagina: {

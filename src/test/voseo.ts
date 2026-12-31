@@ -1,0 +1,85 @@
+/**
+ * Formas del voseo que no van en el español del sitio, que es de tuteo neutro
+ * (spec, 19.9): las que más aparecían cuando el sitio estaba en voseo. No es
+ * la conjugación entera; es la red que ataja a las que se escapan por
+ * costumbre.
+ */
+const VOSEO = new Set([
+  "vos",
+  "sos",
+  "tenés",
+  "podés",
+  "querés",
+  "sabés",
+  "hacés",
+  "decís",
+  "necesitás",
+  "llevás",
+  "buscás",
+  "viajás",
+  "gastás",
+  "pagás",
+  "elegís",
+  "preferís",
+  "conocés",
+  "encontrás",
+  "probá",
+  "elegí",
+  "volvé",
+  "mirá",
+  "fijate",
+  "andá",
+  "hacé",
+  "decí",
+  "poné",
+  "salí",
+  "vení",
+  "planificá",
+  "buscá",
+  "llevá",
+  "llevate",
+  "armá",
+  "tocá",
+  "escribí",
+  "sumá",
+  "cambiá",
+  "agregá",
+  "compartí",
+  "guardá",
+  "abrí",
+  "cerrá",
+  "seguí",
+  "usá",
+  "revisá",
+  "consultá",
+  "descubrí",
+  "explorá",
+  "encontrá",
+  "reservá",
+  "pedí",
+  "empezá",
+  "arrancá",
+  "entrá",
+  "ingresá",
+  "copiá",
+  "descargá",
+  "imprimí",
+  "borrá",
+  "sacá",
+  "dejá",
+  "contá",
+  "avisá",
+  "viajá",
+  "comé",
+  "tomá",
+  "acordate",
+  "animate",
+]);
+
+/** Las palabras de un texto que son voseo. */
+export function voseoEn(texto: string): string[] {
+  return texto
+    .toLowerCase()
+    .split(/[^\p{L}]+/u)
+    .filter((palabra) => VOSEO.has(palabra));
+}

@@ -9,6 +9,9 @@ import { formatCount } from "@/lib/format";
 import { TEXTOS_DE_COMIDAS } from "@/i18n/comidas";
 import { textos } from "@/i18n/servidor";
 import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
+import { DatosEstructurados } from "@/components/sitio/datos-estructurados";
+import { migasDePan } from "@/lib/sitio/datos-estructurados";
+import { metadatosDePagina } from "@/lib/sitio/metadatos";
 
 /**
  * Qué comer y beber: los países con catálogo (spec, 18.2).
@@ -21,7 +24,11 @@ import { NOMBRE_DEL_SITIO } from "@/lib/sitio/marca";
 export async function generateMetadata(): Promise<Metadata> {
   const { metadatos } = (await textos(TEXTOS_DE_COMIDAS)).indice;
 
-  return { title: metadatos.titulo, description: metadatos.descripcion };
+  return metadatosDePagina({
+    titulo: metadatos.titulo,
+    descripcion: metadatos.descripcion,
+    ruta: "/que-comer",
+  });
 }
 
 const CATALOGOS = allCatalogos();
@@ -63,6 +70,9 @@ export default async function QueComer() {
 
   return (
     <main className="flex flex-1 flex-col">
+      <DatosEstructurados
+        datos={migasDePan([{ nombre: t.titulo, ruta: "/que-comer" }])}
+      />
       <header className="bg-slate-950 px-6 py-14 text-slate-100 md:py-20">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
           <p className="text-sm font-medium tracking-wide text-orange-300 uppercase">
