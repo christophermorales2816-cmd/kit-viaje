@@ -22,7 +22,10 @@ export const antiguaYBarbuda: DestinationGuide = {
   subhead:
     "Una playa para cada día del año, el astillero de Nelson y Barbuda, con arena rosada y fragatas. Una de las islas más secas y soleadas del Caribe.",
 
-  image: null,
+  image: {
+    archivo: "Antigua Shirley's Heights English Harbour.jpg",
+    alt: "La bahía de English Harbour vista desde Shirley Heights, con veleros anclados.",
+  },
 
   highlights: [
     {

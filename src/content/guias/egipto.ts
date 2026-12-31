@@ -21,7 +21,10 @@ export const egipto: DestinationGuide = {
   subhead:
     "Las pirámides de Guiza, los templos de Luxor, un crucero por el Nilo hasta Asuán, Abu Simbel y los arrecifes del mar Rojo. Cinco mil años de historia en un país donde casi nunca llueve.",
 
-  image: null,
+  image: {
+    archivo: "Pyramids of the Giza Necropolis.jpg",
+    alt: "Las pirámides de Guiza sobre la arena del desierto.",
+  },
 
   highlights: [
     {

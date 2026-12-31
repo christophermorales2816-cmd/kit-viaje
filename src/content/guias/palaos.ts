@@ -21,7 +21,10 @@ export const palaos: DestinationGuide = {
   subhead:
     "Las Islas Rocosas, el lago de las Medusas y los tiburones de Blue Corner, los monolitos y la cascada de Babeldaob, y la Peleliu de la guerra, en un país que te hace prometer que vas a cuidarlo.",
 
-  image: null,
+  image: {
+    archivo: "Palau-rock-islands20071222.jpg",
+    alt: "Islotes cubiertos de selva en las islas Rocosas, sobre agua turquesa.",
+  },
 
   highlights: [
     {

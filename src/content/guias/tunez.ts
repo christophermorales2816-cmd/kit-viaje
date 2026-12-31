@@ -20,7 +20,10 @@ export const tunez: DestinationGuide = {
   subhead:
     "Las ruinas de Cartago, el pueblo blanco y azul de Sidi Bou Said, el anfiteatro de El Djem, las playas de Hammamet y Djerba y las dunas del Sahara. Mediterráneo y desierto en un país chico.",
 
-  image: null,
+  image: {
+    archivo: "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 55-66 HDR PAN.jpg",
+    alt: "El anfiteatro romano de El Jem visto desde sus gradas.",
+  },
 
   highlights: [
     {

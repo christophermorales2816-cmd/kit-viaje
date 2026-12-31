@@ -25,7 +25,10 @@ export const ruanda: DestinationGuide = {
   subhead:
     "El país de las mil colinas: Kigali, ordenada y verde, la selva de montaña de Nyungwe, los safaris de Akagera y el lago Kivu. Templado todo el año, sobre el ecuador.",
 
-  image: null,
+  image: {
+    archivo: "Sunrisenyungwe.jpg",
+    alt: "El amanecer sobre las montañas del bosque de Nyungwe, con el sol rojo.",
+  },
 
   highlights: [
     {

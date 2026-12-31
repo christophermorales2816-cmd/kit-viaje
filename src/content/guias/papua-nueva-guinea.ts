@@ -23,7 +23,10 @@ export const papuaNuevaGuinea: DestinationGuide = {
   subhead:
     "El camino de Kokoda, los fiordos de Tufi, los volcanes de Rabaul, el buceo de la bahía de Kimbe y los sing-sing de las tierras altas, en el país con más lenguas del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Tavurvur volcano edit.jpg",
+    alt: "El volcán Tavurvur echando humo junto al mar, bajo un cielo naranja.",
+  },
 
   highlights: [
     {

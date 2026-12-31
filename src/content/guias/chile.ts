@@ -18,7 +18,10 @@ export const chile: DestinationGuide = {
   subhead:
     "Un país largo y angosto que va del desierto más seco del mundo a los glaciares de la Patagonia. Acá la pregunta no es en qué mes vas, sino a qué latitud.",
 
-  image: null,
+  image: {
+    archivo: "Torres del Paine, Laguna Azul 09.jpg",
+    alt: "Las torres del Paine, con nieve y nubes, sobre un valle verde.",
+  },
 
   highlights: [
     {

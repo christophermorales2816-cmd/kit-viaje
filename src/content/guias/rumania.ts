@@ -19,7 +19,10 @@ export const rumania: DestinationGuide = {
   subhead:
     "Transilvania de castillos y ciudades amuralladas, los Cárpatos, monasterios pintados y el delta del Danubio. Veranos calurosos en el llano, inviernos fríos con nieve en la montaña.",
 
-  image: null,
+  image: {
+    archivo: "01 Chateau Peles.jpg",
+    alt: "El castillo de Peleș, con sus torres puntiagudas, rodeado de bosque.",
+  },
 
   highlights: [
     {

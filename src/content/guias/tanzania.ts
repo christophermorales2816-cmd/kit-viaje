@@ -23,7 +23,10 @@ export const tanzania: DestinationGuide = {
   subhead:
     "El Serengeti y la gran migración, el cráter del Ngorongoro, los elefantes de Tarangire, el Kilimanjaro y las playas de Zanzíbar. Safari y mar en un mismo viaje.",
 
-  image: null,
+  image: {
+    archivo: "Ngorongo 1.jpg",
+    alt: "El cráter del Ngorongoro visto desde el borde, entre laderas verdes.",
+  },
 
   highlights: [
     {

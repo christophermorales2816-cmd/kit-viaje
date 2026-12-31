@@ -19,7 +19,10 @@ export const cuba: DestinationGuide = {
   subhead:
     "La Habana, Trinidad y Viñales, Caribe todo el año y una economía con varias cotizaciones a la vez. Acá la valija tiene que traer lo que allá falta.",
 
-  image: null,
+  image: {
+    archivo: "Viñales Valley.jpg",
+    alt: "El valle de Viñales, con sus cerros redondeados y sembradíos verdes.",
+  },
 
   highlights: [
     {

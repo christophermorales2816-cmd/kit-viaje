@@ -23,7 +23,10 @@ export const sanCristobalYNieves: DestinationGuide = {
   subhead:
     "Dos islas volcánicas separadas por un canal: una fortaleza británica sobre un cerro, plantaciones de caña, playas de los dos mares y la tranquilidad de Nieves.",
 
-  image: null,
+  image: {
+    archivo: "Nevis 2008.jpg",
+    alt: "La isla de Nieves vista desde el mar, con el volcán entre nubes.",
+  },
 
   highlights: [
     {

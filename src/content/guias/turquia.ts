@@ -20,7 +20,10 @@ export const turquia: DestinationGuide = {
   subhead:
     "Estambul entre dos continentes, globos sobre Capadocia, ciudades griegas y romanas en la costa y terrazas blancas de travertino. Un país enorme, con climas distintos y una lira que cambia de valor rápido.",
 
-  image: null,
+  image: {
+    archivo: "Hagia Sophia Mars 2013.jpg",
+    alt: "Santa Sofía de Estambul, con su cúpula y sus cuatro minaretes.",
+  },
 
   highlights: [
     {

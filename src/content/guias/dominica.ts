@@ -23,7 +23,10 @@ export const dominica: DestinationGuide = {
   subhead:
     "La isla naturaleza del Caribe: selva de montaña, un lago que hierve, ríos y cascadas por todos lados y cachalotes frente a la costa todo el año.",
 
-  image: null,
+  image: {
+    archivo: "Village from head.jpg",
+    alt: "El pueblo de Scotts Head entre una montaña verde y una bahía azul.",
+  },
 
   highlights: [
     {

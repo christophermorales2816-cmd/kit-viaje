@@ -21,7 +21,10 @@ export const vanuatu: DestinationGuide = {
   subhead:
     "La lava del volcán Yasur en Tanna, el salto del naghol en Pentecostés, el naufragio del Coolidge y Champagne Beach en Espíritu Santo, y las cascadas y el correo submarino de Port Vila.",
 
-  image: null,
+  image: {
+    archivo: "Champagne Beach.jpg",
+    alt: "Champagne Beach, con arena blanca, agua turquesa y selva.",
+  },
 
   highlights: [
     {

@@ -20,7 +20,10 @@ export const luxemburgo: DestinationGuide = {
   subhead:
     "Una capital sobre un desfiladero, castillos en cada valle y bosques de roca a menos de una hora. Chico, caro para dormir y con el transporte público gratis: gris y con lluvia en cualquier mes, así que capas y buen calzado.",
 
-  image: null,
+  image: {
+    archivo: "Burg Vianden 2009.jpg",
+    alt: "El castillo de Vianden sobre una colina cubierta de árboles.",
+  },
 
   highlights: [
     {

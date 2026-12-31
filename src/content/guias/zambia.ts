@@ -24,7 +24,10 @@ export const zambia: DestinationGuide = {
   subhead:
     "La Piscina del Diablo al borde de las Cataratas Victoria, los safaris a pie de South Luangwa, las canoas del Lower Zambezi y los murciélagos de Kasanka. Parques grandes y con poca gente.",
 
-  image: null,
+  image: {
+    archivo: "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 05.jpg",
+    alt: "Las cataratas Victoria y el río Zambeze vistos desde el aire.",
+  },
 
   highlights: [
     {

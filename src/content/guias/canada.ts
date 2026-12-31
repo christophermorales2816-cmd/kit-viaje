@@ -20,7 +20,10 @@ export const canada: DestinationGuide = {
   subhead:
     "Las Rocosas, lagos turquesa, ciudades en dos idiomas, nieve de diciembre a marzo y auroras boreales en el norte. El segundo país más grande del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Moraine Lake 17092005.jpg",
+    alt: "El lago Moraine rodeado de picos nevados que se reflejan en el agua.",
+  },
 
   highlights: [
     {

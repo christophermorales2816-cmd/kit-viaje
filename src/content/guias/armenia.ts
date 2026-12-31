@@ -20,7 +20,10 @@ export const armenia: DestinationGuide = {
   subhead:
     "Monasterios de piedra en lo alto de cañones y montañas, una capital de toba rosada con el Ararat de fondo, un lago a casi dos mil metros y una mesa de asado, lavash y damascos. Uno de los países cristianos más antiguos del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Monasterio Khor Virap, Armenia, 2016-10-01, DD 25.jpg",
+    alt: "El monasterio de Khor Virap con el monte Ararat nevado al fondo.",
+  },
 
   highlights: [
     {

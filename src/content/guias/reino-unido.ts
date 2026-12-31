@@ -19,7 +19,10 @@ export const reinoUnido: DestinationGuide = {
   subhead:
     "Londres, Escocia y la campiña inglesa, con museos gratuitos de primer nivel y un clima que no es extremo sino cambiante. Fuera de Schengen, con su propia autorización de entrada.",
 
-  image: null,
+  image: {
+    archivo: "Stonehenge Total.jpg",
+    alt: "Las piedras de Stonehenge sobre un campo verde.",
+  },
 
   highlights: [
     {

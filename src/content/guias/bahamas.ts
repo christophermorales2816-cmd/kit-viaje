@@ -23,7 +23,10 @@ export const bahamas: DestinationGuide = {
   subhead:
     "Setecientas islas y cayos de agua turquesa, arena rosada y bancos de arena que se ven desde el avión. Un archipiélago donde casi todo queda lejos de todo.",
 
-  image: null,
+  image: {
+    archivo: "BHA Nassau, Paradise Island, Atlantis Bridge 001.jpg",
+    alt: "Casas de colores en Paradise Island, frente a Nassau, con el hotel Atlantis detrás.",
+  },
 
   highlights: [
     {

@@ -18,7 +18,10 @@ export const austria: DestinationGuide = {
   subhead:
     "Viena y su música, Salzburgo, los lagos y los Alpes del Tirol. Inviernos fríos de verdad, con nieve en la montaña, y veranos templados con tormentas de tarde.",
 
-  image: null,
+  image: {
+    archivo: "Hallstatt - Zentrum .JPG",
+    alt: "El pueblo de Hallstatt a orillas del lago, rodeado de montañas.",
+  },
 
   highlights: [
     {

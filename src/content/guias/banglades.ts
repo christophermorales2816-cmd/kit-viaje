@@ -20,7 +20,10 @@ export const banglades: DestinationGuide = {
   subhead:
     "Ríos por todos lados, el manglar más grande del mundo con tigres de Bengala, colinas de té en el noreste, mezquitas de ladrillo de seis siglos y una de las playas más largas del mundo. Pocos turistas y mucha hospitalidad.",
 
-  image: null,
+  image: {
+    archivo: "Sixty Dome Mosque,Bagerhat.jpg",
+    alt: "La mezquita de las Sesenta Cúpulas en Bagerhat, de ladrillo rojo y con un jardín al frente.",
+  },
 
   highlights: [
     {

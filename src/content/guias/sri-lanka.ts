@@ -20,7 +20,10 @@ export const sriLanka: DestinationGuide = {
   subhead:
     "Una fortaleza sobre una roca, templos con dientes de Buda, el tren entre plantaciones de té, elefantes en libertad, ballenas frente a la costa y playas en dos mares. Una isla chica con muchísimo adentro.",
 
-  image: null,
+  image: {
+    archivo: "Sigiriya lion gate 04.JPG",
+    alt: "La roca de Sigiriya, con las escaleras que suben por la pared.",
+  },
 
   highlights: [
     {

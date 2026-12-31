@@ -18,7 +18,10 @@ export const mexico: DestinationGuide = {
   subhead:
     "Una capital de altura con noches frías, un Caribe que nunca baja de veinte grados y la cocina más rica del continente. Hemisferio norte: enero es invierno.",
 
-  image: null,
+  image: {
+    archivo: "Chichen Itza 3.jpg",
+    alt: "La pirámide de El Castillo, en Chichén Itzá.",
+  },
 
   highlights: [
     {

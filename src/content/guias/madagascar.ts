@@ -24,7 +24,10 @@ export const madagascar: DestinationGuide = {
   subhead:
     "Lémures en la selva de Andasibe, la avenida de los baobabs en Morondava, los cañones de Isalo y las playas de Nosy Be. Una isla enorme, con tierras altas de invierno fresco.",
 
-  image: null,
+  image: {
+    archivo: "The Avenue of the Baobabs in Madagascar near the city of Morondava at sunrise (34).jpg",
+    alt: "La avenida de los Baobabs al amanecer.",
+  },
 
   highlights: [
     {

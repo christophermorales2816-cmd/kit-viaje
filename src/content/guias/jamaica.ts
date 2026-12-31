@@ -26,7 +26,10 @@ export const jamaica: DestinationGuide = {
   subhead:
     "Reggae, playas de arena blanca, cascadas y montañas de café a una hora del mar. Caribe todo el año, con su temporada de huracanes.",
 
-  image: null,
+  image: {
+    archivo: "Dunns River Falls climb.JPG",
+    alt: "Gente subiendo por las cascadas del río Dunn, entre árboles.",
+  },
 
   highlights: [
     {

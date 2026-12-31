@@ -23,7 +23,10 @@ export const curazao: DestinationGuide = {
   subhead:
     "Willemstad y sus casas de colores sobre el puerto, calas de agua turquesa en el oeste y buceo desde la orilla. Seco, ventoso y fuera del cinturón de huracanes.",
 
-  image: null,
+  image: {
+    archivo: "Handelskade in Willemstad.jpg",
+    alt: "Las fachadas de colores de Handelskade, en Willemstad, frente al agua.",
+  },
 
   highlights: [
     {

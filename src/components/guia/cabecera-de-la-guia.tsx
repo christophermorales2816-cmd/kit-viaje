@@ -40,9 +40,10 @@ export function CabeceraDeLaGuia({ guia }: { guia: DestinationGuide }) {
 
         {/* El velo es el fondo del texto y no de la foto: crece con la bajada,
             que en el teléfono ocupa seis renglones. Así el texto se lee sobre
-            cualquier foto (4,5 a 1 la bajada, 3 a 1 el título), también sobre
-            un cielo claro. */}
-        <div className="flex flex-col gap-3 bg-linear-to-t from-black/85 via-black/60 via-60% to-transparent p-6 pt-28 text-white md:p-10 md:pt-32">
+            cualquier foto (4,5 a 1 la bajada, 3 a 1 el título). Está medido con
+            una foto toda blanca: si lo cambias, mídelo igual, con un nombre de
+            tres renglones como el de Emiratos Árabes Unidos. */}
+        <div className="flex flex-col gap-3 bg-linear-to-t from-black/85 via-black/60 via-72% to-transparent p-6 pt-28 text-white md:p-10 md:pt-32">
           <h1 className="text-5xl font-semibold tracking-tight text-balance md:text-7xl">
             {guia.country}
           </h1>

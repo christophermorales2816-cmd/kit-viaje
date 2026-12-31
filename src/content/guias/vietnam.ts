@@ -20,7 +20,10 @@ export const vietnam: DestinationGuide = {
   subhead:
     "La bahía de Ha Long, el casco viejo de Hanói, la ciudad de faroles de Hoi An, arrozales en terrazas en el norte y el delta del Mekong en el sur. Un país largo, con tres climas y una cocina que se come en la vereda.",
 
-  image: null,
+  image: {
+    archivo: "Halong Bay in Vietnam.jpg",
+    alt: "Las rocas altas de la bahía de Ha Long saliendo del agua.",
+  },
 
   highlights: [
     {

@@ -19,7 +19,10 @@ export const montenegro: DestinationGuide = {
   subhead:
     "Una bahía encajonada entre montañas, ciudades venecianas de piedra y, a pocas horas, cañones y lagos glaciares. Usa el euro pero no es Schengen: playa en verano, abrigo en la montaña.",
 
-  image: null,
+  image: {
+    archivo: "Sveti Stefan (06).jpg",
+    alt: "El islote de Sveti Stefan, con techos rojos, unido a la costa por una playa.",
+  },
 
   highlights: [
     {

@@ -19,7 +19,10 @@ export const belgica: DestinationGuide = {
   subhead:
     "Ciudades medievales a una hora de distancia, cerveza, chocolate y papas fritas a la altura de su fama. Gris, templado y con lluvia en cualquier mes: capas y buen calzado.",
 
-  image: null,
+  image: {
+    archivo: "Brugge-CanalRozenhoedkaai.JPG",
+    alt: "Un canal de Brujas con casas de ladrillo y la torre del campanario al fondo.",
+  },
 
   highlights: [
     {

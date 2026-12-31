@@ -21,7 +21,10 @@ export const australia: DestinationGuide = {
   subhead:
     "La Ópera y la bahía de Sídney, los cafés de Melbourne, la Gran Barrera de Coral frente a Cairns y las Whitsunday, el rojo de Uluru y la Tasmania de Hobart.",
 
-  image: null,
+  image: {
+    archivo: "Sunset at Uluru on July 30, 2005.jpg",
+    alt: "Uluru iluminado de rojo al atardecer, bajo un cielo con nubes.",
+  },
 
   highlights: [
     {

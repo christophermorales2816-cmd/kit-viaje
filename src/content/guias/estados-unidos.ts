@@ -23,7 +23,10 @@ export const estadosUnidos: DestinationGuide = {
   subhead:
     "Rascacielos, parques nacionales, desiertos, nieve y playas de verano todo el año. Un país del tamaño de un continente, donde la maleta depende de la ciudad.",
 
-  image: null,
+  image: {
+    archivo: "GoldenGateBridge-001.jpg",
+    alt: "El puente Golden Gate de San Francisco, con la bahía debajo.",
+  },
 
   highlights: [
     {
