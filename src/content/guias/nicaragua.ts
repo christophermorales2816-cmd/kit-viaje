@@ -18,7 +18,10 @@ export const nicaragua: DestinationGuide = {
   subhead:
     "Lagos, volcanes y ciudades coloniales sobre un Pacífico caluroso todo el año. Las montañas del norte son lo único templado.",
 
-  image: null,
+  image: {
+    archivo: "Nicaragua 2017-03-15 (33978834325).jpg",
+    alt: "La catedral de Granada, amarilla y con cúpulas rojas.",
+  },
 
   highlights: [
     {

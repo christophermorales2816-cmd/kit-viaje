@@ -18,7 +18,10 @@ export const macedoniaDelNorte: DestinationGuide = {
   subhead:
     "Un lago transparente con iglesias bizantinas en la orilla, una capital llena de estatuas y montañas a una hora. Veranos calurosos, inviernos fríos y precios de los más bajos de Europa.",
 
-  image: null,
+  image: {
+    archivo: "Church of St. John at Kaneo 6.jpg",
+    alt: "La iglesia de San Juan de Kaneo, sobre el lago de Ohrid.",
+  },
 
   highlights: [
     {

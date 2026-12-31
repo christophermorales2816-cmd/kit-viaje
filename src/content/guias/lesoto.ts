@@ -22,7 +22,10 @@ export const lesoto: DestinationGuide = {
   subhead:
     "Montañas de más de tres mil metros, aldeas basotho, cabalgatas en pony, la cascada de Maletsunyane y el paso Sani. Un reino en las alturas, rodeado por Sudáfrica, con nieve en invierno.",
 
-  image: null,
+  image: {
+    archivo: "Maletsunyanefalls.JPG",
+    alt: "Las cataratas Maletsunyane, que caen en un cañón verde.",
+  },
 
   highlights: [
     {

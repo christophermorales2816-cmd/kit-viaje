@@ -21,7 +21,10 @@ export const nepal: DestinationGuide = {
   subhead:
     "El Himalaya desde la ventana, templos y plazas de ladrillo en el valle de Katmandú, lagos con vista a los Annapurna, rinocerontes en la selva de Chitwan y el lugar donde nació Buda. El país de las montañas más altas del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Himalayas, Ama Dablam, Nepal.jpg",
+    alt: "El pico nevado del Ama Dablam, en el Himalaya.",
+  },
 
   highlights: [
     {

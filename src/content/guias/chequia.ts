@@ -19,7 +19,10 @@ export const chequia: DestinationGuide = {
   subhead:
     "Praga, castillos, pueblos medievales y la mejor cerveza del mundo para muchos. Inviernos fríos de verdad, veranos templados con tormentas de tarde, y coronas, no euros.",
 
-  image: null,
+  image: {
+    archivo: "Castillo de Praga, Praga, República Checa, 2022-07-02, DD 209.jpg",
+    alt: "El castillo de Praga sobre los techos rojos de la ciudad.",
+  },
 
   highlights: [
     {

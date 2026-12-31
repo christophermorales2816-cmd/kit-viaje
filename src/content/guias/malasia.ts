@@ -20,7 +20,10 @@ export const malasia: DestinationGuide = {
   subhead:
     "Las Torres Petronas, la comida de los puestos callejeros de Penang, plantaciones de té en la montaña, islas de agua transparente y la selva de Borneo con orangutanes. Tres culturas —malaya, china e india— en una misma calle.",
 
-  image: null,
+  image: {
+    archivo: "Kinabalu Sabah Borneo Kampong Kundasang 2.jpg",
+    alt: "El monte Kinabalu sobre la selva, en Borneo.",
+  },
 
   highlights: [
     {

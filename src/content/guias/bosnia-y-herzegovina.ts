@@ -19,7 +19,10 @@ export const bosniaYHerzegovina: DestinationGuide = {
   subhead:
     "Mezquitas e iglesias en la misma calle, el puente de Mostar sobre un río verde esmeralda y montañas que fueron olímpicas. Dos climas en un país chico: inviernos de nieve en Sarajevo, veranos de horno en Herzegovina.",
 
-  image: null,
+  image: {
+    archivo: "Mostar Old Town Panorama 2007.jpg",
+    alt: "El puente viejo de Mostar sobre el río Neretva.",
+  },
 
   highlights: [
     {

@@ -19,7 +19,10 @@ export const suecia: DestinationGuide = {
   subhead:
     "Estocolmo sobre el agua, archipiélagos, bosques y la Laponia ártica. Del sur templado al frío extremo del norte, con días eternos en verano y auroras en invierno.",
 
-  image: null,
+  image: {
+    archivo: "Smögenbryggan 2016.jpg",
+    alt: "Las casas de madera del muelle de Smögen.",
+  },
 
   highlights: [
     {

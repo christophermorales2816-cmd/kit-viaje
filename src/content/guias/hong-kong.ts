@@ -20,7 +20,10 @@ export const hongKong: DestinationGuide = {
   subhead:
     "Rascacielos sobre una bahía llena de barcos, mercados nocturnos, dim sum a toda hora, un Buda gigante en una isla y montañas con senderos a minutos del centro. Buena parte del territorio son parques naturales.",
 
-  image: null,
+  image: {
+    archivo: "Hong Kong Skyline Restitch - Dec 2007.jpg",
+    alt: "Los rascacielos de Hong Kong encendidos de noche.",
+  },
 
   highlights: [
     {

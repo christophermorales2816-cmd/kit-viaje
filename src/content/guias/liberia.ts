@@ -22,7 +22,10 @@ export const liberia: DestinationGuide = {
   subhead:
     "Las olas de Robertsport, el lago Piso, playas casi vacías y la selva de Sapo, en la república que fundaron los libertos llegados de Estados Unidos. Casi todo se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Liberia, Africa - panoramio (256).jpg",
+    alt: "Las calles de Monrovia vistas desde lo alto, con el agua al fondo.",
+  },
 
   highlights: [
     {

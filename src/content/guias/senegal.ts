@@ -23,7 +23,10 @@ export const senegal: DestinationGuide = {
   subhead:
     "La música y los mercados de Dakar, la isla de Gorea, el lago Rosa, la vieja Saint-Louis y los manglares del Sine Saloum. La hospitalidad senegalesa tiene nombre propio: teranga.",
 
-  image: null,
+  image: {
+    archivo: "Lac Rose in Senegal.jpg",
+    alt: "El lago Rosa, con el agua de ese color, cerca de Dakar.",
+  },
 
   highlights: [
     {

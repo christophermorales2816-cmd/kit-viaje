@@ -23,7 +23,10 @@ export const etiopia: DestinationGuide = {
   subhead:
     "Un calendario propio, la ceremonia del café en la tierra donde nació, Lucy en el museo de Adís Abeba, la ciudad amurallada de Harar y los pueblos del valle del Omo.",
 
-  image: null,
+  image: {
+    archivo: "Lalibela, san giorgio, esterno 24.jpg",
+    alt: "La iglesia de San Jorge, en Lalibela, tallada hacia abajo en la roca.",
+  },
 
   highlights: [
     {

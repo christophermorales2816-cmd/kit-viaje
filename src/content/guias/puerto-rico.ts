@@ -23,7 +23,10 @@ export const puertoRico: DestinationGuide = {
   subhead:
     "El Viejo San Juan, el bosque de El Yunque, bahías que brillan de noche y playas en Culebra y Vieques. El Caribe en español, con las reglas de entrada de Estados Unidos.",
 
-  image: null,
+  image: {
+    archivo: "Castillo San Felipe del Morro3.jpg",
+    alt: "El castillo San Felipe del Morro, en San Juan, al atardecer.",
+  },
 
   highlights: [
     {

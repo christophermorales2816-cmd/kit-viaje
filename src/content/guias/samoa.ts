@@ -21,7 +21,10 @@ export const samoa: DestinationGuide = {
   subhead:
     "La pileta natural de To Sua, las fale sobre la arena de Lalomanu, los campos de lava y los agujeros sopladores de Savai'i, y una vida de aldea que gira alrededor de la familia y la iglesia.",
 
-  image: null,
+  image: {
+    archivo: "Lalomanu Beach - Samoa.jpg",
+    alt: "La playa de Lalomanu, con un islote verde al fondo.",
+  },
 
   highlights: [
     {

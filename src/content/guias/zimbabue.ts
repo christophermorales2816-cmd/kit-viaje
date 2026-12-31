@@ -26,7 +26,10 @@ export const zimbabue: DestinationGuide = {
   subhead:
     "Las Cataratas Victoria desde el lado con más vista, los elefantes de Hwange, los safaris a pie de Mana Pools y la ciudad de piedra de Gran Zimbabue. Todo se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "ZmbziRvr.jpg",
+    alt: "Un río entre pasto seco, con montañas detrás, en el parque nacional Mana Pools.",
+  },
 
   highlights: [
     {

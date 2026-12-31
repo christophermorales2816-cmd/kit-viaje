@@ -20,7 +20,10 @@ export const chipre: DestinationGuide = {
   subhead:
     "Playas de agua cálida casi todo el año, mosaicos romanos, pueblos de montaña en los Troodos y la isla de Afrodita. Unión Europea y euro, pero con enchufe británico y tránsito por la izquierda.",
 
-  image: null,
+  image: {
+    archivo: "Roca de Afrodita, Chipre, 2021-12-10, DD 65.jpg",
+    alt: "La roca de Afrodita, junto a una playa de piedras.",
+  },
 
   highlights: [
     {

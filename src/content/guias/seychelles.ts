@@ -24,7 +24,10 @@ export const seychelles: DestinationGuide = {
   subhead:
     "Playas de granito rosado en La Digue, el coco de mar de Praslin, tortugas gigantes sueltas y agua tibia todo el año. Islas en medio del Índico, casi sobre el ecuador.",
 
-  image: null,
+  image: {
+    archivo: "Anse Source d'Argent 2-La Digue.jpg",
+    alt: "La playa Anse Source d'Argent, con rocas de granito y palmeras.",
+  },
 
   highlights: [
     {

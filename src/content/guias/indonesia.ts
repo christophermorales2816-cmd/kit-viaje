@@ -20,7 +20,10 @@ export const indonesia: DestinationGuide = {
   subhead:
     "Templos y arrozales en Bali, volcanes en Java, los dragones de Komodo, islas sin autos y los arrecifes de Raja Ampat. Miles de islas, cada una con su paisaje y su manera de viajar.",
 
-  image: null,
+  image: {
+    archivo: "Brantan Bali Pura-Ulun-Danu-Bratan-01.jpg",
+    alt: "El templo Ulun Danu Bratan, a la orilla de un lago en Bali.",
+  },
 
   highlights: [
     {

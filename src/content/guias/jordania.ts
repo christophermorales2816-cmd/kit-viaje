@@ -19,7 +19,10 @@ export const jordania: DestinationGuide = {
   subhead:
     "Petra tallada en la roca rosa, el desierto rojo de Wadi Rum, flotar en el Mar Muerto, las columnas romanas de Jerash y el mar Rojo en Áqaba. Un país chico, hospitalario y con historia en cada colina.",
 
-  image: null,
+  image: {
+    archivo: "The Monastery, Petra, Jordan8.jpg",
+    alt: "El Monasterio de Petra, una fachada tallada en la montaña.",
+  },
 
   highlights: [
     {

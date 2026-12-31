@@ -24,7 +24,10 @@ export const argelia: DestinationGuide = {
   subhead:
     "Ciudades romanas enteras y casi sin visitantes, la Casba de Argel sobre la bahía, los puentes de Constantina y el valle del M'zab, a las puertas del Sahara.",
 
-  image: null,
+  image: {
+    archivo: "Roman Ruins of Djemila in Sétif, Algeria.jpg",
+    alt: "Una calle con columnas en las ruinas romanas de Djémila.",
+  },
 
   highlights: [
     {

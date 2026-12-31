@@ -19,7 +19,10 @@ export const polonia: DestinationGuide = {
   subhead:
     "Ciudades medievales reconstruidas, la historia del siglo XX contada con rigor y comida contundente a buen precio. Inviernos fríos de verdad y veranos templados con días largos.",
 
-  image: null,
+  image: {
+    archivo: "Panorama of Malbork Castle, part 4.jpg",
+    alt: "El castillo de Malbork, de ladrillo rojo, junto al río.",
+  },
 
   highlights: [
     {

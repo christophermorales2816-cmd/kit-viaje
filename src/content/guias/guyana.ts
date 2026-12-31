@@ -26,7 +26,10 @@ export const guyana: DestinationGuide = {
   subhead:
     "Selva casi intacta, la catarata de Kaieteur, sabanas con nutrias gigantes y jaguares, y una capital de madera. El país de habla inglesa de Sudamérica.",
 
-  image: null,
+  image: {
+    archivo: "Starboek Market (23132264799).jpg",
+    alt: "El mercado Stabroek de Georgetown, con su torre del reloj.",
+  },
 
   highlights: [
     {

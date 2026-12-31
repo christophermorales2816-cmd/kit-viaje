@@ -26,7 +26,10 @@ export const mauritania: DestinationGuide = {
   subhead:
     "El Sahara del Adrar, las ciudades caravaneras de Chinguetti y Uadane con sus bibliotecas de manuscritos, el Ojo del Sahara y las aves del Banc d'Arguin, donde el desierto llega al mar.",
 
-  image: null,
+  image: {
+    archivo: "مسجد شنقيط التاريخي.jpg",
+    alt: "La mezquita antigua de Chinguetti, con su torre de piedra.",
+  },
 
   highlights: [
     {

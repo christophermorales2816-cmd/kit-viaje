@@ -20,7 +20,10 @@ export const venezuela: DestinationGuide = {
   subhead:
     "Tepuyes, el salto de agua más alto del mundo y un Caribe de cayos casi vacíos. El bolívar tiene dos cotizaciones, pero a un viajero se le cobra en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Roraima3 (79).JPG",
+    alt: "El monte Roraima, con su cima plana, sobre la sabana.",
+  },
 
   highlights: [
     {

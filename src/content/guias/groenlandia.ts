@@ -26,7 +26,10 @@ export const groenlandia: DestinationGuide = {
   subhead:
     "Icebergs del tamaño de edificios, trineos de perros, auroras y sol de medianoche. La isla más grande del mundo, sin rutas entre sus pueblos: se viaja en avión, helicóptero o barco.",
 
-  image: null,
+  image: {
+    archivo: "Tasiilaq, view of the middle of the town.jpg",
+    alt: "Las casas de colores de Tasiilaq, entre montañas y agua.",
+  },
 
   highlights: [
     {

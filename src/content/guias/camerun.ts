@@ -25,7 +25,10 @@ export const camerun: DestinationGuide = {
   subhead:
     "Selva virgen en el Dja, playas y la cascada que cae al mar en Kribi, los reinos y las jefaturas de las tierras altas del Oeste y la música de Duala.",
 
-  image: null,
+  image: {
+    archivo: "Kribi.jpg",
+    alt: "Dos palmeras frente al mar en la playa de Kribi.",
+  },
 
   highlights: [
     {

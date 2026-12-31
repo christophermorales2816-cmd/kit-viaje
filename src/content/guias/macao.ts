@@ -20,7 +20,10 @@ export const macao: DestinationGuide = {
   subhead:
     "Calles empedradas portuguesas con nombres en dos idiomas, la fachada de una iglesia jesuita sobre una escalinata, templos chinos, pasteles de nata y, del otro lado del puente, casinos enormes. Cuatro siglos de mezcla en pocos kilómetros.",
 
-  image: null,
+  image: {
+    archivo: "Vistas de Macao, 2013-08-08, DD 02.jpg",
+    alt: "Los edificios de Macao vistos desde lo alto.",
+  },
 
   highlights: [
     {

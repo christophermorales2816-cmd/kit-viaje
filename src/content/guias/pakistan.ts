@@ -21,7 +21,10 @@ export const pakistan: DestinationGuide = {
   subhead:
     "El Karakórum con el K2 y valles de fortalezas bajo picos de siete mil metros, la mezquita y el fuerte mogol de Lahore, ruinas budistas en Taxila y una de las hospitalidades más famosas del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Badshahi Mosque July 1 2005 pic32 by Ali Imran (1).jpg",
+    alt: "La mezquita Badshahi de Lahore, de piedra roja y cúpulas blancas.",
+  },
 
   highlights: [
     {

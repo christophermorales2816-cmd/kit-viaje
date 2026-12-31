@@ -20,7 +20,10 @@ export const uzbekistan: DestinationGuide = {
   subhead:
     "Las ciudades de la Ruta de la Seda: madrazas de mosaicos azules en Samarcanda, los bazares cubiertos de Bujará y una ciudad entera amurallada en Jiva, unidas por un tren rápido. Plov al mediodía, té en todas partes y el desierto alrededor.",
 
-  image: null,
+  image: {
+    archivo: "Registan 01.jpg",
+    alt: "La plaza del Registán, en Samarcanda, con sus tres madrasas.",
+  },
 
   highlights: [
     {

@@ -22,7 +22,10 @@ export const nuevaZelanda: DestinationGuide = {
   subhead:
     "Los fiordos de Milford Sound, los géiseres y la cultura maorí de Rotorua, los volcanes de Tongariro, el glaciar Franz Josef y la aventura de Queenstown, entre lagos y montañas.",
 
-  image: null,
+  image: {
+    archivo: "MilfordSound.jpg",
+    alt: "El fiordo Milford Sound, con el pico Mitre.",
+  },
 
   highlights: [
     {

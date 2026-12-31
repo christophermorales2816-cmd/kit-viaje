@@ -21,7 +21,10 @@ export const azerbaiyan: DestinationGuide = {
   subhead:
     "Una ciudad vieja amurallada junto a torres de vidrio sobre el Caspio, fuego que sale de la tierra, grabados en piedra de miles de años y pueblos de montaña en el Cáucaso. Y té, a toda hora, con dulce.",
 
-  image: null,
+  image: {
+    archivo: "Vista de Baku, Azerbaiyán, 2016-09-26, DD 138.jpg",
+    alt: "Bakú y el mar Caspio, vistos desde lo alto junto a las vías del funicular.",
+  },
 
   highlights: [
     {

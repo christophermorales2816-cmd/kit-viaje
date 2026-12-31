@@ -20,7 +20,10 @@ export const oman: DestinationGuide = {
   subhead:
     "Fuertes de adobe, montañas con terrazas de rosas, piletas turquesa entre cañones, dunas de arena roja, tortugas en la playa y fiordos con delfines en Musandam. El Golfo más tranquilo y natural, para recorrer en auto.",
 
-  image: null,
+  image: {
+    archivo: "Nizwa (5).jpg",
+    alt: "Las murallas y torres de Nizwa.",
+  },
 
   highlights: [
     {

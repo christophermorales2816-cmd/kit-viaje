@@ -20,7 +20,10 @@ export const mongolia: DestinationGuide = {
   subhead:
     "La estepa hasta el horizonte, dunas en el Gobi, un lago enorme en el norte, cazadores con águilas en el Altái y familias nómadas que reciben en su ger. Uno de los países menos poblados del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Gorkhi-Terelj National Park.jpg",
+    alt: "Un valle verde del parque nacional Gorkhi-Terelj.",
+  },
 
   highlights: [
     {

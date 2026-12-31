@@ -18,7 +18,10 @@ export const uruguay: DestinationGuide = {
   subhead:
     "Un país chico, de costa y de cuatro estaciones de verdad: el verano se va a la playa y el invierno es húmedo y ventoso. Tranquilo, previsible y caro para la región.",
 
-  image: null,
+  image: {
+    archivo: "Casapueblo.JPG",
+    alt: "Casapueblo, un edificio blanco en una ladera de Punta Ballena.",
+  },
 
   highlights: [
     {

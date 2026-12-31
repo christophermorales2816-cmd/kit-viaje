@@ -20,7 +20,10 @@ export const filipinas: DestinationGuide = {
   subhead:
     "Lagunas entre acantilados en Palawan, playas de arena blanca en Boracay, olas en Siargao, las colinas de chocolate de Bohol y terrazas de arroz en la cordillera. Siete mil islas para armar el viaje a medida.",
 
-  image: null,
+  image: {
+    archivo: "Chocolate Hills overview.JPG",
+    alt: "Las Colinas de Chocolate, en Bohol, cubiertas de verde.",
+  },
 
   highlights: [
     {

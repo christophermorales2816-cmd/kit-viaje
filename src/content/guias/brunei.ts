@@ -20,7 +20,10 @@ export const brunei: DestinationGuide = {
   subhead:
     "Mezquitas con cúpulas de oro, una aldea entera sobre pilotes en el río, selva virgen en Borneo con pasarelas sobre los árboles y un ritmo tranquilo. Uno de los países más chicos y menos visitados del Sudeste Asiático.",
 
-  image: null,
+  image: {
+    archivo: "BN-bsb-kampong-ayer.jpg",
+    alt: "Casas de colores sobre pilotes en Kampong Ayer.",
+  },
 
   highlights: [
     {

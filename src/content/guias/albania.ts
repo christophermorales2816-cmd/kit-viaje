@@ -18,7 +18,10 @@ export const albania: DestinationGuide = {
   subhead:
     "Playas de agua turquesa en el Jónico, ciudades otomanas de piedra y montañas salvajes, en uno de los países más baratos de Europa. No es Schengen: efectivo en leks y paciencia en las rutas.",
 
-  image: null,
+  image: {
+    archivo: "Kisha e Thethit - 2018 (8).jpg",
+    alt: "El valle de Theth, con una iglesia pequeña y las montañas detrás.",
+  },
 
   highlights: [
     {

@@ -22,7 +22,10 @@ export const china: DestinationGuide = {
   subhead:
     "La Gran Muralla, la Ciudad Prohibida, los guerreros de terracota, montañas de piedra que salen del río y ciudades del futuro. Un país del tamaño de un continente, con trenes rápidos que lo acortan.",
 
-  image: null,
+  image: {
+    archivo: "Badaling China Great-Wall-of-China-06.jpg",
+    alt: "La Gran Muralla en Badaling, subiendo por una ladera verde.",
+  },
 
   highlights: [
     {
