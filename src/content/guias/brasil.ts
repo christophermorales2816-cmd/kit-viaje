@@ -20,7 +20,10 @@ export const brasil: DestinationGuide = {
   subhead:
     "Un país del tamaño de un continente, con playa, selva y ciudad a horas de vuelo entre sí. Acá el cambio es uno solo: lo que se planifica es cuánto rinde y cuándo ir.",
 
-  image: null,
+  image: {
+    archivo: "Sugarloaf Sunrise 2.jpg",
+    alt: "El Pan de Azúcar y la bahía de Botafogo al amanecer, en Río de Janeiro.",
+  },
 
   highlights: [
     {

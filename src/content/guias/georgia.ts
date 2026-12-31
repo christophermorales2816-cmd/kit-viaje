@@ -22,7 +22,10 @@ export const georgia: DestinationGuide = {
   subhead:
     "Iglesias de piedra en lo alto de las montañas del Cáucaso, una capital de balcones de madera y baños de azufre, vino hecho en vasijas de barro enterradas y una mesa que no se termina nunca. A un día de distancia, nieve y el mar Negro.",
 
-  image: null,
+  image: {
+    archivo: "Georgia Jvari monastery IMG 9345 2070.jpg",
+    alt: "El monasterio de Jvari en lo alto de una colina, cerca de Mtskheta.",
+  },
 
   highlights: [
     {

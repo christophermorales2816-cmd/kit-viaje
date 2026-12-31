@@ -3,6 +3,12 @@ import Image from "next/image";
 import type { FotoDeComida } from "@/content/comidas/fotos";
 import { cn } from "@/lib/utils";
 
+const MINIATURAS = {
+  chica: "srcChica",
+  mediana: "src",
+  grande: "srcGrande",
+} as const;
+
 /**
  * Una foto de Wikimedia Commons, servida desde su CDN (spec, 18.6).
  *
@@ -14,23 +20,26 @@ export function FotoDeComidaImagen({
   alt,
   className,
   prioridad = false,
-  grande = false,
+  tamano = "mediana",
 }: {
   foto: FotoDeComida;
   alt: string;
   className?: string;
   prioridad?: boolean;
-  /** La miniatura de 1920, para un encabezado a todo el ancho. */
-  grande?: boolean;
+  /**
+   * Qué miniatura: la chica (330) para una lista, la mediana (960) para una
+   * tarjeta y la grande (1920) para un encabezado.
+   */
+  tamano?: keyof typeof MINIATURAS;
 }) {
   return (
     <Image
-      src={grande ? foto.srcGrande : foto.src}
+      src={foto[MINIATURAS[tamano]]}
       alt={alt}
       width={foto.ancho}
       height={foto.alto}
       unoptimized
-      priority={prioridad}
+      preload={prioridad}
       className={cn("object-cover", className)}
     />
   );

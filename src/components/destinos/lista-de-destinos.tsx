@@ -1,9 +1,11 @@
 import Link from "next/link";
 
+import { FotoDeComidaImagen } from "@/components/comer/foto-de-comida";
 import {
   rasgoDeLaGuia,
   type GuiasDeUnaZona,
 } from "@/content/guias/continentes";
+import { fotoDeLaGuia } from "@/content/guias/fotos";
 
 /**
  * Las guías de una o varias zonas, en tarjetas (spec, 19.3).
@@ -34,19 +36,39 @@ export function ListaDeDestinos({
           </Titulo>
 
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {guias.map((guia) => (
-              <li key={guia.slug}>
-                <Link
-                  href={`/guia/${guia.slug}`}
-                  className="hover:bg-muted focus-visible:ring-ring/50 flex h-full flex-col gap-1 rounded-xl border p-4 transition-colors outline-none focus-visible:ring-[3px]"
-                >
-                  <span className="font-medium">{guia.country}</span>
-                  <span className="text-muted-foreground text-sm text-pretty">
-                    {rasgoDeLaGuia(guia)}
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {guias.map((guia) => {
+              const foto = fotoDeLaGuia(guia.image);
+
+              return (
+                <li key={guia.slug}>
+                  <Link
+                    href={`/guia/${guia.slug}`}
+                    className="group hover:bg-muted focus-visible:ring-ring/50 flex h-full min-h-24 overflow-hidden rounded-xl border transition-colors outline-none focus-visible:ring-[3px]"
+                  >
+                    {foto && (
+                      // Al costado y no arriba: así una lista con fotos a medio
+                      // completar no deja tarjetas vacías al lado de las altas.
+                      // Sin alt, porque el nombre está al lado; el crédito está
+                      // en la guía, que es adonde lleva.
+                      <span className="bg-muted relative w-28 shrink-0 overflow-hidden">
+                        <FotoDeComidaImagen
+                          foto={foto}
+                          alt=""
+                          tamano="chica"
+                          className="absolute inset-0 h-full w-full transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                        />
+                      </span>
+                    )}
+                    <span className="flex flex-col justify-center gap-1 p-4">
+                      <span className="font-medium">{guia.country}</span>
+                      <span className="text-muted-foreground text-sm text-pretty">
+                        {rasgoDeLaGuia(guia)}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}

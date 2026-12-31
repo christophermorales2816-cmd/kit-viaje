@@ -23,7 +23,10 @@ export const eritrea: DestinationGuide = {
   subhead:
     "Asmara, una ciudad modernista entera a más de dos mil metros, el camino de curvas que baja de la meseta al mar Rojo, la Massawa de piedra de coral y las islas Dahlak.",
 
-  image: null,
+  image: {
+    archivo: "Asmara, 2024.jpg",
+    alt: "Los techos de Asmara, con un minarete y la torre de una iglesia.",
+  },
 
   highlights: [
     {

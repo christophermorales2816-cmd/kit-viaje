@@ -30,12 +30,17 @@ export interface GuideScore {
   rationale: string;
 }
 
+/**
+ * Una foto de Wikimedia Commons (spec, 8.6).
+ *
+ * Solo el archivo y qué se ve: el autor, la licencia y las miniaturas salen de
+ * la API de Commons y quedan en ./fotos.json. Escritos a mano, se copian mal.
+ */
 export interface GuideImage {
-  src: string;
+  /** El nombre del archivo en Commons, sin "File:". */
+  archivo: string;
+  /** Qué se ve, en castellano, para quien no ve la foto. */
   alt: string;
-  /** Atribución al autor. Obligatoria aunque la licencia no la exija. */
-  credit: string;
-  creditUrl: string;
 }
 
 /**
@@ -194,10 +199,9 @@ export interface DestinationGuide {
   subregion: GuideSubregion;
   subhead: string;
   /**
-   * Foto del país, cabecera del bloque informativo — no del hero, que es el
-   * globo (spec, 8.1 y 8.6). null hasta que haya una imagen con licencia libre
-   * y atribución: el bloque abre con su título y nada más, que es preferible a
-   * un placeholder de stock que nadie recuerde reemplazar.
+   * Foto del país: la cabecera de su guía y su tarjeta en /destinos (spec,
+   * 8.6). null hasta que alguien elija una: la página abre con su título y
+   * nada más, que es preferible a una automática que resulte ser un mapa.
    */
   image: GuideImage | null;
   /** Exactamente 4 (spec, 8.3). Lo verifica el test, no el tipo. */

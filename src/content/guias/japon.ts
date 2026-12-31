@@ -18,7 +18,10 @@ export const japon: DestinationGuide = {
   subhead:
     "Templos de madera en Kioto, el tren bala, Tokio de noche, cerezos en primavera y arces rojos en otoño. Un país ordenado, puntual y fácil de recorrer aunque no hables el idioma.",
 
-  image: null,
+  image: {
+    archivo: "Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
+    alt: "El templo Kiyomizu-dera de Kioto, entre arces rojos de otoño.",
+  },
 
   highlights: [
     {

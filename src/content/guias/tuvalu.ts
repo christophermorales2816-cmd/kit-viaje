@@ -21,7 +21,10 @@ export const tuvalu: DestinationGuide = {
   subhead:
     "La pista de aterrizaje que es la plaza de Funafuti, los islotes del área de conservación, las islas de afuera en el barco del gobierno y uno de los países menos visitados del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Tuvalu Funafuti atoll beach.jpg",
+    alt: "La laguna del atolón de Funafuti, con palmeras en la orilla.",
+  },
 
   highlights: [
     {

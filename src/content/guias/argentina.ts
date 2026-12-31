@@ -19,7 +19,10 @@ export const argentina: DestinationGuide = {
     "Un país que va del trópico al hielo y donde el dólar tiene más de un precio. Las dos cosas cambian lo que llevás y lo que gastás.",
 
   // El hero es el globo; esta foto encabeza el bloque informativo (spec, 8.6).
-  image: null,
+  image: {
+    archivo: "Perito Moreno Glacier Patagonia Argentina Luca Galuzzi 2005.JPG",
+    alt: "El frente del glaciar Perito Moreno, con témpanos sobre el lago Argentino.",
+  },
 
   highlights: [
     {

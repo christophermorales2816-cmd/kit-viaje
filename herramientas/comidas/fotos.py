@@ -1,15 +1,21 @@
-"""Genera src/content/comidas/fotos.json con las fotos de Wikimedia Commons.
+"""Genera los fotos.json de "Qué comer" y de las guías con las fotos de
+Wikimedia Commons.
 
 El catálogo de "Qué comer" (spec, 18.6) nombra solo el archivo de cada foto:
 
     foto: "Shoyu_ramen,_at_Kasukabe_Station_(2014.05.05)_1.jpg",
 
+y las guías de los países (spec, 8.6), también:
+
+    image: { archivo: "80 - Machu Picchu - Juin 2009 - edit.jpg", alt: "…" },
+
 Este script le pregunta a la API de Commons, por cada archivo, la dirección de
-dos miniaturas —una para las tarjetas y otra para los encabezados—, su tamaño,
+tres miniaturas —para las listas, las tarjetas y los encabezados—, su tamaño,
 su autor y su licencia, y lo deja en fotos.json. Así el crédito sale de la
 fuente y no de lo que alguien copió a mano.
 
     python3 -I herramientas/comidas/fotos.py src/content/comidas src/content/comidas/fotos.json
+    python3 -I herramientas/comidas/fotos.py src/content/guias src/content/guias/fotos.json
 
 QUÉ ENTRA
 
@@ -26,13 +32,19 @@ PARA ELEGIR UNA FOTO
     python3 -I herramientas/comidas/fotos.py --buscar "takoyaki"
 
 busca el plato en Wikidata y muestra la foto que tiene asignada (P18), que
-suele ser buena. Igual hay que mirarla antes de usarla.
+suele ser buena para un plato. Igual hay que mirarla antes de usarla. Para un
+país no sirve: la de Brasil es un mapa. Ahí conviene buscar en Commons entre
+las destacadas y las de calidad:
+
+    Machu Picchu incategory:"Quality images|Featured pictures on Wikimedia Commons"
 """
 import html
 import json
 import pathlib
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -42,15 +54,20 @@ WIKIDATA = "https://www.wikidata.org/w/api.php"
 # Wikimedia pide que cada cliente se presente: sin esto, la API puede cortar.
 IDENTIFICACION = "kit-viaje/1.0 (https://kit-viaje.vercel.app/que-comer)"
 
-# Las miniaturas: tarjetas y fichas, y el encabezado de cada país. Son anchos
-# estándar de Wikimedia, que ya las tiene generadas.
+# Las miniaturas: las listas, las tarjetas y fichas, y el encabezado de cada
+# país. Son anchos estándar de Wikimedia, que ya las tiene generadas; otro ancho
+# lo rechaza.
+ANCHO_CHICO = 330
 ANCHO = 960
 ANCHO_GRANDE = 1920
 
 # La API acepta hasta cincuenta títulos por pedido.
 POR_PEDIDO = 50
 
-FOTO = re.compile(r'\bfoto:\s*"([^"]+)"')
+# Cuántas veces se insiste cuando Wikimedia pide esperar.
+INTENTOS = 20
+
+FOTO = re.compile(r'\b(?:foto|archivo):\s*"([^"]+)"')
 
 # Lo que no es un catálogo: los tipos, el índice y la lectura de fotos.json,
 # que nombran fotos de ejemplo en sus comentarios.
@@ -68,8 +85,17 @@ def pedir(url, parametros):
     pedido = urllib.request.Request(
         f"{url}?{consulta}", headers={"User-Agent": IDENTIFICACION}
     )
-    with urllib.request.urlopen(pedido, timeout=60) as respuesta:
-        return json.load(respuesta)
+    # Wikimedia frena por IP, y desde una compartida puede frenar el primer
+    # pedido: dice cuánto esperar, y se espera eso.
+    for _ in range(INTENTOS):
+        try:
+            with urllib.request.urlopen(pedido, timeout=60) as respuesta:
+                return json.load(respuesta)
+        except urllib.error.HTTPError as error:
+            if error.code != 429:
+                raise
+            time.sleep(int(error.headers.get("Retry-After") or 10) + 1)
+    sys.exit("Wikimedia sigue frenando los pedidos. Prueba más tarde.")
 
 
 def archivos_del_contenido(carpeta):
@@ -116,12 +142,12 @@ def consultar(archivos, ancho):
     return datos
 
 
-def foto(archivo, chica, grande):
+def foto(archivo, chica, mediana, grande):
     """La entrada de fotos.json de un archivo, o el problema que tiene."""
-    if "missing" in chica or "imageinfo" not in chica:
+    if "missing" in mediana or "imageinfo" not in mediana:
         return None, f"{archivo}: no existe en Commons"
 
-    info = chica["imageinfo"][0]
+    info = mediana["imageinfo"][0]
     meta = info.get("extmetadata", {})
     licencia = texto(meta.get("LicenseShortName", {}).get("value"))
 
@@ -133,6 +159,7 @@ def foto(archivo, chica, grande):
     )
 
     return {
+        "srcChica": chica["imageinfo"][0]["thumburl"],
         "src": info["thumburl"],
         "srcGrande": grande["imageinfo"][0]["thumburl"],
         "ancho": info["thumbwidth"],
@@ -146,13 +173,17 @@ def foto(archivo, chica, grande):
 
 def generar(carpeta, salida):
     archivos = archivos_del_contenido(carpeta)
-    chicas = consultar(archivos, ANCHO)
+    chicas = consultar(archivos, ANCHO_CHICO)
+    medianas = consultar(archivos, ANCHO)
     grandes = consultar(archivos, ANCHO_GRANDE)
 
     fotos, problemas = {}, []
     for archivo in archivos:
         entrada, problema = foto(
-            archivo, chicas.get(archivo, {"missing": True}), grandes.get(archivo, {})
+            archivo,
+            chicas.get(archivo, {}),
+            medianas.get(archivo, {"missing": True}),
+            grandes.get(archivo, {}),
         )
         if problema:
             problemas.append(problema)
