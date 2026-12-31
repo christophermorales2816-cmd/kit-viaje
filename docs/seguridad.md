@@ -33,7 +33,7 @@ Navegador ──(HTML, Server Actions, /api)──> Next.js en Vercel ──(ser
   por el servidor.
 - **Los mapas y las fotos son lo único que el navegador pide afuera**: los
   mosaicos de las guías a CARTO, los del radar y de "Qué comer" a OpenFreeMap,
-  y las fotos de los platos a Wikimedia Commons. Ven la IP de quien mira, como
+  y las fotos de los platos y de los países a Wikimedia Commons. Ven la IP de quien mira, como
   cualquier mapa o imagen en la web, y nada más. A adsb.lol y a Overpass les
   pide solo el servidor, y los extractos de OpenStreetMap los baja un workflow
   de GitHub, una vez por día.

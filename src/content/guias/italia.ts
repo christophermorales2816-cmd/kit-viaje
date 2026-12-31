@@ -19,7 +19,10 @@ export const italia: DestinationGuide = {
   subhead:
     "Arte, historia y comida en cualquier ciudad que elijas, de los Alpes nevados a Sicilia. El verano es caluroso y lleno; el invierno, frío en el norte y suave en el sur.",
 
-  image: null,
+  image: {
+    archivo: "Colosseo 2020.jpg",
+    alt: "El Coliseo de Roma visto desde afuera.",
+  },
 
   highlights: [
     {

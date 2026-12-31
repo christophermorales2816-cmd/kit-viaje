@@ -449,9 +449,17 @@ El puntaje bajo en previsibilidad económica no es un problema de la guía: es e
 
 ### 8.6 Imágenes
 
-La foto del país no va en la bienvenida —ese lugar es del globo (8.1)— sino como cabecera del bloque informativo de la página 2, que es donde le da identidad visual a la lectura. Si más adelante se quiere una foto de fondo en la bienvenida, entra detrás de la banda oscura sin rehacer el layout.
+> **Revisado en diciembre de 2026:** las fotos salen de Wikimedia Commons, como
+> las de los platos (18.6), y no de Unsplash ni Pexels. Empezó con una prueba de
+> diez países; los demás siguen sin foto hasta decidir con ella.
 
-Fuera de lo que este entorno puede hacer: la red saliente del contenedor bloquea los CDN de imágenes, así que las fotos las provee el usuario (Unsplash o Pexels, licencia libre). Requisitos: `alt` descriptivo en español, atribución al autor con link aunque la licencia no la exija, y servidas por `next/image` con `width`/`height` explícitos para no romper el layout al cargar.
+La foto del país no va en la bienvenida —ese lugar es del globo (8.1)— sino como cabecera de su guía, detrás del nombre, y en su tarjeta de `/destinos`. Sin foto, las dos quedan como estaban.
+
+**Por qué Commons y no un banco de fotos.** En un banco, el lugar lo escribe quien sube la foto y nadie lo comprueba. Commons es una wiki: el archivo tiene categorías, descripción y muchas veces coordenadas, y la comunidad marca las destacadas y las de calidad. Un banco queda para lo genérico, como las tarjetas de la portada (19.6).
+
+**Se eligen mirándolas, una por una.** La que Wikidata le asigna al país no sirve sola: la de Brasil es un mapa topográfico, y la de Sierra Leona, otro mapa.
+
+La guía nombra solo el archivo y su `alt`; el autor, la licencia y las miniaturas los trae `herramientas/comidas/fotos.py` a `src/content/guias/fotos.json`. El crédito va debajo de la foto, en la guía: la tarjeta de `/destinos` no lo repite, y lleva a ella.
 
 ### 8.7 Cotizaciones en vivo
 
@@ -2771,9 +2779,10 @@ público, CC0, CC BY o CC BY-SA— y el autor y la licencia al lado de cada una.
 catálogo nombra solo el archivo; `herramientas/comidas/fotos.py` le pregunta a
 Commons las miniaturas, el autor y la licencia, rechaza lo que no sirve y lo
 deja en `fotos.json`, y un test exige que toda foto nombrada haya pasado por
-ahí. Las miniaturas se sirven desde `upload.wikimedia.org`, la CDN de
-Wikimedia: gratis, y sin gastar las optimizaciones de imágenes de Vercel. La
-CSP suma ese dominio solo en `img-src`.
+ahí. Las miniaturas se sirven desde la CDN de Wikimedia (`thumb.wikimedia.org`,
+y `upload.wikimedia.org` para las que no llegan a ese tamaño): gratis, y sin
+gastar las optimizaciones de imágenes de Vercel. La CSP suma esos dominios solo
+en `img-src`.
 
 Sin foto, la tarjeta muestra el nombre como se escribe allá —"ラーメン"—, que
 ayuda a reconocerlo en un menú, en vez de una foto de stock que nadie se acuerda

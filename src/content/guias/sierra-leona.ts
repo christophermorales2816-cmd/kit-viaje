@@ -21,7 +21,10 @@ export const sierraLeona: DestinationGuide = {
   subhead:
     "Playas de arena blanca entre montañas con selva a una hora de Freetown, los chimpancés de Tacugama, las islas Banana, la isla Tiwai y la memoria de la trata en Isla Bunce.",
 
-  image: null,
+  image: {
+    archivo: "Tokeh Beach.jpg",
+    alt: "La playa de Tokeh, con palmeras y sombrillas de paja frente al mar.",
+  },
 
   highlights: [
     {

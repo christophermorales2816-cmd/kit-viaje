@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { CabeceraDeLaGuia } from "@/components/guia/cabecera-de-la-guia";
 import { FactsBoard } from "@/components/guia/facts-board";
 import { GuideHighlights } from "@/components/guia/guide-highlights";
 import { LiveQuotes, LiveQuotesSkeleton } from "@/components/guia/live-quotes";
@@ -101,15 +102,7 @@ export default async function GuidePage({ params }: PageProps<"/guia/[slug]">) {
           {destinos.titulo(continente.nombre)}
         </Link>
 
-        <div className="flex flex-col gap-4">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance md:text-5xl">
-            {guia.country}
-          </h1>
-
-          <p className="text-muted-foreground max-w-2xl text-lg text-pretty">
-            {guia.subhead}
-          </p>
-        </div>
+        <CabeceraDeLaGuia guia={guia} />
 
         <GuideHighlights highlights={guia.highlights} />
       </header>

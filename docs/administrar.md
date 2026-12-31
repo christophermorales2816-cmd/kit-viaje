@@ -285,17 +285,19 @@ Al terminar se actualiza `revisado`; un test falla si un catálogo pasa un año
 sin revisar, como las guías. Las menciones de honor que cerraron ya no se ven
 —se esconden solas—, pero siguen en el archivo hasta que un PR las saque.
 
-**Cuando se suma o se cambia una foto de un plato**, se regenera
-`src/content/comidas/fotos.json`, que no se edita a mano:
+**Cuando se suma o se cambia la foto de un plato o de un país**, se regenera su
+`fotos.json`, que no se edita a mano:
 
 ```bash
 python3 -I herramientas/comidas/fotos.py src/content/comidas src/content/comidas/fotos.json
+python3 -I herramientas/comidas/fotos.py src/content/guias src/content/guias/fotos.json
 npm test
 ```
 
 El script rechaza las fotos sin una licencia libre que admita uso comercial y
-dice cuáles cambiar. Para encontrar una, `--buscar "takoyaki"` muestra la que
-tiene asignada en Wikidata.
+dice cuáles cambiar. Para encontrar la de un plato, `--buscar "takoyaki"`
+muestra la que tiene asignada en Wikidata; la de un país se elige mirando las
+destacadas de Commons (spec, 8.6).
 
 **Cuando termina un trabajo con alguien** (una persona, una agencia, una
 herramienta): sacarle el acceso el mismo día, y si tuvo acceso a una clave,

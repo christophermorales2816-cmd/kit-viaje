@@ -18,7 +18,10 @@ export const peru: DestinationGuide = {
   subhead:
     "Costa desértica, Andes de altura y selva amazónica en el mismo viaje. Lima en agosto y Cusco en agosto piden valijas distintas aunque estén a una hora de vuelo.",
 
-  image: null,
+  image: {
+    archivo: "Machu Picchu, Perú, 2015-07-30, DD 47.JPG",
+    alt: "Las ruinas de Machu Picchu, con sus terrazas verdes y el Huayna Picchu detrás.",
+  },
 
   highlights: [
     {
