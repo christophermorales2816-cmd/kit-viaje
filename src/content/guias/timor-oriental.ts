@@ -20,7 +20,10 @@ export const timorOriental: DestinationGuide = {
   subhead:
     "Uno de los países más jóvenes del mundo: arrecifes de coral entre los más ricos del planeta, montañas de café, una cumbre sagrada para ver el amanecer sobre dos mares y pueblos donde se habla portugués. Casi sin turistas.",
 
-  image: null,
+  image: {
+    archivo: "Baía de Díli, 2018 (07).jpg",
+    alt: "Una playa en la bahía de Dili, en Timor Oriental.",
+  },
 
   highlights: [
     {

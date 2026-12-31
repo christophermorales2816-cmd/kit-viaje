@@ -19,7 +19,10 @@ export const espana: DestinationGuide = {
   subhead:
     "Cuatro climas en un país, el idioma de tu lado y un reloj propio: se almuerza a las tres y se cena pasadas las nueve. En verano el interior quema; en invierno, Canarias sigue en primavera.",
 
-  image: null,
+  image: {
+    archivo: "Panorámica Otoño Alcázar de Segovia.jpg",
+    alt: "El Alcázar de Segovia en otoño, sobre un cerro con árboles.",
+  },
 
   highlights: [
     {

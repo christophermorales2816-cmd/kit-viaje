@@ -20,7 +20,10 @@ export const tonga: DestinationGuide = {
   subhead:
     "Las ballenas jorobadas de Vava'u, las islas vacías de Ha'apai, el trilito de Ha'amonga, los acantilados de 'Eua y un reino donde el domingo todo se detiene.",
 
-  image: null,
+  image: {
+    archivo: "Haʻamonga.jpg",
+    alt: "El Haʻamonga ʻa Maui, un arco hecho con tres piedras enormes.",
+  },
 
   highlights: [
     {

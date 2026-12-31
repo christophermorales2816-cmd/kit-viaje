@@ -24,7 +24,10 @@ export const botsuana: DestinationGuide = {
   subhead:
     "El delta del Okavango en mokoro, los elefantes del Chobe, los salares de Makgadikgadi y el Kalahari. Safaris con pocos vehículos alrededor, en un invierno seco de noches frías.",
 
-  image: null,
+  image: {
+    archivo: "Gnus zebras chobe national park.jpg",
+    alt: "Ñus y cebras junto al agua en el parque nacional Chobe.",
+  },
 
   highlights: [
     {

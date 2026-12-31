@@ -21,7 +21,10 @@ export const kazajistan: DestinationGuide = {
   subhead:
     "Montañas nevadas sobre Almaty, lagos turquesa entre abetos, un cañón de piedra roja en plena estepa y una capital nueva que sale del horizonte. El país sin salida al mar más grande del mundo, del Tian Shan al Caspio.",
 
-  image: null,
+  image: {
+    archivo: "Charyn Canyon, Kazakhstan 03.jpg",
+    alt: "El cañón de Charyn, con paredes de roca rojiza y un camino en el fondo.",
+  },
 
   highlights: [
     {

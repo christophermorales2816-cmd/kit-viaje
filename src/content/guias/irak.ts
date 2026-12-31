@@ -21,7 +21,10 @@ export const irak: DestinationGuide = {
   subhead:
     "La tierra entre dos ríos: Babilonia, el zigurat de Ur, las marismas de los árabes de los pantanos, las ciudades santas de Nayaf y Kerbala, y la ciudadela de Erbil, habitada desde hace milenios.",
 
-  image: null,
+  image: {
+    archivo: "Hawler Castle.jpg",
+    alt: "La ciudadela de Erbil vista desde el aire, en medio de la ciudad.",
+  },
 
   highlights: [
     {

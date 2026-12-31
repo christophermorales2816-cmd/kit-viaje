@@ -30,7 +30,10 @@ export const belice: DestinationGuide = {
   subhead:
     "La segunda barrera de coral más grande del mundo, cayos de agua turquesa, ruinas mayas en la selva y cuevas sagradas. Calor todo el año, con temporada de lluvias.",
 
-  image: null,
+  image: {
+    archivo: "Xunantunich Belize 1 19.jpg",
+    alt: "La pirámide de El Castillo en las ruinas mayas de Xunantunich.",
+  },
 
   highlights: [
     {

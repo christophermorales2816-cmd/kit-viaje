@@ -21,7 +21,10 @@ export const kiribati: DestinationGuide = {
   subhead:
     "Los restos de la batalla de Tarawa, los pueblos y las maneaba de las islas Gilbert, la pesca con mosca y las aves de Kiritimati, y el primer amanecer del mundo.",
 
-  image: null,
+  image: {
+    archivo: "South Tarawa from the air.jpg",
+    alt: "Tarawa Sur desde el aire: una franja de palmeras entre la laguna y el mar.",
+  },
 
   highlights: [
     {

@@ -450,8 +450,9 @@ El puntaje bajo en previsibilidad económica no es un problema de la guía: es e
 ### 8.6 Imágenes
 
 > **Revisado en diciembre de 2026:** las fotos salen de Wikimedia Commons, como
-> las de los platos (18.6), y no de Unsplash ni Pexels. Empezó con una prueba de
-> diez países; los demás siguen sin foto hasta decidir con ella.
+> las de los platos (18.6), y no de Unsplash ni Pexels. Las 187 guías
+> tienen la suya. El velo de la cabecera está medido con una foto toda blanca,
+> el peor caso, así que cambiar una foto no obliga a medir el contraste de nuevo.
 
 La foto del país no va en la bienvenida —ese lugar es del globo (8.1)— sino como cabecera de su guía, detrás del nombre, y en su tarjeta de `/destinos`. Sin foto, las dos quedan como estaban.
 

@@ -22,7 +22,10 @@ export const israelYPalestina: DestinationGuide = {
   subhead:
     "La Ciudad Vieja de Jerusalén, Belén y Nazaret, el mar Muerto en el punto más bajo de la Tierra, la playa de Tel Aviv y el desierto del Néguev hasta el mar Rojo. Una tierra chica con tres religiones y miles de años de historia.",
 
-  image: null,
+  image: {
+    archivo: "Jerusalem-2013(2)-Aerial-Temple Mount-(south exposure).jpg",
+    alt: "La Ciudad Vieja de Jerusalén desde el aire, con la Cúpula de la Roca.",
+  },
 
   highlights: [
     {

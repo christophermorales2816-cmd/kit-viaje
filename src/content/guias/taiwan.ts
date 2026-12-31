@@ -20,7 +20,10 @@ export const taiwan: DestinationGuide = {
   subhead:
     "Mercados nocturnos en cada ciudad, templos llenos de incienso, una garganta de mármol entre montañas, el lago del Sol y la Luna, té en las colinas y el tren de alta velocidad que une la isla de punta a punta.",
 
-  image: null,
+  image: {
+    archivo: "Chiang Kai-shek memorial amk.jpg",
+    alt: "El Salón Conmemorativo de Chiang Kai-shek, en Taipéi.",
+  },
 
   highlights: [
     {

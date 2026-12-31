@@ -19,7 +19,10 @@ export const guatemala: DestinationGuide = {
   subhead:
     "Volcanes, lagos y la cultura maya viva en un país chico. El altiplano es templado de día y frío de madrugada; Tikal y el Caribe son selva y calor.",
 
-  image: null,
+  image: {
+    archivo: "Santa Catalina Arch - Antigua Guatemala Feb 2020.jpg",
+    alt: "El arco de Santa Catalina, en Antigua Guatemala, con un volcán detrás.",
+  },
 
   highlights: [
     {

@@ -21,7 +21,10 @@ export const tailandia: DestinationGuide = {
   subhead:
     "Templos dorados en Bangkok, playas de agua turquesa entre acantilados, el norte de montañas y mercados nocturnos, y una de las mejores comidas callejeras del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Chiang Rai - Wat Rong Khun วัดร่องขุ่น (2026) - img 11.jpg",
+    alt: "El templo blanco Wat Rong Khun de Chiang Rai, reflejado en un estanque.",
+  },
 
   highlights: [
     {

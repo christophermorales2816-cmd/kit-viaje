@@ -23,7 +23,10 @@ export const bermudas: DestinationGuide = {
   subhead:
     "Playas de arena rosa, casas pastel con techos blancos y un pueblo colonial patrimonio de la humanidad, en medio del Atlántico. No es el Caribe: en invierno refresca.",
 
-  image: null,
+  image: {
+    archivo: "Horseshoebay.Bermuda.JPG",
+    alt: "La playa de Horseshoe Bay, con arena clara y mar azul.",
+  },
 
   highlights: [
     {

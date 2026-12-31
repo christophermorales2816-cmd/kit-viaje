@@ -25,7 +25,10 @@ export const republicaDemocraticaDelCongo: DestinationGuide = {
   subhead:
     "El río Congo frente a Kinshasa, la rumba en vivo, los bonobos de Lola ya Bonobo, las cataratas de Zongo y el camino al Atlántico. Casi todo se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Lava Lake Nyiragongo 2.jpg",
+    alt: "El lago de lava del volcán Nyiragongo.",
+  },
 
   highlights: [
     {

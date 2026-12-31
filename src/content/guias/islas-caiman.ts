@@ -22,7 +22,10 @@ export const islasCaiman: DestinationGuide = {
   subhead:
     "Seven Mile Beach, mantarrayas en un banco de arena en medio del mar y paredes de coral que caen a pique. Tres islas: una animada y dos casi vacías.",
 
-  image: null,
+  image: {
+    archivo: "Resorts on Seven Mile Beach, Grand Cayman.jpg",
+    alt: "La playa de Seven Mile Beach, con arena blanca y mar turquesa.",
+  },
 
   highlights: [
     {

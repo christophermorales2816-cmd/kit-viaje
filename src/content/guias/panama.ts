@@ -18,7 +18,10 @@ export const panama: DestinationGuide = {
   subhead:
     "Una capital de rascacielos junto al canal, islas en el Caribe y en el Pacífico, y café en las tierras altas. Se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Panama Canal Gatun Locks.jpg",
+    alt: "Las esclusas de Gatún, en el canal de Panamá, vistas desde arriba.",
+  },
 
   highlights: [
     {

@@ -21,7 +21,10 @@ export const nauru: DestinationGuide = {
   subhead:
     "Una isla que se rodea en media hora, la meseta de pináculos que dejó el fosfato, los cañones japoneses de Command Ridge y la bahía de Anibare, en el tercer país más chico del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Aerial view of Nauru.jpg",
+    alt: "La isla de Nauru entera, desde el aire.",
+  },
 
   highlights: [
     {

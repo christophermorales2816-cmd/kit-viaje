@@ -23,7 +23,10 @@ export const angola: DestinationGuide = {
   subhead:
     "La bahía de Luanda, las cataratas de Kalandula, la ruta en zigzag de la Serra da Leba y el desierto de Namibe, donde crecen plantas de mil años. Se habla portugués.",
 
-  image: null,
+  image: {
+    archivo: "Kalandula Falls C.jpg",
+    alt: "Las cataratas de Kalandula, con el agua cayendo entre la selva.",
+  },
 
   highlights: [
     {

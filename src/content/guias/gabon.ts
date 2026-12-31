@@ -20,7 +20,10 @@ export const gabon: DestinationGuide = {
   subhead:
     "Selva sobre el ecuador, elefantes en la playa de Loango, mandriles en la Lopé, ballenas y tortugas frente a la costa y un tren que cruza la selva hasta Franceville.",
 
-  image: null,
+  image: {
+    archivo: "Les falaises d'Oyane.jpg",
+    alt: "Sabana y bosque en los acantilados de Oyane, en Gabón, desde el aire.",
+  },
 
   highlights: [
     {

@@ -19,7 +19,10 @@ export const islandia: DestinationGuide = {
   subhead:
     "Glaciares, volcanes, cascadas y aguas termales en una isla en medio del Atlántico Norte. Menos fría de lo que su nombre promete y mucho más cambiante: capas impermeables todo el año.",
 
-  image: null,
+  image: {
+    archivo: "Kirkjufell, Iceland (Unsplash LoKG7kKx7Zc).jpg",
+    alt: "La montaña Kirkjufell y sus cascadas, en Islandia.",
+  },
 
   highlights: [
     {

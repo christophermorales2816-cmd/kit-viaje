@@ -22,7 +22,10 @@ export const barbados: DestinationGuide = {
   subhead:
     "Playas de mar calmo al oeste, olas del Atlántico al este, ron, críquet y el pescado volador. Una isla chica, de clima parejo todo el año.",
 
-  image: null,
+  image: {
+    archivo: "Bathsheba, Barbados 08.jpg",
+    alt: "La costa de Bathsheba, con olas, palmeras y colinas verdes.",
+  },
 
   highlights: [
     {

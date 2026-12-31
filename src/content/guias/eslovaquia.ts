@@ -18,7 +18,10 @@ export const eslovaquia: DestinationGuide = {
   subhead:
     "Castillos por todos lados, los Tatras, gargantas con escaleras y una capital chica a una hora de Viena. Veranos calurosos en el llano, inviernos con nieve en la montaña.",
 
-  image: null,
+  image: {
+    archivo: "Bojnice Castle Slovakia.jpg",
+    alt: "El castillo de Bojnice, con torres puntiagudas, entre los árboles.",
+  },
 
   highlights: [
     {

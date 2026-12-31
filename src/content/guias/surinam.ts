@@ -20,7 +20,10 @@ export const surinam: DestinationGuide = {
   subhead:
     "Una capital colonial de madera, la mezcla de culturas más grande de Sudamérica y una selva que cubre casi todo el país, con pueblos cimarrones sobre los ríos.",
 
-  image: null,
+  image: {
+    archivo: "Voltzberg Mountain top.jpg",
+    alt: "El Voltzberg, una cúpula de granito sobre la selva de Surinam.",
+  },
 
   highlights: [
     {

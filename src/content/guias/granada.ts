@@ -20,7 +20,10 @@ export const granada: DestinationGuide = {
   subhead:
     "La isla de las especias: nuez moscada, cacao, la playa de Grand Anse y un bosque de montaña con un lago en un cráter. Al sur del Caribe, con Carriacou al lado.",
 
-  image: null,
+  image: {
+    archivo: "Grenada - St. George.jpg",
+    alt: "La ciudad de Saint George's, con casas en la ladera y el mar detrás.",
+  },
 
   highlights: [
     {

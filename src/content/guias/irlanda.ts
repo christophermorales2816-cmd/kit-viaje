@@ -19,7 +19,10 @@ export const irlanda: DestinationGuide = {
   subhead:
     "Acantilados sobre el Atlántico, pueblos con pubs y música en vivo, y un verde que no se parece a ningún otro. Nunca hace mucho frío ni mucho calor: lo que manda es la lluvia.",
 
-  image: null,
+  image: {
+    archivo: "Ireland Cliffs of Moher BW 2025-09-11 14-27-51.jpg",
+    alt: "Los acantilados de Moher, con la torre de O'Brien en lo alto.",
+  },
 
   highlights: [
     {

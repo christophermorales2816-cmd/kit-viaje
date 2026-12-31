@@ -19,7 +19,10 @@ export const francia: DestinationGuide = {
   subhead:
     "París, el Mediterráneo, los Alpes y las regiones del vino, cada uno con su clima. Llueve poco pero seguido, se come bien en cualquier rincón y casi todo se reserva antes.",
 
-  image: null,
+  image: {
+    archivo: "Mont St Michel 3, Brittany, France - July 2011.jpg",
+    alt: "La abadía del Mont Saint-Michel sobre su isla de roca.",
+  },
 
   highlights: [
     {

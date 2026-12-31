@@ -24,7 +24,10 @@ export const guineaBisau: DestinationGuide = {
   subhead:
     "El archipiélago de las Bijagós, con playas vacías, hipopótamos que nadan en el mar y tortugas que desovan en Poilão, la fortaleza de Cacheu y la Bolama colonial que se lleva la selva.",
 
-  image: null,
+  image: {
+    archivo: "Paisagem em Varela, Guiné.jpg",
+    alt: "Un sendero entre palmeras en Varela, Guinea-Bisáu.",
+  },
 
   highlights: [
     {

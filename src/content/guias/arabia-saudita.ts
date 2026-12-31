@@ -20,7 +20,10 @@ export const arabiaSaudita: DestinationGuide = {
   subhead:
     "Tumbas talladas en la roca en el desierto de AlUla, el barro y los rascacielos de Riad, el casco antiguo de Yeda sobre el mar Rojo y montañas verdes en el sur. Un país que se abrió al turismo hace pocos años.",
 
-  image: null,
+  image: {
+    archivo: "Mada'in Saleh 2017.jpg",
+    alt: "Una tumba tallada en una sola roca, en el desierto de Hegra.",
+  },
 
   highlights: [
     {

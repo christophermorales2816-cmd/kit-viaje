@@ -21,7 +21,10 @@ export const turkmenistan: DestinationGuide = {
   subhead:
     "Un cráter de gas que arde en medio del desierto, una capital de mármol blanco, las ruinas de Merv y Konye-Urgench en la ruta de la seda y la costa del Caspio. Uno de los países menos visitados del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Darvasa gas crater panorama.jpg",
+    alt: "El cráter de gas de Darvaza, encendido en el desierto de Turkmenistán.",
+  },
 
   highlights: [
     {

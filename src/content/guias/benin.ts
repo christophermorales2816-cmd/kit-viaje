@@ -22,7 +22,10 @@ export const benin: DestinationGuide = {
   subhead:
     "La cuna del vudú: el templo de las pitones y la ruta de los esclavos de Ouidah, los palacios de los reyes de Dahomey en Abomey, Ganvié sobre el lago Nokoué y la Porto Novo afrobrasileña.",
 
-  image: null,
+  image: {
+    archivo: "Ganvie2.jpg",
+    alt: "Casas de madera y paja sobre el agua, en Ganvié.",
+  },
 
   highlights: [
     {

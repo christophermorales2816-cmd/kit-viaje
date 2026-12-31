@@ -19,7 +19,10 @@ export const kuwait: DestinationGuide = {
   subhead:
     "Las Torres de Kuwait sobre el Golfo, un zoco antiguo en el centro, una isla con ruinas griegas a una hora de lancha y centros comerciales enormes para escapar del calor. Un país chico, rico y de veranos extremos.",
 
-  image: null,
+  image: {
+    archivo: "Kuwait towers.jpg",
+    alt: "La Ciudad de Kuwait y su costa, con las Torres de Kuwait a lo lejos.",
+  },
 
   highlights: [
     {

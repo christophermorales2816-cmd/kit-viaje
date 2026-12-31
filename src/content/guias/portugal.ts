@@ -19,7 +19,10 @@ export const portugal: DestinationGuide = {
   subhead:
     "Un país chico y sin apuro sobre el Atlántico, con ciudades en cuesta, buena comida accesible e islas volcánicas en pleno océano. El clima es suave; el calzado es lo que importa.",
 
-  image: null,
+  image: {
+    archivo: "Puente Don Luis I, Oporto, Portugal, 2012-05-09, DD 02.JPG",
+    alt: "El puente Don Luis I de Oporto, sobre el río Duero.",
+  },
 
   highlights: [
     {

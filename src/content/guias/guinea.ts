@@ -20,7 +20,10 @@ export const guinea: DestinationGuide = {
   subhead:
     "La meseta del Futa Yalón, con cañones, cascadas y pueblos peúl para caminar varios días, las islas de Los frente a Conakri y noches frescas en la temporada seca.",
 
-  image: null,
+  image: {
+    archivo: "Sentier pour la plage de Tayaki.jpg",
+    alt: "Un camino hacia la playa, con palmeras al fondo, en Guinea.",
+  },
 
   highlights: [
     {

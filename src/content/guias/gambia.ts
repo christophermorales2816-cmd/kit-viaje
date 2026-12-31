@@ -22,7 +22,10 @@ export const gambia: DestinationGuide = {
   subhead:
     "Playas de arena dorada en la costa, el río Gambia en piragua entre manglares y aves, la isla de Kunta Kinteh y los círculos de piedra de Wassu. El país más chico de África continental.",
 
-  image: null,
+  image: {
+    archivo: "Banjul Gambia skyline.jpg",
+    alt: "Los techos de Banjul, con los minaretes de una mezquita y el agua al fondo.",
+  },
 
   highlights: [
     {

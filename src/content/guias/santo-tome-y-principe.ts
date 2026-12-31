@@ -23,7 +23,10 @@ export const santoTomeYPrincipe: DestinationGuide = {
   subhead:
     "Las roças del cacao, la selva del Parque Obô, el Pico Cão Grande, las playas de Príncipe y la línea del ecuador en el Ilhéu das Rolas. Dos islas en el golfo de Guinea, a ritmo leve-leve.",
 
-  image: null,
+  image: {
+    archivo: "Pico Cão Grande.jpg",
+    alt: "El Pico Cão Grande sobre la selva de Santo Tomé.",
+  },
 
   highlights: [
     {

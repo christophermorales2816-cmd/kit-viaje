@@ -21,7 +21,10 @@ export const laos: DestinationGuide = {
   subhead:
     "Monjes de túnica naranja al amanecer en Luang Prabang, cascadas turquesa, el Mekong lento, montañas de piedra caliza y la misteriosa Llanura de las Jarras. El país más tranquilo de la región.",
 
-  image: null,
+  image: {
+    archivo: "Wat Xieng Thong Laos I.jpg",
+    alt: "El templo Wat Xieng Thong, en Luang Prabang, con sus techos en capas.",
+  },
 
   highlights: [
     {

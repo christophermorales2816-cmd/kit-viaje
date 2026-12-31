@@ -20,7 +20,10 @@ export const butan: DestinationGuide = {
   subhead:
     "Fortalezas monasterio en valles del Himalaya, un templo colgado de un acantilado, banderas de oración en cada paso de montaña y un país que mide su progreso por la felicidad. Pocos visitantes, a propósito.",
 
-  image: null,
+  image: {
+    archivo: "Paro Taktsang, Bhutan (edited).jpg",
+    alt: "El monasterio Nido del Tigre pegado a un acantilado, sobre un valle con bosque.",
+  },
 
   highlights: [
     {

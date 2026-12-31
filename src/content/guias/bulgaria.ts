@@ -19,7 +19,10 @@ export const bulgaria: DestinationGuide = {
   subhead:
     "Monasterios en la montaña, ciudades con miles de años de historia, el mar Negro y el valle de las Rosas, a precios de los más bajos de la Unión Europea. Veranos calurosos, inviernos con nieve.",
 
-  image: null,
+  image: {
+    archivo: "Rila Monastery, August 2013.jpg",
+    alt: "El patio del monasterio de Rila, con arcos a rayas y montañas detrás.",
+  },
 
   highlights: [
     {

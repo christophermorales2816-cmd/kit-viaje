@@ -18,7 +18,10 @@ export const elSalvador: DestinationGuide = {
   subhead:
     "El país más chico del continente, con playas de surf, volcanes y pueblos de montaña a una o dos horas entre sí. Se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Green Izalco Volcano.JPG",
+    alt: "El volcán Izalco asomando sobre las nubes, detrás de los árboles.",
+  },
 
   highlights: [
     {

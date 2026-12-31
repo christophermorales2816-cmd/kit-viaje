@@ -19,7 +19,10 @@ export const moldavia: DestinationGuide = {
   subhead:
     "Bodegas subterráneas de kilómetros, un monasterio excavado en la roca sobre un río y una capital de parques. Inviernos fríos, veranos calurosos y uno de los países menos visitados de Europa.",
 
-  image: null,
+  image: {
+    archivo: "Сорокская крепость Cetatea Soroca Soroca Fortress (44738809521).jpg",
+    alt: "La fortaleza de Soroca, con sus torres redondas.",
+  },
 
   highlights: [
     {

@@ -18,7 +18,10 @@ export const dinamarca: DestinationGuide = {
   subhead:
     "Copenhague, castillos, costas de dunas y una capital hecha para la bicicleta. Gris, ventoso y fresco buena parte del año: capas, algo impermeable y la tarjeta.",
 
-  image: null,
+  image: {
+    archivo: "Nyhavn Copenhagen 2.jpg",
+    alt: "Las casas de colores y los barcos de madera del canal de Nyhavn, en Copenhague.",
+  },
 
   highlights: [
     {

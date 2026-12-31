@@ -22,7 +22,10 @@ export const sudafrica: DestinationGuide = {
   subhead:
     "La montaña de la Mesa, los viñedos de Stellenbosch, ballenas desde la costa, la Ruta Jardín y los Big Five en el Kruger. Safari, mar y montaña en un mismo viaje, con las estaciones al revés que en el norte.",
 
-  image: null,
+  image: {
+    archivo: "Table Mountain DanieVDM.jpg",
+    alt: "La montaña de la Mesa vista desde una playa al otro lado de la bahía.",
+  },
 
   highlights: [
     {

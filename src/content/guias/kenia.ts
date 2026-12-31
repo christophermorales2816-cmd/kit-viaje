@@ -24,7 +24,10 @@ export const kenia: DestinationGuide = {
   subhead:
     "Safaris en el Maasai Mara y Amboseli, el Kilimanjaro de fondo, los lagos del Valle del Rift y las playas del Índico en Diani y Watamu. Sobre el ecuador, pero con noches frescas.",
 
-  image: null,
+  image: {
+    archivo: "Elephants Kili 2.jpg",
+    alt: "Elefantes en Kenia, con el Kilimanjaro al fondo.",
+  },
 
   highlights: [
     {

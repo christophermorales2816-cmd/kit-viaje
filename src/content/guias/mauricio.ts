@@ -23,7 +23,10 @@ export const mauricio: DestinationGuide = {
   subhead:
     "Lagunas turquesas protegidas por el arrecife, la montaña de Le Morne, la tierra de colores de Chamarel y una cocina que mezcla India, África, China y Francia. Una isla chica en el Índico.",
 
-  image: null,
+  image: {
+    archivo: "Seven Coloured Earths Geopark in Chamarel, Mauritius (53697998768).jpg",
+    alt: "Las tierras de siete colores de Chamarel, frente al bosque.",
+  },
 
   highlights: [
     {

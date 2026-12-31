@@ -19,7 +19,10 @@ export const malta: DestinationGuide = {
   subhead:
     "Un archipiélago en medio del Mediterráneo, con templos más antiguos que las pirámides, ciudades de caballeros y agua transparente. Verano largo y seco, invierno suave, y enchufe británico.",
 
-  image: null,
+  image: {
+    archivo: "Malta, 2010 - panoramio - Bengt Nyman (23).jpg",
+    alt: "La Valeta vista desde el mar, con su cúpula y su campanario.",
+  },
 
   highlights: [
     {

@@ -21,7 +21,10 @@ export const emiratosArabesUnidos: DestinationGuide = {
   subhead:
     "Los rascacielos de Dubái, la Gran Mezquita blanca de Abu Dabi, dunas rojas a una hora de la ciudad, oasis de palmeras y montañas sobre el golfo de Omán. Un país nuevo, de lujo y de contrastes, con calor extremo en verano.",
 
-  image: null,
+  image: {
+    archivo: "Dubai skyline 2015 (crop).jpg",
+    alt: "Los rascacielos de Dubái, con el Burj Khalifa por encima de todos.",
+  },
 
   highlights: [
     {

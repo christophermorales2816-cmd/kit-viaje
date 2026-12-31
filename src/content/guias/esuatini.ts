@@ -22,7 +22,10 @@ export const esuatini: DestinationGuide = {
   subhead:
     "Rinocerontes en Hlane y Mkhaya, el santuario de Mlilwane, las montañas de Malolotja y las ceremonias reales de Lobamba. Un reino chico entre Sudáfrica y Mozambique, con tres climas en pocos kilómetros.",
 
-  image: null,
+  image: {
+    archivo: "Zabras in Mlilwane Wildlife Sanctuary.jpg",
+    alt: "Cebras en el santuario de fauna de Mlilwane, en Esuatini.",
+  },
 
   highlights: [
     {

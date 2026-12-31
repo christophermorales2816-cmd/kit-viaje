@@ -24,7 +24,10 @@ export const chad: DestinationGuide = {
   subhead:
     "Los elefantes de Zakouma, las montañas de granito del Guéra, el lago Fitri y la sabana del sur. Un país casi sin turistas, entre el Sahel y la sabana.",
 
-  image: null,
+  image: {
+    archivo: "Ounianga Serir.jpg",
+    alt: "Uno de los lagos de Ounianga, entre arena y acantilados, en el Sahara.",
+  },
 
   highlights: [
     {

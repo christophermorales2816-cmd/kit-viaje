@@ -24,7 +24,10 @@ export const costaDeMarfil: DestinationGuide = {
   subhead:
     "Las lagunas y los rascacielos de Abiyán, la vieja capital colonial de Grand-Bassam, las playas de Assinie y la basílica de Yamusukro. Calor húmedo todo el año y la comida de los maquis.",
 
-  image: null,
+  image: {
+    archivo: "Plateau 2010, Abidjan.jpg",
+    alt: "Los edificios del centro de Abiyán frente a la laguna.",
+  },
 
   highlights: [
     {

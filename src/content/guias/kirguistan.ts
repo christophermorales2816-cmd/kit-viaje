@@ -21,7 +21,10 @@ export const kirguistan: DestinationGuide = {
   subhead:
     "Montañas del Tian Shan casi sin gente, un lago enorme que no se congela, yurtas en pasturas a tres mil metros y caballos para recorrerlas. Un país nómada, barato y hecho para caminar.",
 
-  image: null,
+  image: {
+    archivo: "Каратал-Жапырыкский государственный заповедник 03.jpg",
+    alt: "Un lago azul entre lomas secas en la reserva Karatal-Japyryk.",
+  },
 
   highlights: [
     {

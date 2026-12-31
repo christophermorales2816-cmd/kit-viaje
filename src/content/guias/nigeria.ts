@@ -23,7 +23,10 @@ export const nigeria: DestinationGuide = {
   subhead:
     "Lagos, la ciudad de la música y de Nollywood, el bosque sagrado de Osun en Osogbo, los bronces del reino de Benín y la meseta fresca de Obudu. Calor húmedo todo el año en el sur.",
 
-  image: null,
+  image: {
+    archivo: "Aso Rock as seen from the IBB golf course in Abuja, Nigeria.jpg",
+    alt: "La roca Aso, en Abuja, detrás de un campo con árboles.",
+  },
 
   highlights: [
     {

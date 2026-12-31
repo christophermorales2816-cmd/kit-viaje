@@ -21,7 +21,10 @@ export const india: DestinationGuide = {
   subhead:
     "El Taj Mahal, los fuertes y palacios del Rajastán, los ghats de Benarés sobre el Ganges, las playas de Goa, los canales de Kerala y los monasterios del Himalaya. Un país enorme, intenso y distinto en cada región.",
 
-  image: null,
+  image: {
+    archivo: "Taj Mahal (Edited).jpeg",
+    alt: "El Taj Mahal al fondo de su jardín.",
+  },
 
   highlights: [
     {

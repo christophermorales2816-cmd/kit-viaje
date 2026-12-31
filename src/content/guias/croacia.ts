@@ -19,7 +19,10 @@ export const croacia: DestinationGuide = {
   subhead:
     "El Adriático más transparente, ciudades de piedra sobre el mar y lagos escalonados en la montaña. Verano seco y caluroso en la costa; inviernos fríos, con nieve, en el interior.",
 
-  image: null,
+  image: {
+    archivo: "The walls of the fortress and View of the old city. panorama.jpg",
+    alt: "La ciudad amurallada de Dubrovnik, con techos rojos, vista desde arriba.",
+  },
 
   highlights: [
     {

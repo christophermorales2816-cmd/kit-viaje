@@ -19,7 +19,10 @@ export const finlandia: DestinationGuide = {
   subhead:
     "Helsinki sobre el mar, miles de lagos, saunas por todos lados y la Laponia ártica, con nieve segura y auroras. Del sur templado en verano al frío extremo del norte en invierno.",
 
-  image: null,
+  image: {
+    archivo: "Suomenlinna.jpg",
+    alt: "Las murallas de la fortaleza de Suomenlinna, junto al mar.",
+  },
 
   highlights: [
     {

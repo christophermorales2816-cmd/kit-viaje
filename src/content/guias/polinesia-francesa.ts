@@ -21,7 +21,10 @@ export const polinesiaFrancesa: DestinationGuide = {
   subhead:
     "Las lagunas de Bora Bora y Moorea, los atolones de Rangiroa y Fakarava con sus tiburones, la Raiatea sagrada, la vainilla de Taha'a y los valles de las Marquesas.",
 
-  image: null,
+  image: {
+    archivo: "Borabora-2.jpg",
+    alt: "El monte Otemanu y la laguna de Bora Bora.",
+  },
 
   highlights: [
     {

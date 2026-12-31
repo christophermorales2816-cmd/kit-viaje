@@ -18,7 +18,10 @@ export const costaRica: DestinationGuide = {
   subhead:
     "Volcanes, bosque nuboso y dos costas que no comparten temporada. Naturaleza bien cuidada y bien organizada, al precio más alto de Centroamérica.",
 
-  image: null,
+  image: {
+    archivo: "Arenal volcano (70785p) (cropped).jpg",
+    alt: "El volcán Arenal, con su forma de cono, sobre la selva.",
+  },
 
   highlights: [
     {

@@ -19,7 +19,10 @@ export const lituania: DestinationGuide = {
   subhead:
     "Vilna barroca, un castillo en un lago, dunas enormes junto al Báltico y una colina con más de cien mil cruces. Inviernos bajo cero y veranos templados con días largos.",
 
-  image: null,
+  image: {
+    archivo: "Trakai Island Castle, 2007.jpg",
+    alt: "El castillo de Trakai, de ladrillo rojo, a orillas del lago.",
+  },
 
   highlights: [
     {

@@ -18,7 +18,10 @@ export const republicaDominicana: DestinationGuide = {
   subhead:
     "Playas de todo incluido, la ciudad colonial más antigua de América y montañas con madrugadas frías. Caribe todo el año, con su temporada de huracanes.",
 
-  image: null,
+  image: {
+    archivo: "Saona-playa.JPG",
+    alt: "Una playa con palmeras en la isla Saona.",
+  },
 
   highlights: [
     {

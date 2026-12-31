@@ -20,7 +20,10 @@ export const catar: DestinationGuide = {
   subhead:
     "El Museo de Arte Islámico sobre la bahía, el Souq Waqif de noche, rascacielos en West Bay, dunas que llegan al mar en el sur y el fuerte de Al Zubarah. Una península chica, moderna y ordenada, que muchos conocen en una escala larga.",
 
-  image: null,
+  image: {
+    archivo: "Doha skyline in the morning (12544910974).jpg",
+    alt: "Los rascacielos de Doha vistos desde el mar.",
+  },
 
   highlights: [
     {

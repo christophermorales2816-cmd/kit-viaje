@@ -18,7 +18,10 @@ export const paraguay: DestinationGuide = {
   subhead:
     "Calor, ríos y misiones jesuíticas, en el país más barato del Cono Sur. Seis meses al año la máxima pasa los treinta grados, y eso define todo lo demás.",
 
-  image: null,
+  image: {
+    archivo: "J37 730 Jesús de Tavarangüe, colegio.jpg",
+    alt: "Las ruinas de la misión jesuita de Jesús de Tavarangüé.",
+  },
 
   highlights: [
     {

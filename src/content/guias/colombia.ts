@@ -18,7 +18,10 @@ export const colombia: DestinationGuide = {
   subhead:
     "Caribe, Andes, Pacífico y Amazonía. Bogotá es fresca los doce meses y Cartagena es calor todo el año: acá no hay estaciones, hay alturas.",
 
-  image: null,
+  image: {
+    archivo: "2019 Santa Marta - Ensenadas en el Parque nacional natural Tayrona.jpg",
+    alt: "Ensenadas del Parque Nacional Natural Tayrona, en Santa Marta, Colombia.",
+  },
 
   highlights: [
     {

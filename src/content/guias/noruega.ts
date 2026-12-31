@@ -19,7 +19,10 @@ export const noruega: DestinationGuide = {
   subhead:
     "Fiordos, montañas que caen al mar, auroras boreales y sol de medianoche. Un país largo, caro y sin efectivo, donde la valija depende de la latitud y de la estación.",
 
-  image: null,
+  image: {
+    archivo: "Reine i Lofoten LC0148.jpg",
+    alt: "El pueblo de Reine, en las islas Lofoten, entre montañas y agua.",
+  },
 
   highlights: [
     {

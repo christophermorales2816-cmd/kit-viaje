@@ -22,7 +22,10 @@ export const sanVicenteYLasGranadinas: DestinationGuide = {
   subhead:
     "Una isla volcánica y verde, y al sur una cadena de islas chicas para navegar: Bequia, Mustique, Canouan y los cayos de Tobago.",
 
-  image: null,
+  image: {
+    archivo: "TobagoCaysAerial.jpg",
+    alt: "Los Cayos de Tobago, en las Granadinas, desde el aire.",
+  },
 
   highlights: [
     {

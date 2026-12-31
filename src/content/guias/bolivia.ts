@@ -21,7 +21,10 @@ export const bolivia: DestinationGuide = {
   subhead:
     "El país más alto de América y uno de los más baratos. Acá lo que define la valija no es el calor ni el frío, sino a cuántos metros vas a dormir.",
 
-  image: null,
+  image: {
+    archivo: "Isla del Pescado, Salar de Uyuni, Bolivia, 2016-02-04, DD 42.JPG",
+    alt: "Cactus gigantes en una isla del salar de Uyuni.",
+  },
 
   highlights: [
     {

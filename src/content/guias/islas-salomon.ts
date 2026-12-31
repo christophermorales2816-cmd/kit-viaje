@@ -20,7 +20,10 @@ export const islasSalomon: DestinationGuide = {
   subhead:
     "Naufragios de la Segunda Guerra frente a Guadalcanal, la laguna Marovo, el dinero de conchas de Malaita, el volcán de Savo y la isla salvaje de Tetepare.",
 
-  image: null,
+  image: {
+    archivo: "Kennedy Island, Kasolo Island, Pudding Plum.JPG",
+    alt: "La isla Kennedy, pequeña y con árboles, sobre agua transparente.",
+  },
 
   highlights: [
     {

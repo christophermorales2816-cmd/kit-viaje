@@ -20,7 +20,10 @@ export const tayikistan: DestinationGuide = {
   subhead:
     "Un país casi entero de montaña: lagos turquesa en las montañas de Fann, la ruta del Pamir a más de cuatro mil metros, ruinas sogdianas y casas de té en Dusambé. Para quien viaja despacio y con abrigo.",
 
-  image: null,
+  image: {
+    archivo: "Tajikistan Fan-Mountains - landscape 11.jpg",
+    alt: "Un lago entre los picos de las montañas Fann.",
+  },
 
   highlights: [
     {

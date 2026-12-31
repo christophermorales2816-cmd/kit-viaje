@@ -21,7 +21,10 @@ export const maldivas: DestinationGuide = {
   subhead:
     "Atolones de coral en medio del océano Índico, agua turquesa a treinta grados todo el año, tiburones ballena y mantas, y la elección entre un resort en una isla privada o una casa de huéspedes en una isla de pescadores.",
 
-  image: null,
+  image: {
+    archivo: "Male-total.jpg",
+    alt: "Malé desde el aire: una isla cubierta de edificios en medio del mar.",
+  },
 
   highlights: [
     {

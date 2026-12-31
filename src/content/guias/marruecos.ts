@@ -22,7 +22,10 @@ export const marruecos: DestinationGuide = {
   subhead:
     "Las medinas de Fez y Marrakech, las dunas del Sahara, las kasbas del sur, el pueblo azul de Chefchaouen y el Atlántico en Essaouira. Té de menta, zocos y un país mucho más frío en invierno de lo que se espera.",
 
-  image: null,
+  image: {
+    archivo: "Merzouga Dunes 2011.jpg",
+    alt: "Las dunas anaranjadas de Merzouga.",
+  },
 
   highlights: [
     {

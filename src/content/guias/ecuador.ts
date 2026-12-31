@@ -19,7 +19,10 @@ export const ecuador: DestinationGuide = {
   subhead:
     "Andes, costa, Amazonía y Galápagos en un país chico, sobre la línea del ecuador. No hay verano ni invierno, y se paga en dólares.",
 
-  image: null,
+  image: {
+    archivo: "Volcán Chimborazo desde Riobamba.jpg",
+    alt: "El volcán Chimborazo nevado, visto desde la ciudad de Riobamba.",
+  },
 
   highlights: [
     {

@@ -20,7 +20,10 @@ export const nuevaCaledonia: DestinationGuide = {
   subhead:
     "La laguna patrimonio de la humanidad, las araucarias de la isla de los Pinos, las playas de Ouvéa y Lifou, la cultura kanak del centro Tjibaou y una Numea francesa, de panaderías y playas urbanas.",
 
-  image: null,
+  image: {
+    archivo: "Amedee Lighthouse - New Caledonia.jpg",
+    alt: "El faro Amédée, blanco y alto, entre las palmeras de un islote.",
+  },
 
   highlights: [
     {

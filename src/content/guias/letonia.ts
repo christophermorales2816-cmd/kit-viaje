@@ -18,7 +18,10 @@ export const letonia: DestinationGuide = {
   subhead:
     "Riga y su art nouveau, playas de arena entre pinos, castillos en el valle del Gauja y bosques en medio país. Inviernos bajo cero, veranos templados con días larguísimos.",
 
-  image: null,
+  image: {
+    archivo: "House of Blackheads and St. Peter's Church Tower, Riga, Latvia - Diliff.jpg",
+    alt: "La Casa de los Cabezas Negras de Riga, iluminada al anochecer.",
+  },
 
   highlights: [
     {

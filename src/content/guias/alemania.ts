@@ -19,7 +19,10 @@ export const alemania: DestinationGuide = {
   subhead:
     "Ciudades muy distintas entre sí, castillos, bosques y un transporte público que funciona. Inviernos fríos y grises, veranos templados con días larguísimos, y el efectivo todavía en la billetera.",
 
-  image: null,
+  image: {
+    archivo: "Neuschwanstein Castle 2024-02.jpg",
+    alt: "El castillo de Neuschwanstein sobre una colina boscosa, en Baviera.",
+  },
 
   highlights: [
     {

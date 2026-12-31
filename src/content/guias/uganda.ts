@@ -26,7 +26,10 @@ export const uganda: DestinationGuide = {
   subhead:
     "Los gorilas de montaña de Bwindi, los chimpancés de Kibale, el Nilo que sale del lago Victoria en Jinja y las cataratas Murchison. Sobre el ecuador, verde y templada todo el año.",
 
-  image: null,
+  image: {
+    archivo: "Crater lake in Queen Elizabeth National Park.jpg",
+    alt: "Un lago dentro de un cráter en el parque nacional Reina Isabel.",
+  },
 
   highlights: [
     {

@@ -20,7 +20,10 @@ export const guineaEcuatorial: DestinationGuide = {
   subhead:
     "Malabo y la isla volcánica de Bioko, playas donde desovan las tortugas, las tierras altas de Moka, la selva de Monte Alén y la isla de Corisco. Se habla español.",
 
-  image: null,
+  image: {
+    archivo: "Malabo a 13-oct-01.jpg",
+    alt: "La ciudad de Malabo y su bahía, vistas desde el aire.",
+  },
 
   highlights: [
     {

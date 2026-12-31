@@ -19,7 +19,10 @@ export const honduras: DestinationGuide = {
   subhead:
     "Arrecife caribeño en las Islas de la Bahía y la ciudad maya de Copán en las montañas. Dos calendarios de lluvia en un mismo país.",
 
-  image: null,
+  image: {
+    archivo: "Pico-Bonito (12122463094).jpg",
+    alt: "La montaña de Pico Bonito, cubierta de selva.",
+  },
 
   highlights: [
     {

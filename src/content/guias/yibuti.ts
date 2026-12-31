@@ -22,7 +22,10 @@ export const yibuti: DestinationGuide = {
   subhead:
     "Tiburones ballena en el golfo de Tadjoura, el lago Assal en el punto más bajo de África, las chimeneas de piedra del lago Abbé y desiertos volcánicos, en uno de los países más calurosos del mundo.",
 
-  image: null,
+  image: {
+    archivo: "Lac Abbe-01.JPG",
+    alt: "Chimeneas de piedra y vapor en el lago Abbe, en Yibuti.",
+  },
 
   highlights: [
     {

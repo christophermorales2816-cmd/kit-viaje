@@ -22,7 +22,10 @@ export const comoras: DestinationGuide = {
   subhead:
     "Tres islas volcánicas en el océano Índico: el Karthala humeante sobre Moroni, las medinas de Anjouán, el parque marino de Mohéli con tortugas y ballenas, y el perfume del ylang-ylang.",
 
-  image: null,
+  image: {
+    archivo: "Moroni harbour (2).jpg",
+    alt: "El puerto de Moroni, capital de las Comoras.",
+  },
 
   highlights: [
     {

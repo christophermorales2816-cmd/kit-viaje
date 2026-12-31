@@ -22,7 +22,10 @@ export const togo: DestinationGuide = {
   subhead:
     "Una franja angosta entre Ghana y Benín: el mercado de fetiches de Lomé, el lago Togo y el pueblo que le dio nombre al país, y las colinas de Kpalimé, con cacao, cascadas y el monte Agou.",
 
-  image: null,
+  image: {
+    archivo: "Togo Taberma house 02.jpg",
+    alt: "Una casa de barro con torres y techos de paja en Koutammakou.",
+  },
 
   highlights: [
     {

@@ -18,7 +18,10 @@ export const hungria: DestinationGuide = {
   subhead:
     "Budapest sobre el Danubio, baños termales todo el año y vinos que sorprenden. Veranos calurosos con tormentas de tarde, inviernos fríos, y forintos, no euros.",
 
-  image: null,
+  image: {
+    archivo: "Hungarian Parliament Building 2023-9.jpg",
+    alt: "El Parlamento de Budapest iluminado de noche, frente al Danubio.",
+  },
 
   highlights: [
     {

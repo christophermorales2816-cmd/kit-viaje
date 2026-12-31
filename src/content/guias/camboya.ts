@@ -20,7 +20,10 @@ export const camboya: DestinationGuide = {
   subhead:
     "Los templos de Angkor entre la selva, pueblos flotantes en el lago Tonlé Sap, la capital sobre el Mekong, pimienta en Kampot e islas tranquilas en el golfo. Un país chico, con una historia enorme y dura.",
 
-  image: null,
+  image: {
+    archivo: "Angkor Wat with its reflection (cropped).jpg",
+    alt: "El templo de Angkor Wat reflejado en el agua, entre palmeras.",
+  },
 
   highlights: [
     {
